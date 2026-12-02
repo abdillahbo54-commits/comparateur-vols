@@ -3,89 +3,259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Préparer et comparer vos vols</title>
-<meta name="description" content="Préparez votre trajet une fois, comparez les prix, puis réservez directement chez la compagnie.">
+<meta name="theme-color" content="#061c47">
+<title>CapSafar · Préparer et comparer vos vols</title>
+<meta name="description" content="CapSafar : préparez votre trajet une fois, comparez les prix, puis réservez directement chez la compagnie.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230b2e6f'/%3E%3Cpath transform='rotate(-35)' fill='%23ffc857' d='M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z'/%3E%3C/svg%3E">
 <style>
-  :root{--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#5b6a84;--bord:#d5e1f2}
+  :root{--encre:#061c47;--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#52617c;--bord:#cfdcf0;--brume:#cfe0ff;
+    --ombre:0 24px 48px -20px rgba(6,28,71,.35)}
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--texte);background:var(--ciel);line-height:1.5}
-  header{background:linear-gradient(135deg,var(--nuit),var(--bleu));color:#fff;padding:48px 16px 110px;text-align:center}
-  header h1{margin:0 0 8px;font-size:clamp(1.7rem,4.5vw,2.8rem)}
-  header p{margin:0;opacity:.9}
-  main{max-width:880px;margin:0 auto;padding:0 16px 48px}
-  .carte{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 8px 24px rgba(11,46,111,.08)}
-  form.carte{margin-top:-76px}
-  .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
-  input,select{width:100%;padding:11px 12px;border:1px solid var(--bord);border-radius:10px;font:inherit;background:#fff;color:inherit}
-  input:focus,select:focus,button:focus,a:focus-visible{outline:3px solid var(--soleil);outline-offset:1px}
-  .types{display:flex;gap:18px;margin-bottom:16px}
-  .types label{display:flex;gap:6px;align-items:center;font-weight:600}
-  .types input{width:auto}
-  button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--soleil);color:var(--nuit);font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
-  #erreur{color:#b3261e;font-weight:600;margin:12px 0 0}
-  h2{margin:0 0 4px;font-size:1.25rem}
-  .note{color:var(--gris);font-size:.9rem;margin:0 0 14px}
-  .liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .liens a{display:block;border:1px solid var(--bord);border-radius:12px;padding:14px;text-decoration:none;color:inherit}
-  .liens a:hover{border-color:var(--bleu);background:#f6faff}
-  .liens strong{display:block;color:var(--bleu)}
-  .liens span{font-size:.85rem;color:var(--gris)}
-  footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--gris);font-size:.85rem}
-  .resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--ciel);border-radius:12px;padding:12px 14px;margin-bottom:14px}
-  .resume p{margin:0;font-weight:600}
-  .resume button{margin:0;width:auto;padding:9px 14px;font-size:.9rem}
+  html{color-scheme:light}
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--texte);background:var(--ciel);line-height:1.5;accent-color:var(--bleu);caret-color:var(--bleu)}
+  ::selection{background:var(--soleil);color:var(--encre)}
+  :focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+  h1,h2{text-wrap:balance}
+  svg{display:block}
+
+  header{position:relative;color:#fff;text-align:center;padding:clamp(18px,3vw,28px) 16px 150px;
+    background:linear-gradient(var(--ciel),var(--ciel)) bottom/100% 3px no-repeat,radial-gradient(90% 55% at 50% 104%,rgba(255,200,87,.75),rgba(255,200,87,.18) 45%,transparent 70%),linear-gradient(180deg,var(--encre) 0%,var(--nuit) 48%,var(--bleu) 100%)}
+  .marque{display:flex;justify-content:center;align-items:center;gap:11px;margin-bottom:clamp(26px,5vw,46px);font-size:clamp(1.3rem,3vw,1.55rem);font-weight:800;letter-spacing:-.015em}
+  .marque svg{width:38px;height:38px}
+  .marque rect{fill:var(--soleil)}
+  .marque path{fill:var(--encre)}
+  .marque b{color:var(--soleil)}
+  header h1{margin:0 auto;max-width:15ch;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.03;letter-spacing:-.032em;font-weight:800}
+  header p{margin:16px auto 0;max-width:46ch;font-size:clamp(1rem,2vw,1.15rem);color:var(--brume)}
+  .horizon{position:absolute;left:0;bottom:-1px;width:100%;height:60px;fill:var(--ciel)}
+  .trajet{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(8px,2vw,20px);max-width:760px;margin:34px auto 0}
+  .borne{min-width:3.3em;font-size:clamp(2rem,7vw,3.8rem);line-height:1}
+  .borne b{display:block;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .borne span{display:block;margin-top:6px;font-size:.9rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9.5em;margin-inline:auto}
+  .borne.vide b{opacity:.5}
+  .borne.vide span{color:var(--brume)}
+  .arc{width:100%;height:auto;overflow:visible;margin-bottom:22px}
+  .arc .route{fill:none;stroke:var(--soleil);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8;vector-effect:non-scaling-stroke}
+  .arc circle{fill:var(--soleil)}
+  #avion{fill:#fff;filter:drop-shadow(0 4px 6px rgba(6,28,71,.5))}
+
+  main{max-width:880px;margin:0 auto;padding:0 16px 32px;display:grid;gap:28px}
+  .carte{background:#fff;border-radius:22px;padding:clamp(18px,3.5vw,32px);box-shadow:var(--ombre);min-width:0}
+  form.carte{position:relative;margin-top:-84px}
+  .types{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;margin-bottom:22px;background:var(--ciel);border-radius:999px}
+  .types label{position:relative;cursor:pointer}
+  .types input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .types span{display:block;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.95rem;color:var(--nuit);transition:background .2s,color .2s}
+  .types label:hover span{background:#d8e8ff}
+  .types input:checked+span{background:var(--nuit);color:#fff}
+  .types input:focus-visible+span{outline:3px solid var(--bleu);outline-offset:2px}
+  .grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .champ label{display:block;margin-bottom:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .tete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .tete label{margin:0}
+  .tete button{display:inline-flex;align-items:center;gap:6px;height:21px;padding:0 4px;border:0;border-radius:6px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  .tete button:hover{text-decoration:underline;text-underline-offset:3px}
+  .tete svg{width:16px;height:16px}
+  .champ input,.champ select{width:100%;height:54px;padding:0 15px;border:1.5px solid var(--bord);border-radius:13px;font:inherit;font-size:1.05rem;font-weight:600;background:#f7faff;color:var(--texte);transition:border-color .2s,background .2s}
+  .champ input::placeholder{color:#5f6e8a;font-weight:400}
+  .champ input:hover,.champ select:hover{border-color:var(--bleu)}
+  .champ input:focus,.champ select:focus{background:#fff;border-color:var(--bleu);outline:3px solid rgba(22,104,214,.35);outline-offset:0}
+  .etapes{grid-column:1/-1;display:grid;gap:16px}
+  .vol1{grid-column:1/-1;margin:0 0 -8px;font-weight:800;color:var(--nuit)}
+  .grille.multi #blocAller{grid-column:1/-1}
+  #etapes{display:grid;gap:16px}
+  .etape{border-top:1px solid var(--bord);padding-top:14px}
+  .etape .tete{margin-bottom:10px}
+  .etape .tete b{color:var(--nuit)}
+  .etape-champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 200px;gap:14px}
+  .etape-champs .champ{display:grid;gap:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  #ajouter{justify-self:start;padding:10px 18px;border:1.5px dashed var(--bleu);border-radius:999px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  #ajouter:hover{background:var(--ciel)}
+  .parcours{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .parcours li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-radius:18px;background:#fff;box-shadow:var(--ombre)}
+  .parcours li b{display:block;font-size:1.75rem;line-height:1.15;color:var(--nuit);font-variant-numeric:tabular-nums}
+  .parcours li span{display:block;color:var(--gris);font-size:.9rem;font-weight:600}
+  .vol-liens{display:flex;flex-wrap:wrap;gap:10px}
+  .vol-liens a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--bleu);border-radius:999px;background:#fff;color:var(--nuit);text-decoration:none;font-weight:700}
+  .vol-liens a:first-child{background:var(--bleu);color:#fff}
+  .vol-liens svg{width:18px;height:18px}
+  .separes{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#fff1cc;color:var(--texte);font-size:.92rem}
+  .principal{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:24px;padding:17px;border:0;border-radius:15px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 14px 26px -14px rgba(178,119,0,.85);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s}
+  .principal:hover{background:#ffd77f;transform:translateY(-2px)}
+  .principal:active{transform:translateY(0)}
+  .principal svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+  .principal:hover svg{transform:translateX(5px)}
+  #erreur{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fdecea;color:#9c1c15;font-weight:600}
+
+  #resultats,#compagnies{scroll-margin-top:16px}
+  #resultats{min-width:0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .billet{display:grid;grid-template-columns:minmax(0,1fr) 250px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--ombre)}
+  .billet-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:clamp(20px,4vw,36px)}
+  .billet-route b{display:block;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1;font-weight:800;color:var(--nuit);font-variant-numeric:tabular-nums}
+  .billet-route span{display:block;margin-top:6px;color:var(--gris);font-weight:600}
+  .billet-route>div:last-child{text-align:right}
+  .liaison{display:flex;align-items:center;gap:8px;color:var(--bleu)}
+  .liaison::before,.liaison::after{content:"";flex:1;border-top:2px dashed var(--bord)}
+  .liaison svg{width:30px;height:30px;fill:currentColor}
+  .talon{position:relative;margin:0;padding:24px 26px;background:var(--nuit);color:#fff;display:grid;align-content:center;gap:12px}
+  .talon::before,.talon::after{content:"";position:absolute;left:-12px;width:24px;height:24px;border-radius:50%;background:var(--ciel)}
+  .talon::before{top:-12px}
+  .talon::after{bottom:-12px}
+  .talon dt{font-size:.8rem;color:var(--brume)}
+  .talon dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+  .copie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:14px 4px 0}
+  .copie p{margin:0;flex:1 1 280px;font-size:.92rem;color:var(--gris);font-variant-numeric:tabular-nums}
+  .copie button{padding:10px 18px;border:1.5px solid var(--nuit);border-radius:999px;background:transparent;color:var(--nuit);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s}
+  .copie button:hover{background:var(--nuit);color:#fff}
+
+  h2{margin:0 0 4px;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2;letter-spacing:-.015em;color:var(--nuit)}
+  .note{margin:0 0 16px;color:var(--gris);font-size:.95rem;max-width:68ch}
+  .comparer{margin-top:34px}
+  .liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .liens a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;padding:22px 24px;border-radius:18px;text-decoration:none;background:#fff;color:var(--nuit);border:2px solid var(--bleu);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+  .liens a:first-child{background:var(--bleu);border-color:var(--bleu);color:#fff}
+  .liens a:hover{transform:translateY(-3px);box-shadow:var(--ombre)}
+  .liens strong{font-size:1.35rem;line-height:1.25}
+  .liens span{grid-row:2;font-size:.9rem;color:var(--gris)}
+  .liens a:first-child span{color:#fff}
+  .liens svg{grid-column:2;grid-row:1/span 2;width:28px;height:28px}
+
+  .rangees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+  .rangees a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:14px 6px;border-bottom:1px solid var(--bord);text-decoration:none;color:var(--texte);transition:color .2s,background .2s}
+  .rangees a:hover{color:var(--bleu);background:#f4f8ff}
+  .rangees strong{font-size:1.08rem}
+  .rangees span{grid-row:2;font-size:.82rem;color:var(--gris)}
+  .rangees svg{grid-column:2;grid-row:1/span 2;width:20px;height:20px;color:var(--bleu);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+  .rangees a:hover svg{transform:translate(3px,-3px)}
+
+  .verifier{background:linear-gradient(150deg,var(--encre),var(--nuit));color:#fff}
+  .verifier h2{color:#fff}
+  .verifier p{margin:0 0 20px;color:var(--brume)}
+  .verifier ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .verifier li{padding-top:18px;border-top:1px solid rgba(207,224,255,.3);font-weight:600;line-height:1.35}
+  .verifier li svg{width:32px;height:32px;margin-bottom:12px;fill:none;stroke:var(--soleil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  footer{max-width:68ch;margin:0 auto;padding:0 16px 44px;text-align:center;color:var(--gris);font-size:.87rem}
   [hidden]{display:none!important}
-  @media(max-width:600px){.grille{grid-template-columns:1fr}}
+
+  @media(max-width:720px){
+    .billet{grid-template-columns:minmax(0,1fr)}
+    .talon::before,.talon::after{top:-12px;bottom:auto;left:-12px}
+    .talon::after{left:auto;right:-12px}
+    .verifier ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:600px){
+    .grille,.rangees,.etape-champs{grid-template-columns:minmax(0,1fr)}
+    .types{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:16px}
+    .types span{display:flex;align-items:center;justify-content:center;min-height:50px;height:100%;padding:6px 4px;border-radius:12px;font-size:.82rem;line-height:1.2;text-align:center}
+    .vol-liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%}
+    .vol-liens a{justify-content:center;padding:10px 6px;font-size:.88rem}
+    .borne span{max-width:6.5em}
+    .arc circle{r:12px}
+    .billet-route{gap:8px}
+    .liaison svg{width:22px;height:22px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
+  <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Safar</b></span></div>
   <h1>Préparez votre vol, comparez, réservez</h1>
   <p>Saisissez votre trajet une fois, puis ouvrez les sites où comparer les prix et réserver.</p>
+  <div class="trajet" aria-hidden="true">
+    <div class="borne vide" id="borneDe"><b>CMN</b><span>Départ</span></div>
+    <svg class="arc" viewBox="0 0 400 96">
+      <path class="route" id="route" d="M8 86 Q200 -34 392 86"/>
+      <circle cx="8" cy="86" r="5"/><circle cx="392" cy="86" r="5"/>
+      <path id="avion" transform="translate(262 31) rotate(18) scale(1.5)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/>
+    </svg>
+    <div class="borne vide" id="borneVers"><b>PAR</b><span>Destination</span></div>
+  </div>
+  <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
 </header>
 
 <main>
   <form class="carte" id="recherche" novalidate>
     <div class="types">
-      <label><input type="radio" name="type" value="ar" checked> Aller-retour</label>
-      <label><input type="radio" name="type" value="as"> Aller simple</label>
+      <label><input type="radio" name="type" value="ar" checked><span>Aller-retour</span></label>
+      <label><input type="radio" name="type" value="as"><span>Aller simple</span></label>
+      <label><input type="radio" name="type" value="md"><span>Multi-destinations</span></label>
     </div>
-    <div class="grille">
-      <div><label for="de">Départ</label><input id="de" list="villes" placeholder="Casablanca (CMN)" autocomplete="off"></div>
-      <div><label for="vers">Destination</label><input id="vers" list="villes" placeholder="Paris (PAR)" autocomplete="off"></div>
-      <div><label for="aller">Date aller</label><input id="aller" type="date"></div>
-      <div id="blocRetour"><label for="retour">Date retour</label><input id="retour" type="date"></div>
-      <div><label for="adultes">Adultes</label><select id="adultes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-      <div><label for="enfants">Âges des enfants (2 à 11 ans)</label><input id="enfants" placeholder="ex. 9, 5" inputmode="numeric"></div>
+    <div class="grille" id="grille">
+      <p class="vol1" id="titreVol1" hidden>Vol 1</p>
+      <div class="champ"><label for="de">Départ</label><input id="de" list="villes" placeholder="Casablanca (CMN)" autocomplete="off"></div>
+      <div class="champ"><div class="tete"><label for="vers">Destination</label><button type="button" id="inverser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Inverser</button></div><input id="vers" list="villes" placeholder="Paris (PAR)" autocomplete="off"></div>
+      <div class="champ" id="blocAller"><label for="aller">Date aller</label><input id="aller" type="date"></div>
+      <div class="champ" id="blocRetour"><label for="retour">Date retour</label><input id="retour" type="date"></div>
+      <div class="etapes" id="blocEtapes" hidden>
+        <div id="etapes"></div>
+        <button type="button" id="ajouter">Ajouter un vol</button>
+      </div>
+      <div class="champ"><label for="adultes">Adultes</label><select id="adultes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div class="champ"><label for="enfants">Âges des enfants (2 à 11 ans)</label><input id="enfants" placeholder="ex. 9, 5" inputmode="numeric"></div>
     </div>
     <datalist id="villes"></datalist>
-    <button type="submit">Préparer ma recherche</button>
+    <button type="submit" class="principal">Préparer ma recherche <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
     <p id="erreur" role="alert" hidden></p>
   </form>
 
-  <section class="carte" id="resultats" hidden>
-    <h2 id="titre"></h2>
-    <p class="note">Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.</p>
-    <div class="resume"><p id="resume"></p><button type="button" id="copier">Copier mon trajet</button></div>
-    <div class="liens" id="comparateurs"></div>
+  <section id="resultats" hidden>
+    <h2 class="sr" id="titre"></h2>
+    <div class="billet" id="billet">
+      <div class="billet-route">
+        <div><b id="codeDe"></b><span id="nomDe"></span></div>
+        <div class="liaison" aria-hidden="true"><svg viewBox="-13 -13 26 26"><path d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg></div>
+        <div><b id="codeVers"></b><span id="nomVers"></span></div>
+      </div>
+      <dl class="talon">
+        <div><dt>Aller</dt><dd id="jourAller"></dd></div>
+        <div id="blocJourRetour"><dt>Retour</dt><dd id="jourRetour"></dd></div>
+        <div><dt>Voyageurs</dt><dd id="voyageurs"></dd></div>
+      </dl>
+    </div>
+    <ol class="parcours" id="parcours" hidden></ol>
+    <p class="separes" id="separes" hidden>Ouverts un par un, ces vols sont des billets séparés : si un retard vous fait manquer le suivant, la compagnie suivante n'est en général pas tenue de vous replacer. Gardez au moins un jour entre deux vols.</p>
+    <div class="copie"><p id="resume"></p><button type="button" id="copier">Copier mon trajet</button></div>
+    <div class="comparer">
+      <h2 id="titreComparer">Comparer les prix</h2>
+      <p class="note" id="noteComparer">Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.</p>
+      <div class="liens" id="comparateurs"></div>
+    </div>
   </section>
 
   <section class="carte" id="compagnies" hidden>
     <h2>Réserver chez la compagnie</h2>
     <p class="note">Ces liens ouvrent l'accueil de la compagnie : saisissez-y votre trajet. Toutes ne desservent pas toutes les lignes.</p>
-    <div class="liens" id="listeCompagnies"></div>
+    <div class="rangees" id="listeCompagnies"></div>
   </section>
 
-  <section class="carte">
+  <section class="carte verifier">
     <h2>Avant de payer</h2>
-    <p class="note" style="margin:0">Vérifiez le prix total avec les bagages, le vendeur (compagnie ou agence), les escales et les conditions de remboursement.</p>
+    <p>Vérifiez ces quatre points.</p>
+    <ul>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="10" width="20" height="17" rx="3"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M12 15v7M20 15v7"/></svg>Le prix total avec les bagages</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7M5 13a3.7 3.7 0 0 0 7.3 0 3.7 3.7 0 0 0 7.4 0 3.7 3.7 0 0 0 7.3 0M7 17v10h18V17M13 27v-6h6v6"/></svg>Le vendeur (compagnie ou agence)</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="24" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="26" cy="24" r="3"/><path d="M8 21.5l6-10M18 11.500l6 10"/></svg>Les escales</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16a10 10 0 1 0 3-7.1L6 12M6 5v7h7M16 11v6l4 2"/></svg>Les conditions de remboursement</li>
+    </ul>
   </section>
 </main>
 
-<footer>
-  Ce site ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
+<footer id="mention">
+  CapSafar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
 </footer>
+
+<template id="modeleEtape"><div class="etape" role="group">
+  <div class="tete"><b></b><button type="button" class="retirer">Retirer ce vol</button></div>
+  <div class="etape-champs">
+    <label class="champ">Départ<input class="e-de" list="villes" autocomplete="off"></label>
+    <label class="champ">Destination<input class="e-vers" list="villes" autocomplete="off"></label>
+    <label class="champ">Date<input class="e-date" type="date"></label>
+  </div>
+</div></template>
+<template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
 <script>
 // [nom, code IATA, code Skyscanner]
@@ -100,12 +270,57 @@ const COMPAGNIES = [
   ["easyJet","https://www.easyjet.com/"],["Air France","https://www.airfrance.com/"],
   ["Turkish Airlines","https://www.turkishairlines.com/"],["Emirates","https://www.emirates.com/"],["Qatar Airways","https://www.qatarairways.com/"]
 ];
+// Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
+// Vide : aucun lien affilié. Rempli : la carte Aviasales remplace Skyscanner et la mention change.
+const LIEN_AFFILIE = "";
 const $ = id => document.getElementById(id);
+if (LIEN_AFFILIE) $("mention").textContent = "CapSafar ne vend aucun billet.Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.";
 $("villes").append(...VILLES.map(v => new Option("", `${v[0]} (${v[1]})`)));
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
 $("aller").addEventListener("change", e => $("retour").min = e.target.value || aujourdhui);
-document.querySelectorAll("[name=type]").forEach(r => r.addEventListener("change", () => $("blocRetour").hidden = r.value === "as"));
+const genre = () => document.querySelector("[name=type]:checked").value;
+const MAX_VOLS_EN_PLUS = 4;
+function numeroter(){
+  [...$("etapes").children].forEach((el, i, tous) => {
+    el.querySelector("b").textContent = "Vol " + (i + 2);
+    el.setAttribute("aria-label", "Vol " + (i + 2));
+    el.querySelector(".retirer").hidden = tous.length === 1;
+  });
+  $("ajouter").hidden = $("etapes").children.length >= MAX_VOLS_EN_PLUS;
+}
+function ajouterVol(v = {}){
+  const avant = $("etapes").lastElementChild;
+  const el = $("modeleEtape").content.firstElementChild.cloneNode(true);
+  el.querySelector(".e-de").value = v.de ?? (avant ? avant.querySelector(".e-vers").value : $("vers").value);
+  el.querySelector(".e-vers").value = v.vers ?? "";
+  const date = el.querySelector(".e-date");
+  date.min = aujourdhui;
+  date.value = v.date >= aujourdhui ? v.date : "";
+  el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroter(); });
+  $("etapes").append(el);
+  numeroter();
+}
+function changerType(){
+  const g = genre();
+  $("blocRetour").hidden = g !== "ar";
+  $("blocEtapes").hidden = $("titreVol1").hidden = g !== "md";
+  $("grille").classList.toggle("multi", g === "md");
+  if (g === "md" && !$("etapes").children.length) ajouterVol();
+}
+document.querySelectorAll("[name=type]").forEach(r => r.addEventListener("change", changerType));
+$("ajouter").addEventListener("click", () => ajouterVol());
+// Le départ d'un vol reprend l'arrivée du précédent s'il est encore vide.
+$("vers").addEventListener("change", () => {
+  const suivant = $("etapes").querySelector(".e-de");
+  if (suivant && !suivant.value) suivant.value = $("vers").value;
+});
+$("etapes").addEventListener("change", e => {
+  if (!e.target.matches(".e-vers")) return;
+  const suivant = e.target.closest(".etape").nextElementSibling?.querySelector(".e-de");
+  if (suivant && !suivant.value) suivant.value = e.target.value;
+});
+const saisieVols = () => [...$("etapes").children].map(el => ({de: el.querySelector(".e-de").value, vers: el.querySelector(".e-vers").value, date: el.querySelector(".e-date").value}));
 
 function ville(saisie){
   const s = saisie.trim().toLowerCase();
@@ -116,45 +331,167 @@ function ville(saisie){
   return null;
 }
 
-function carte(nom, detail, url){
+// Trajet affiché dans l'en-tête, mis à jour pendant la saisie.
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let position = .66;
+function poser(part){
+  position = part;
+  const route = $("route"), long = route.getTotalLength(), d = long * part;
+  const p = route.getPointAtLength(d), a = route.getPointAtLength(Math.max(0, d - 1)), b = route.getPointAtLength(Math.min(long, d + 1));
+  const taille = Math.max(1.5, 460 / (route.ownerSVGElement.clientWidth || 400));
+  $("avion").setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI}) scale(${taille})`);
+}
+addEventListener("resize", () => poser(position));
+let vol = 0;
+function voler(){
+  cancelAnimationFrame(vol);
+  if (calme) return poser(.66);
+  const debut = performance.now();
+  const pas = t => {
+    const x = Math.min(1, Math.max(0, (t - debut) / 1800));
+    poser(.04 + .62 * (x === 1 ? 1 : 1 - Math.pow(2, -9 * x)));
+    if (x < 1) vol = requestAnimationFrame(pas);
+  };
+  vol = requestAnimationFrame(pas);
+}
+function borne(champ, id, codeVide, nomVide){
+  const v = ville($(champ).value), el = $(id);
+  const change = el.querySelector("b").textContent !== (v ? v.iata : codeVide);
+  el.classList.toggle("vide", !v);
+  el.querySelector("b").textContent = v ? v.iata : codeVide;
+  el.querySelector("span").textContent = v ? v.nom : nomVide;
+  if (v && change) voler();
+}
+$("de").addEventListener("input", () => borne("de", "borneDe", "CMN", "Départ"));
+$("vers").addEventListener("input", () => borne("vers", "borneVers", "PAR", "Destination"));
+voler();
+
+$("inverser").addEventListener("click", () => {
+  [$("de").value, $("vers").value] = [$("vers").value, $("de").value];
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+});
+
+// La dernière recherche reste sur cet appareil, pour ne pas la ressaisir.
+const CHAMPS = ["de", "vers", "aller", "retour", "adultes", "enfants"];
+function retenir(){
+  const r = Object.fromEntries(CHAMPS.map(c => [c, $(c).value]));
+  r.type = genre();
+  r.etapes = saisieVols();
+  try { localStorage.setItem("trajet", JSON.stringify(r)); } catch {}
+}
+function rappeler(){
+  let r;
+  try { r = JSON.parse(localStorage.getItem("trajet")); } catch {}
+  if (!r) return;
+  CHAMPS.forEach(c => { if (typeof r[c] === "string") $(c).value = r[c]; });
+  if ($("aller").value < aujourdhui) $("aller").value = $("retour").value = "";
+  if (Array.isArray(r.etapes)) r.etapes.slice(0, MAX_VOLS_EN_PLUS).forEach(v => ajouterVol(v));
+  if (r.type === "as" || r.type === "md") document.querySelector(`[name=type][value=${r.type}]`).click();
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+}
+rappeler();
+
+function carte(nom, detail, url, rel = "noopener noreferrer"){
   const a = document.createElement("a");
-  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
-  const t = document.createElement("strong"); t.textContent = nom + " ↗";
+  a.href = url; a.target = "_blank"; a.rel = rel;
+  const t = document.createElement("strong"); t.textContent = nom;
   const d = document.createElement("span"); d.textContent = detail;
-  a.append(t, d); return a;
+  a.append(t, d, $("fleche").content.firstElementChild.cloneNode(true)); return a;
+}
+
+const jour = d => d.split("-").reverse().join("/");
+const long = d => new Date(d + "T12:00").toLocaleDateString("fr-FR", {weekday: "short", day: "numeric", month: "short", year: "numeric"});
+
+// Adresses préremplies pour un aller simple (retour vide) ou un aller-retour.
+function adresses(de, vers, aller, retour, adultes, ages){
+  const court = d => d.slice(2).replaceAll("-", "");
+  const sky = `https://www.skyscanner.fr/transport/vols/${de.sky}/${vers.sky}/${court(aller)}/${retour ? court(retour) + "/" : ""}?adultsv2=${adultes}${ages.length ? "&childrenv2=" + ages.join("%7C") : ""}&cabinclass=economy&rtn=${retour ? 1 : 0}`;
+  const demande = `Flights to ${vers.iata} from ${de.iata} on ${aller}${retour ? " through " + retour : " oneway"}`;
+  return {sky, google: "https://www.google.com/travel/flights?hl=fr&q=" + encodeURIComponent(demande)};
+}
+
+function ligneVol(v, i, n, ages){
+  const li = document.createElement("li"), texte = document.createElement("div"), liens = document.createElement("div");
+  const codes = document.createElement("b"); codes.textContent = `${v.de.iata} – ${v.vers.iata}`;
+  const detail = document.createElement("span"); detail.textContent = `Vol ${i + 1} · ${v.de.nom} – ${v.vers.nom} · ${long(v.date)}`;
+  texte.append(codes, detail);
+  liens.className = "vol-liens";
+  const url = adresses(v.de, v.vers, v.date, "", n, ages);
+  const boutons = LIEN_AFFILIE ? [["Google Flights", url.google]] : [["Skyscanner", url.sky], ["Google Flights", url.google]];
+  boutons.forEach(([nom, adresse]) => {
+    const a = document.createElement("a");
+    a.href = adresse; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", `${nom}, vol ${i + 1}`);
+    a.append(nom, $("fleche").content.firstElementChild.cloneNode(true));
+    liens.append(a);
+  });
+  li.append(texte, liens);
+  return li;
 }
 
 $("recherche").addEventListener("submit", e => {
   e.preventDefault();
-  const ar = document.querySelector("[name=type]:checked").value === "ar";
-  const de = ville($("de").value), vers = ville($("vers").value);
-  const aller = $("aller").value, retour = $("retour").value;
+  const ar = genre() === "ar", md = genre() === "md";
+  const saisies = [{de: $("de").value, vers: $("vers").value, date: $("aller").value}, ...(md ? saisieVols() : [])];
+  const vols = saisies.map(v => ({de: ville(v.de), vers: ville(v.vers), date: v.date}));
+  const retour = $("retour").value;
   const saisieAges = $("enfants").value.trim();
   const ages = saisieAges ? saisieAges.split(/[\s,;]+/).filter(Boolean).map(Number) : [];
   let message = "";
-  if (!de || !vers) message = "Choisissez une ville dans la liste ou tapez son code à 3 lettres.";
-  else if (de.iata === vers.iata) message = "Le départ et la destination sont identiques.";
-  else if (!aller || aller < aujourdhui) message = "Choisissez une date aller à venir.";
-  else if (ar && (!retour || retour < aller)) message = "La date retour doit suivre la date aller.";
-  else if (ages.some(a => !Number.isInteger(a) || a < 2 || a > 11)) message = "Âges des enfants : des nombres de 2 à 11.";
+  vols.some((v, i) => {
+    let m = "";
+    if (!v.de || !v.vers) m = "Choisissez une ville dans la liste ou tapez son code à 3 lettres.";
+    else if (v.de.iata === v.vers.iata) m = "Le départ et la destination sont identiques.";
+    else if (!v.date || v.date < aujourdhui) m = md ? "Choisissez une date à venir." : "Choisissez une date aller à venir.";
+    else if (i && v.date < vols[i - 1].date) m = "La date doit suivre celle du vol précédent.";
+    if (m) message = md ? `Vol ${i + 1} : ${m[0].toLowerCase()}${m.slice(1)}` : m;
+    return m;
+  });
+  if (!message && ar && (!retour || retour < vols[0].date)) message = "La date retour doit suivre la date aller.";
+  if (!message && ages.some(a => !Number.isInteger(a) || a < 2 || a > 11)) message = "Âges des enfants : des nombres de 2 à 11.";
   $("erreur").textContent = message; $("erreur").hidden = !message;
   $("resultats").hidden = $("compagnies").hidden = !!message;
   if (message) return;
 
   const n = Number($("adultes").value);
-  const court = d => d.slice(2).replaceAll("-", "");
-  const sky = `https://www.skyscanner.fr/transport/vols/${de.sky}/${vers.sky}/${court(aller)}/${ar ? court(retour) + "/" : ""}?adultsv2=${n}${ages.length ? "&childrenv2=" + ages.join("%7C") : ""}&cabinclass=economy&rtn=${ar ? 1 : 0}`;
+  const adultes = `${n} adulte${n > 1 ? "s" : ""}`;
+  const enfants = ages.length ? "enfant" + (ages.length > 1 ? "s" : "") + " : " + ages.join(", ") + " ans" : "";
+  const voyageurs = adultes + (enfants ? " · " + enfants : "");
+  const {de, vers, date: aller} = vols[0];
+  const affilie = LIEN_AFFILIE ? [carte("Aviasales", "Lien affilié · copiez votre trajet, puis saisissez-le", LIEN_AFFILIE, "sponsored noopener")] : [];
+  $("billet").hidden = md;
+  $("parcours").hidden = $("separes").hidden = !md;
 
-  $("titre").textContent = `${de.nom} → ${vers.nom}`;
-  $("comparateurs").replaceChildren(
-    carte("Skyscanner", "Recherche déjà remplie", sky),
-    carte("Google Flights", "Copiez votre trajet, puis saisissez-le", "https://www.google.com/travel/flights?hl=fr")
-  );
-  const jour = d => d.split("-").reverse().join("/");
-  $("resume").textContent = `${de.nom} (${de.iata}) → ${vers.nom} (${vers.iata}) · aller ${jour(aller)}${ar ? " · retour " + jour(retour) : ""} · ${n} adulte${n > 1 ? "s" : ""}${ages.length ? " · enfant" + (ages.length > 1 ? "s" : "") + " : " + ages.join(", ") + " ans" : ""}`;
+  if (md) {
+    $("titre").textContent = "Trajet multi-destinations";
+    $("parcours").replaceChildren(...vols.map((v, i) => ligneVol(v, i, n, ages)));
+    $("titreComparer").textContent = "Un seul billet pour tout le trajet ?";
+    $("noteComparer").textContent = "Ouvrez Google Flights, choisissez « multidestination » et recopiez le trajet.";
+    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", "Billet unique, à saisir sur place", "https://www.google.com/travel/flights?hl=fr"));
+    $("resume").textContent = vols.map((v, i) => `Vol ${i + 1} : ${v.de.nom} (${v.de.iata}) → ${v.vers.nom} (${v.vers.iata}) le ${jour(v.date)}`).join(" · ") + " · " + voyageurs;
+  } else {
+    const url = adresses(de, vers, aller, ar ? retour : "", n, ages);
+    const seul = n === 1 && !ages.length;
+    $("titre").textContent = `${de.nom} → ${vers.nom}`;
+    $("titreComparer").textContent = "Comparer les prix";
+    $("noteComparer").textContent = "Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.";
+    $("comparateurs").replaceChildren(
+      ...(affilie.length ? affilie : [carte("Skyscanner", "Recherche déjà remplie", url.sky)]),
+      carte("Google Flights", "Trajet et dates préremplis" + (seul ? "" : " · vérifiez les voyageurs"), url.google)
+    );
+    $("codeDe").textContent = de.iata; $("nomDe").textContent = de.nom;
+    $("codeVers").textContent = vers.iata; $("nomVers").textContent = vers.nom;
+    $("jourAller").textContent = long(aller);
+    $("blocJourRetour").hidden = !ar;
+    $("jourRetour").textContent = ar ? long(retour) : "";
+    $("voyageurs").textContent = voyageurs;
+    $("resume").textContent = `${de.nom} (${de.iata}) → ${vers.nom} (${vers.iata}) · aller ${jour(aller)}${ar ? " · retour " + jour(retour) : ""} · ${voyageurs}`;
+  }
+  retenir();
   $("copier").textContent = "Copier mon trajet";
   $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => carte(c[0], "Site officiel", c[1])));
-  $("resultats").scrollIntoView({behavior: "smooth"});
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+  $("resultats").scrollIntoView({behavior: calme ? "auto" : "smooth"});
 });
 $("copier").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("resume").textContent); $("copier").textContent = "Trajet copié"; }
