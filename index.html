@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061c47">
 <title>CapSafar · Préparer et comparer vos vols</title>
-<meta name="description" content="CapSafar : préparez votre trajet une fois, comparez les prix, puis réservez directement chez la compagnie.">
+<meta name="description" content="CapSafar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230b2e6f'/%3E%3Cpath transform='rotate(-35)' fill='%23ffc857' d='M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z'/%3E%3C/svg%3E">
 <style>
   :root{--encre:#061c47;--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#52617c;--bord:#cfdcf0;--brume:#cfe0ff;
@@ -68,9 +68,25 @@
   .etape .tete{margin-bottom:10px}
   .etape .tete b{color:var(--nuit)}
   .etape-champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 200px;gap:14px}
-  .etape-champs .champ{display:grid;gap:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
-  #ajouter{justify-self:start;padding:10px 18px;border:1.5px dashed var(--bleu);border-radius:999px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
-  #ajouter:hover{background:var(--ciel)}
+  .etape-champs .champ,.offre-champs .champ{display:grid;gap:6px;align-content:start;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  #ajouter,#ajouterOffre{justify-self:start;padding:10px 18px;border:1.5px dashed var(--bleu);border-radius:999px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  #ajouter:hover,#ajouterOffre:hover{background:var(--ciel)}
+  .monnaie{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .monnaie select{height:40px;padding:0 10px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:700;background:#f7faff;color:var(--texte)}
+  #offres{display:grid;gap:18px;margin:18px 0 16px}
+  .offre{border-top:1px solid var(--bord);padding-top:14px}
+  .offre .tete{margin-bottom:10px}
+  .offre .tete b{color:var(--nuit)}
+  .offre-champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  #classement{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  #classement li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;padding:14px 18px;border-radius:14px;background:var(--ciel);overflow-wrap:anywhere}
+  #classement li:first-child{background:var(--nuit);color:#fff}
+  #classement strong{font-size:1.08rem}
+  #classement b{grid-column:2;grid-row:1/span 2;font-size:1.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #classement span{font-size:.85rem;color:var(--gris)}
+  #classement li:first-child span{color:var(--brume)}
+  #verdict{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff1cc;font-weight:600}
+  #verdict:empty{display:none}
   .parcours{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   .parcours li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-radius:18px;background:#fff;box-shadow:var(--ombre)}
   .parcours li b{display:block;font-size:1.75rem;line-height:1.15;color:var(--nuit);font-variant-numeric:tabular-nums}
@@ -147,6 +163,9 @@
   }
   @media(max-width:600px){
     .grille,.rangees,.etape-champs{grid-template-columns:minmax(0,1fr)}
+    .offre-champs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .offre-champs .champ input,.offre-champs .champ select{padding:0 8px;font-size:1rem}
+    #classement b{font-size:1.2rem}
     .types{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:16px}
     .types span{display:flex;align-items:center;justify-content:center;min-height:50px;height:100%;padding:6px 4px;border-radius:12px;font-size:.82rem;line-height:1.2;text-align:center}
     .vol-liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%}
@@ -163,7 +182,7 @@
 <header>
   <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Safar</b></span></div>
   <h1>Préparez votre vol, comparez, réservez</h1>
-  <p>Saisissez votre trajet une fois, puis ouvrez les sites où comparer les prix et réserver.</p>
+  <p>Saisissez votre trajet une fois, ouvrez les sites, puis voyez quelle offre coûte vraiment le moins, bagages compris.</p>
   <div class="trajet" aria-hidden="true">
     <div class="borne vide" id="borneDe"><b>CMN</b><span>Départ</span></div>
     <svg class="arc" viewBox="0 0 400 96">
@@ -225,6 +244,16 @@
     </div>
   </section>
 
+  <section class="carte" id="vraiPrix" hidden>
+    <h2>Le moins cher, tout compris</h2>
+    <p class="note">Notez ici les offres vues sur les sites. Les frais se comptent pour tout le voyage&nbsp;: tous les voyageurs, tous les vols. Laissez vide ce que vous ne connaissez pas. Ces montants restent sur votre appareil.</p>
+    <label class="monnaie">Monnaie <select id="monnaie"><option>DH</option><option>€</option><option>$</option></select></label>
+    <div id="offres"></div>
+    <button type="button" id="ajouterOffre">Ajouter une offre</button>
+    <ol id="classement" aria-label="Offres, de la moins chère à la plus chère" hidden></ol>
+    <p id="verdict" role="status"></p>
+  </section>
+
   <section class="carte" id="compagnies" hidden>
     <h2>Réserver chez la compagnie</h2>
     <p class="note">Ces liens ouvrent l'accueil de la compagnie : saisissez-y votre trajet. Toutes ne desservent pas toutes les lignes.</p>
@@ -253,6 +282,17 @@
     <label class="champ">Départ<input class="e-de" list="villes" autocomplete="off"></label>
     <label class="champ">Destination<input class="e-vers" list="villes" autocomplete="off"></label>
     <label class="champ">Date<input class="e-date" type="date"></label>
+  </div>
+</div></template>
+<template id="modeleOffre"><div class="offre" role="group">
+  <div class="tete"><b></b><button type="button" class="retirer">Retirer cette offre</button></div>
+  <div class="offre-champs">
+    <label class="champ">Vu sur<input class="o-nom" autocomplete="off" placeholder="site ou compagnie"></label>
+    <label class="champ">Prix affiché<input class="o-prix" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">Ce prix est<select class="o-base"><option value="tous">pour tous</option><option value="un">par personne</option></select></label>
+    <label class="champ">Bagages<input class="o-bagages" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">Sièges<input class="o-sieges" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">Autres frais<input class="o-autres" inputmode="decimal" autocomplete="off" placeholder="paiement, navette"></label>
   </div>
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
@@ -429,6 +469,85 @@ function ligneVol(v, i, n, ages){
   return li;
 }
 
+// Le moins cher tout compris : le calcul ne porte que sur les montants saisis.
+const MAX_OFFRES = 6;
+const CHAMPS_OFFRE = ["nom", "prix", "base", "bagages", "sieges", "autres"];
+let trajetCourant = "", nbVoyageurs = 1;
+// Vide : null. Illisible : NaN. « 1.234 » est refusé pour ne pas le lire comme 1,234.
+const nombre = s => {
+  const t = s.replace(/\s/g, "").replace(",", ".");
+  return t === "" ? null : /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : NaN;
+};
+const montant = x => x.toLocaleString("fr-FR", {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + $("monnaie").value;
+const saisieOffres = () => [...$("offres").children].map(el => Object.fromEntries(CHAMPS_OFFRE.map(c => [c, el.querySelector(".o-" + c).value])));
+function numeroterOffres(){
+  [...$("offres").children].forEach((el, i, tous) => {
+    el.querySelector("b").textContent = "Offre " + (i + 1);
+    el.setAttribute("aria-label", "Offre " + (i + 1));
+    el.querySelector(".retirer").hidden = tous.length === 1;
+  });
+  $("ajouterOffre").hidden = $("offres").children.length >= MAX_OFFRES;
+}
+function ajouterOffre(o = {}){
+  const el = $("modeleOffre").content.firstElementChild.cloneNode(true);
+  CHAMPS_OFFRE.forEach(c => { if (typeof o[c] === "string") el.querySelector(".o-" + c).value = o[c]; });
+  el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroterOffres(); classer(); garderOffres(); });
+  $("offres").append(el);
+  numeroterOffres();
+}
+function classer(){
+  let illisible = false;
+  const offres = saisieOffres().map((o, i) => {
+    const prix = nombre(o.prix), frais = [o.bagages, o.sieges, o.autres].map(nombre);
+    if ([prix, ...frais].some(Number.isNaN)) { illisible = true; return null; }
+    if (prix === null) return null;
+    const affiche = prix * (o.base === "un" ? nbVoyageurs : 1);
+    const ajout = frais.reduce((somme, f) => somme + (f ?? 0), 0);
+    return {nom: o.nom.trim() || "Offre " + (i + 1), affiche, ajout, total: Math.round((affiche + ajout) * 100) / 100,
+      parPersonne: o.base === "un" && nbVoyageurs > 1, sansBagages: frais[0] === null};
+  }).filter(Boolean).sort((a, b) => a.total - b.total);
+  $("classement").replaceChildren(...offres.map(o => {
+    const li = document.createElement("li");
+    const nom = document.createElement("strong"); nom.textContent = o.nom;
+    const total = document.createElement("b"); total.textContent = montant(o.total);
+    const detail = document.createElement("span");
+    detail.textContent = `Affiché ${montant(o.affiche)}${o.parPersonne ? ` (${nbVoyageurs} voyageurs)` : ""} · frais ajoutés ${montant(o.ajout)}${o.sansBagages ? " · bagages non renseignés" : ""}`;
+    li.append(nom, total, detail);
+    return li;
+  }));
+  $("classement").hidden = !offres.length;
+  const phrases = [];
+  if (illisible) phrases.push("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50.");
+  if (offres.length > 1) {
+    const [un, deux] = offres, ecart = Math.round((deux.total - un.total) * 100) / 100;
+    phrases.push(ecart ? `${un.nom} revient le moins cher : ${montant(ecart)} de moins que ${deux.nom}.` : `${un.nom} et ${deux.nom} reviennent au même prix.`);
+    const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
+    if (piege) phrases.push(`${piege.nom} affichait un prix plus bas, mais coûte plus cher avec les frais.`);
+    if (offres.some(o => o.sansBagages)) phrases.push("Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir.");
+  }
+  $("verdict").textContent = phrases.join(" ");
+}
+function garderOffres(){
+  try { localStorage.setItem("offres", JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, offres: saisieOffres()})); } catch {}
+}
+// Les offres notées reviennent seulement pour le même trajet et les mêmes voyageurs.
+function preparerOffres(trajet, voyageurs){
+  nbVoyageurs = voyageurs;
+  if (trajet !== trajetCourant) {
+    trajetCourant = trajet;
+    let g;
+    try { g = JSON.parse(localStorage.getItem("offres")); } catch {}
+    $("offres").replaceChildren();
+    if (g?.trajet === trajet && Array.isArray(g.offres) && g.offres.length) {
+      if (typeof g.monnaie === "string") $("monnaie").value = g.monnaie;
+      g.offres.slice(0, MAX_OFFRES).forEach(o => ajouterOffre(o));
+    } else { ajouterOffre(); ajouterOffre(); }
+  }
+  classer();
+}
+$("ajouterOffre").addEventListener("click", () => { ajouterOffre(); garderOffres(); });
+$("vraiPrix").addEventListener("input", () => { classer(); garderOffres(); });
+
 $("recherche").addEventListener("submit", e => {
   e.preventDefault();
   const ar = genre() === "ar", md = genre() === "md";
@@ -450,7 +569,7 @@ $("recherche").addEventListener("submit", e => {
   if (!message && ar && (!retour || retour < vols[0].date)) message = "La date retour doit suivre la date aller.";
   if (!message && ages.some(a => !Number.isInteger(a) || a < 2 || a > 11)) message = "Âges des enfants : des nombres de 2 à 11.";
   $("erreur").textContent = message; $("erreur").hidden = !message;
-  $("resultats").hidden = $("compagnies").hidden = !!message;
+  $("resultats").hidden = $("vraiPrix").hidden = $("compagnies").hidden = !!message;
   if (message) return;
 
   const n = Number($("adultes").value);
@@ -488,6 +607,7 @@ $("recherche").addEventListener("submit", e => {
     $("resume").textContent = `${de.nom} (${de.iata}) → ${vers.nom} (${vers.iata}) · aller ${jour(aller)}${ar ? " · retour " + jour(retour) : ""} · ${voyageurs}`;
   }
   retenir();
+  preparerOffres($("resume").textContent, n + ages.length);
   $("copier").textContent = "Copier mon trajet";
   $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => carte(c[0], "Site officiel", c[1])));
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
