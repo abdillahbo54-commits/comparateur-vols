@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Préparer et comparer vos vols</title>
+<meta name="description" content="Préparez votre trajet une fois, comparez les prix, puis réservez directement chez la compagnie.">
+<style>
+  :root{--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#5b6a84;--bord:#d5e1f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--texte);background:var(--ciel);line-height:1.5}
+  header{background:linear-gradient(135deg,var(--nuit),var(--bleu));color:#fff;padding:48px 16px 110px;text-align:center}
+  header h1{margin:0 0 8px;font-size:clamp(1.7rem,4.5vw,2.8rem)}
+  header p{margin:0;opacity:.9}
+  main{max-width:880px;margin:0 auto;padding:0 16px 48px}
+  .carte{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 8px 24px rgba(11,46,111,.08)}
+  form.carte{margin-top:-76px}
+  .grille{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--bord);border-radius:10px;font:inherit;background:#fff;color:inherit}
+  input:focus,select:focus,button:focus,a:focus-visible{outline:3px solid var(--soleil);outline-offset:1px}
+  .types{display:flex;gap:18px;margin-bottom:16px}
+  .types label{display:flex;gap:6px;align-items:center;font-weight:600}
+  .types input{width:auto}
+  button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--soleil);color:var(--nuit);font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+  #erreur{color:#b3261e;font-weight:600;margin:12px 0 0}
+  h2{margin:0 0 4px;font-size:1.25rem}
+  .note{color:var(--gris);font-size:.9rem;margin:0 0 14px}
+  .liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .liens a{display:block;border:1px solid var(--bord);border-radius:12px;padding:14px;text-decoration:none;color:inherit}
+  .liens a:hover{border-color:var(--bleu);background:#f6faff}
+  .liens strong{display:block;color:var(--bleu)}
+  .liens span{font-size:.85rem;color:var(--gris)}
+  footer{max-width:880px;margin:0 auto;padding:0 16px 40px;color:var(--gris);font-size:.85rem}
+  .resume{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--ciel);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+  .resume p{margin:0;font-weight:600}
+  .resume button{margin:0;width:auto;padding:9px 14px;font-size:.9rem}
+  [hidden]{display:none!important}
+  @media(max-width:600px){.grille{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Préparez votre vol, comparez, réservez</h1>
+  <p>Saisissez votre trajet une fois, puis ouvrez les sites où comparer les prix et réserver.</p>
+</header>
+
+<main>
+  <form class="carte" id="recherche" novalidate>
+    <div class="types">
+      <label><input type="radio" name="type" value="ar" checked> Aller-retour</label>
+      <label><input type="radio" name="type" value="as"> Aller simple</label>
+    </div>
+    <div class="grille">
+      <div><label for="de">Départ</label><input id="de" list="villes" placeholder="Casablanca (CMN)" autocomplete="off"></div>
+      <div><label for="vers">Destination</label><input id="vers" list="villes" placeholder="Paris (PAR)" autocomplete="off"></div>
+      <div><label for="aller">Date aller</label><input id="aller" type="date"></div>
+      <div id="blocRetour"><label for="retour">Date retour</label><input id="retour" type="date"></div>
+      <div><label for="adultes">Adultes</label><select id="adultes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+      <div><label for="enfants">Âges des enfants (2 à 11 ans)</label><input id="enfants" placeholder="ex. 9, 5" inputmode="numeric"></div>
+    </div>
+    <datalist id="villes"></datalist>
+    <button type="submit">Préparer ma recherche</button>
+    <p id="erreur" role="alert" hidden></p>
+  </form>
+
+  <section class="carte" id="resultats" hidden>
+    <h2 id="titre"></h2>
+    <p class="note">Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.</p>
+    <div class="resume"><p id="resume"></p><button type="button" id="copier">Copier mon trajet</button></div>
+    <div class="liens" id="comparateurs"></div>
+  </section>
+
+  <section class="carte" id="compagnies" hidden>
+    <h2>Réserver chez la compagnie</h2>
+    <p class="note">Ces liens ouvrent l'accueil de la compagnie : saisissez-y votre trajet. Toutes ne desservent pas toutes les lignes.</p>
+    <div class="liens" id="listeCompagnies"></div>
+  </section>
+
+  <section class="carte">
+    <h2>Avant de payer</h2>
+    <p class="note" style="margin:0">Vérifiez le prix total avec les bagages, le vendeur (compagnie ou agence), les escales et les conditions de remboursement.</p>
+  </section>
+</main>
+
+<footer>
+  Ce site ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
+</footer>
+
+<script>
+// [nom, code IATA, code Skyscanner]
+const VILLES = [
+  ["Casablanca","CMN","cmn"],["Marrakech","RAK","rak"],["Agadir","AGA","aga"],["Tanger","TNG","tng"],["Rabat","RBA","rba"],["Fès","FEZ","fez"],["Nador","NDR","ndr"],["Oujda","OUD","oud"],
+  ["Paris","PAR","pari"],["Lyon","LYS","lys"],["Marseille","MRS","mrs"],["Toulouse","TLS","tls"],["Bordeaux","BOD","bod"],["Nice","NCE","nce"],["Nantes","NTE","nte"],["Lille","LIL","lil"],
+  ["Bruxelles","BRU","bru"],["Amsterdam","AMS","ams"],["Francfort","FRA","fra"],["Genève","GVA","gva"],["Madrid","MAD","mad"],["Barcelone","BCN","bcn"],["Malaga","AGP","agp"],["Lisbonne","LIS","lis"],["Rome","FCO","fco"],
+  ["Istanbul","IST","ist"],["Dubaï","DXB","dxb"],["Doha","DOH","doh"],["Djeddah","JED","jed"],["Le Caire","CAI","cai"],["Tunis","TUN","tun"],["Alger","ALG","alg"],["Dakar","DSS","dss"],["Montréal","YUL","yul"],["New York JFK","JFK","jfk"]
+];
+const COMPAGNIES = [
+  ["Royal Air Maroc","https://www.royalairmaroc.com/"],["Air Arabia","https://www.airarabia.com/"],["Transavia","https://www.transavia.com/"],
+  ["easyJet","https://www.easyjet.com/"],["Air France","https://www.airfrance.com/"],
+  ["Turkish Airlines","https://www.turkishairlines.com/"],["Emirates","https://www.emirates.com/"],["Qatar Airways","https://www.qatarairways.com/"]
+];
+const $ = id => document.getElementById(id);
+$("villes").append(...VILLES.map(v => new Option("", `${v[0]} (${v[1]})`)));
+const aujourdhui = new Date().toLocaleDateString("sv-SE");
+$("aller").min = $("retour").min = aujourdhui;
+$("aller").addEventListener("change", e => $("retour").min = e.target.value || aujourdhui);
+document.querySelectorAll("[name=type]").forEach(r => r.addEventListener("change", () => $("blocRetour").hidden = r.value === "as"));
+
+function ville(saisie){
+  const s = saisie.trim().toLowerCase();
+  const code = (s.match(/\(([a-z]{3})\)/) || [])[1] || (s.length === 3 ? s : "");
+  const connue = VILLES.find(v => v[1].toLowerCase() === code || v[0].toLowerCase() === s);
+  if (connue) return {nom: connue[0], iata: connue[1], sky: connue[2]};
+  if (code) return {nom: code.toUpperCase(), iata: code.toUpperCase(), sky: code};
+  return null;
+}
+
+function carte(nom, detail, url){
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  const t = document.createElement("strong"); t.textContent = nom + " ↗";
+  const d = document.createElement("span"); d.textContent = detail;
+  a.append(t, d); return a;
+}
+
+$("recherche").addEventListener("submit", e => {
+  e.preventDefault();
+  const ar = document.querySelector("[name=type]:checked").value === "ar";
+  const de = ville($("de").value), vers = ville($("vers").value);
+  const aller = $("aller").value, retour = $("retour").value;
+  const saisieAges = $("enfants").value.trim();
+  const ages = saisieAges ? saisieAges.split(/[\s,;]+/).filter(Boolean).map(Number) : [];
+  let message = "";
+  if (!de || !vers) message = "Choisissez une ville dans la liste ou tapez son code à 3 lettres.";
+  else if (de.iata === vers.iata) message = "Le départ et la destination sont identiques.";
+  else if (!aller || aller < aujourdhui) message = "Choisissez une date aller à venir.";
+  else if (ar && (!retour || retour < aller)) message = "La date retour doit suivre la date aller.";
+  else if (ages.some(a => !Number.isInteger(a) || a < 2 || a > 11)) message = "Âges des enfants : des nombres de 2 à 11.";
+  $("erreur").textContent = message; $("erreur").hidden = !message;
+  $("resultats").hidden = $("compagnies").hidden = !!message;
+  if (message) return;
+
+  const n = Number($("adultes").value);
+  const court = d => d.slice(2).replaceAll("-", "");
+  const sky = `https://www.skyscanner.fr/transport/vols/${de.sky}/${vers.sky}/${court(aller)}/${ar ? court(retour) + "/" : ""}?adultsv2=${n}${ages.length ? "&childrenv2=" + ages.join("%7C") : ""}&cabinclass=economy&rtn=${ar ? 1 : 0}`;
+
+  $("titre").textContent = `${de.nom} → ${vers.nom}`;
+  $("comparateurs").replaceChildren(
+    carte("Skyscanner", "Recherche déjà remplie", sky),
+    carte("Google Flights", "Copiez votre trajet, puis saisissez-le", "https://www.google.com/travel/flights?hl=fr")
+  );
+  const jour = d => d.split("-").reverse().join("/");
+  $("resume").textContent = `${de.nom} (${de.iata}) → ${vers.nom} (${vers.iata}) · aller ${jour(aller)}${ar ? " · retour " + jour(retour) : ""} · ${n} adulte${n > 1 ? "s" : ""}${ages.length ? " · enfant" + (ages.length > 1 ? "s" : "") + " : " + ages.join(", ") + " ans" : ""}`;
+  $("copier").textContent = "Copier mon trajet";
+  $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => carte(c[0], "Site officiel", c[1])));
+  $("resultats").scrollIntoView({behavior: "smooth"});
+});
+$("copier").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("resume").textContent); $("copier").textContent = "Trajet copié"; }
+  catch { getSelection().selectAllChildren($("resume")); $("copier").textContent = "Texte sélectionné : copiez-le"; }
+});
+</script>
+</body>
+</html>
