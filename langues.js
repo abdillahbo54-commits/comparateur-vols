@@ -132,7 +132,18 @@ const TRADUCTIONS = {
   "Langue": ["Language", "اللغة"],
   " ({n} voyageurs)": [" ({n} travellers)", " ({n} مسافرين)"],
   "enfant : {ages} ans": ["child aged {ages}", "عمر الطفل: {ages}"],
-  "enfants : {ages} ans": ["children aged {ages}", "أعمار الأطفال: {ages}"]
+  "enfants : {ages} ans": ["children aged {ages}", "أعمار الأطفال: {ages}"],
+  "Idées de trajets": ["Trip ideas", "أفكار رحلات"],
+  "Touchez une carte : le trajet se remplit, il reste les dates.": ["Tap a card: the route fills in, only the dates are left.", "اضغط على بطاقة: يُملأ المسار ولا يبقى إلا التواريخ."],
+  "Le vrai prix, en trois étapes": ["The real price in three steps", "السعر الحقيقي في ثلاث خطوات"],
+  "Saisissez votre trajet": ["Enter your trip", "أدخل رحلتك"],
+  "Une seule fois, pour tous les voyageurs.": ["Just once, for every traveller.", "مرة واحدة لجميع المسافرين."],
+  "Ouvrez les sites de prix": ["Open the price sites", "افتح مواقع الأسعار"],
+  "Comparateurs et compagnies, à un clic.": ["Comparison sites and airlines, one click away.", "مواقع المقارنة وشركات الطيران بنقرة واحدة."],
+  "Comparez le coût réel": ["Compare the real cost", "قارن التكلفة الحقيقية"],
+  "Notez les offres vues, avec bagages et frais.": ["Note the offers you saw, with bags and fees.", "سجّل العروض التي رأيتها مع الأمتعة والرسوم."],
+  "Vrai prix": ["Real price", "السعر الحقيقي"],
+  "Comparer mes billets": ["Compare my tickets", "قارن تذاكري"]
 };
 
 const cleTexte = s => s.replace(/\s+/g, " ").trim();

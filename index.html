@@ -59,10 +59,10 @@
   .trajet{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(8px,2vw,20px);max-width:440px;margin:10px auto 0}
   .borne{min-width:3.3em;font-size:clamp(1.6rem,5vw,2rem);line-height:1}
   .borne b{display:block;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
-  .borne span{display:block;margin-top:2px;font-size:.82rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9.5em;margin-inline:auto}
+  .borne span{display:block;margin-top:2px;line-height:1.3;font-size:.82rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9.5em;margin-inline:auto}
   .borne.vide b{opacity:.5}
   .borne.vide span{color:var(--brume)}
-  .arc{width:100%;height:auto;overflow:visible;margin-bottom:12px}
+  .arc{width:100%;height:auto;overflow:visible;margin-bottom:15px}
   .arc .route{fill:none;stroke:var(--soleil);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8;vector-effect:non-scaling-stroke}
   .arc circle{fill:var(--soleil)}
   #avion{fill:#fff;filter:drop-shadow(0 4px 6px rgba(6,28,71,.5))}
@@ -256,6 +256,56 @@
     .grille>*{grid-column:1/-1}
     .offre-champs{grid-template-columns:minmax(0,1fr)}
   }
+  /* Décor : motif zellige dans le ciel, Maroc et Paris dessinés à l'horizon. */
+  header{isolation:isolate}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l5.9 5.9h8.3v8.3L48 28l-5.8 5.9v8.3h-8.3L28 48l-5.9-5.8h-8.3v-8.3L8 28l5.8-5.9v-8.3h8.3zM0 28h8M48 28h8M28 0v8M28 48v8' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000,transparent 72%);mask-image:linear-gradient(#000,transparent 72%)}
+  .decor{display:none;position:absolute;z-index:-1;bottom:8px;width:clamp(220px,calc(50vw - 424px),340px);height:auto;pointer-events:none}
+  .decor.gauche{left:0}
+  .decor.droite{right:0}
+  [dir=rtl] .decor.gauche{left:auto;right:0}
+  [dir=rtl] .decor.droite{right:auto;left:0}
+  @media(min-width:1000px){.decor{display:block}}
+
+  .idees .note{margin-bottom:18px}
+  .arches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .arches button{position:relative;display:block;padding:0;border:0;border-radius:18px;background:none;font:inherit;color:#fff;cursor:pointer;aspect-ratio:10/13;transition:transform .3s cubic-bezier(.16,1,.3,1),filter .3s}
+  .arches button:hover{transform:translateY(-6px);filter:drop-shadow(0 18px 18px rgba(6,28,71,.3))}
+  .arches .art{position:absolute;inset:0;border-radius:0 0 18px 18px;overflow:hidden;clip-path:url(#arche)}
+  .arches .art svg{width:100%;height:100%}
+  .arches .legende{position:absolute;inset:auto 0 0;padding:42px 10px 14px;border-radius:0 0 18px 18px;background:linear-gradient(transparent,rgba(5,14,38,.88) 62%);text-align:center}
+  .arches b{display:block;font-size:1.02rem;line-height:1.25;text-wrap:balance}
+  .arches small{display:block;margin-top:3px;font-size:.78rem;letter-spacing:.04em;color:var(--soleil);font-weight:700}
+
+  .methode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(22px,4vw,44px);align-items:center}
+  .pas{list-style:none;counter-reset:pas;margin:18px 0 0;padding:0;display:grid;gap:20px}
+  .pas li{counter-increment:pas;position:relative;padding-inline-start:54px}
+  .pas li::before{content:counter(pas);position:absolute;inset-inline-start:0;top:2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soleil);color:var(--encre);font-weight:800}
+  .pas li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:18px;top:44px;bottom:-18px;border-inline-start:2px dashed #9dbbe6}
+  .pas b{display:block;font-size:1.1rem;color:var(--nuit)}
+  .pas span{display:block;color:var(--gris);font-size:.95rem}
+  .recu{padding:22px 22px 20px;border-radius:20px;background:linear-gradient(160deg,var(--nuit),var(--encre));color:#fff;rotate:1.5deg;box-shadow:var(--ombre)}
+  [dir=rtl] .recu{rotate:-1.5deg}
+  .recu dl{margin:0;display:grid;gap:13px}
+  .recu dl div{display:flex;align-items:baseline;gap:10px}
+  .recu dt{font-weight:600;color:var(--brume)}
+  .recu dt::before{content:"+ ";color:var(--soleil)}
+  .recu div:first-child dt::before,.recu .total dt::before{content:none}
+  .recu dd{flex:1;margin:0;border-bottom:2px dotted rgba(207,224,255,.4)}
+  .recu .total{margin-top:6px;padding-top:15px;border-top:2px dashed rgba(207,224,255,.35)}
+  .recu .total dt{font-size:1.35rem;font-weight:800;color:var(--soleil)}
+  .recu .total dd{border-bottom:3px solid var(--soleil)}
+  .recu button{width:100%;min-height:48px;margin-top:20px;border:0;border-radius:13px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;cursor:pointer;transition:background .2s}
+  .recu button:hover{background:#ffd77f}
+
+  .carte.verifier{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l5.9 5.9h8.3v8.3L48 28l-5.8 5.9v8.3h-8.3L28 48l-5.9-5.8h-8.3v-8.3L8 28l5.8-5.9v-8.3h8.3zM0 28h8M48 28h8M28 0v8M28 48v8' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E"),linear-gradient(150deg,var(--encre),var(--nuit))}
+  .pied{margin-top:14px;padding-top:30px;background:var(--encre)}
+  .pied .guides a{color:var(--soleil)}
+  .pied footer{color:var(--brume)}
+
+  @media(max-width:720px){
+    .arches{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .methode{grid-template-columns:minmax(0,1fr)}
+  }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <!-- Travelpayouts Drive (script externe). Les fonctions se règlent dans le compte Travelpayouts. -->
@@ -286,6 +336,8 @@
     </svg>
     <div class="borne vide" id="borneVers"><b>PAR</b><span>Destination</span></div>
   </div>
+  <svg class="decor gauche" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V98L52 58L92 92L142 46L206 108L242 88L300 140V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M0 170V128H150V170Z"/><rect x="0" y="121" width="8" height="8"/><rect x="14" y="121" width="8" height="8"/><rect x="28" y="121" width="8" height="8"/><rect x="42" y="121" width="8" height="8"/><rect x="56" y="121" width="8" height="8"/><rect x="70" y="121" width="8" height="8"/><rect x="84" y="121" width="8" height="8"/><rect x="98" y="121" width="8" height="8"/><rect x="112" y="121" width="8" height="8"/><rect x="126" y="121" width="8" height="8"/><rect x="140" y="121" width="8" height="8"/><path d="M94 170V46H126V170ZM99 46V32H121V46ZM106 32V20H114V32Z"/><path d="M94 46v-6h6v6zM107 46v-6h6v6zM120 46v-6h6v6z"/><path d="M109.200 20V6h1.600v14z"/><circle cx="110" cy="13" r="2.800"/><circle cx="110" cy="7" r="1.900"/><g transform="translate(180 100)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g><g transform="translate(232 122) scale(.72)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g></g><g fill="#ffc857"><path d="M48 170V150Q48 138 62 130Q76 138 76 150V170Z" opacity=".9"/><path d="M104 74V64Q104 59 110 56Q116 59 116 64V74Z"/><rect x="105" y="94" width="3" height="5" rx="1"/><rect x="112" y="94" width="3" height="5" rx="1"/><rect x="16" y="140" width="3" height="5" rx="1"/><rect x="28" y="140" width="3" height="5" rx="1"/><rect x="130" y="140" width="3" height="5" rx="1"/></g></svg>
+  <svg class="decor droite" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V138H34V122H62V134H88V112H104V128H140V150H236V118H258V104H272V126H300V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M159 2H161L162.500 36C166 80 176 122 202 170H184C178 150 171 142 160 142S142 150 136 170H118C144 122 154 80 157.500 36Z"/><path d="M141 108H179V114H141ZM149 66H171V71H149Z"/><path d="M210 170V130L219 114H284L293 130V170ZM28 170V142L36 128H92L100 142V170Z"/><path d="M228 114v-11h7v11zM262 114v-9h6v9zM48 128v-10h7v10z"/></g><g fill="#ffc857"><rect x="222" y="136" width="4" height="7" rx="1"/><rect x="236" y="136" width="4" height="7" rx="1"/><rect x="250" y="136" width="4" height="7" rx="1"/><rect x="264" y="136" width="4" height="7" rx="1"/><rect x="278" y="136" width="4" height="7" rx="1"/><rect x="42" y="146" width="4" height="7" rx="1"/><rect x="56" y="146" width="4" height="7" rx="1"/><rect x="70" y="146" width="4" height="7" rx="1"/><rect x="84" y="146" width="4" height="7" rx="1"/><circle cx="160" cy="3" r="2.500"/></g></svg>
   <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
 </header>
 
@@ -364,6 +416,39 @@
     <p id="verdict" role="status"></p>
   </section>
 
+  <section class="idees" aria-labelledby="titreIdees">
+    <svg class="sr" aria-hidden="true"><clipPath id="arche" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .26 .13 .5 0C.74 .13 1 .2 1 .4V1Z"/></clipPath></svg>
+    <h2 id="titreIdees">Idées de trajets</h2>
+    <p class="note">Touchez une carte : le trajet se remplit, il reste les dates.</p>
+    <div class="arches">
+      <button type="button" data-de="CMN" data-vers="PAR"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielParis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f63"/><stop offset=".5" stop-color="#7457a8"/><stop offset=".82" stop-color="#ffab91"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielParis)"/><circle cx="54" cy="104" r="22" fill="#ffe0b0"/><g fill="#1d1549"><path d="M117 40H119L120.500 74C124 112 134 150 160 196H142C136 178 129 170 118 170S100 178 94 196H76C102 150 112 112 115.500 74Z"/><path d="M99 138H137V144H99ZM107 100H129V105H107Z"/><path d="M0 260V180L10 166H48L56 180V196H84V186L94 174H130V196H146L156 178H192L200 192V260Z"/></g><g fill="#ffc857"><rect x="14" y="184" width="5" height="8" rx="1"/><rect x="27" y="184" width="5" height="8" rx="1"/><rect x="40" y="184" width="5" height="8" rx="1"/><rect x="162" y="192" width="5" height="8" rx="1"/><rect x="175" y="192" width="5" height="8" rx="1"/><rect x="100" y="188" width="5" height="8" rx="1"/><rect x="113" y="188" width="5" height="8" rx="1"/></g></svg></span><span class="legende"><b>Casablanca → Paris</b><small dir="ltr">CMN · PAR</small></span></button>
+      <button type="button" data-de="PAR" data-vers="RAK"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielMarrakech" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553f"/><stop offset=".5" stop-color="#ff9259"/><stop offset=".82" stop-color="#ffd27a"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielMarrakech)"/><circle cx="142" cy="76" r="25" fill="#fff0c2"/><path d="M0 190V132L38 98L70 128L116 84L168 136L200 114V190Z" fill="#b4564a"/><path d="M23 112L38 98L52 112L44 109L38 116L31 108ZM99 100L116 84L134 103L124 99L117 108L109 99Z" fill="#fff1e2"/><g fill="#6b2418"><path d="M0 260V178H200V260Z"/><path d="M54 180V82H86V180ZM59 82V68H81V82ZM66 68V56H74V68ZM69.200 56V42H70.800V56Z"/><circle cx="70" cy="49" r="3"/><circle cx="70" cy="43" r="2"/><g transform="translate(132 108)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#6b2418" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#6b2418"/></g><g transform="translate(164 132) scale(.75)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#6b2418" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#6b2418"/></g></g><g fill="#ffc857"><path d="M64 112V101Q64 96 70 93Q76 96 76 101V112Z"/><rect x="65" y="132" width="3" height="5" rx="1"/><rect x="72" y="132" width="3" height="5" rx="1"/></g></svg></span><span class="legende"><b>Paris → Marrakech</b><small dir="ltr">PAR · RAK</small></span></button>
+      <button type="button" data-de="CMN" data-vers="IST"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielIstanbul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3566"/><stop offset=".5" stop-color="#8a4f86"/><stop offset=".82" stop-color="#ff9c6b"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielIstanbul)"/><circle cx="152" cy="98" r="21" fill="#ffd9a8"/><g fill="#14294d"><path d="M64 158Q64 118 102 112Q140 118 140 158ZM46 170Q46 146 68 143Q90 146 90 170ZM114 170Q114 146 136 143Q158 146 158 170ZM101 112V102H103V112Z"/><path d="M40 156H164V188H40Z"/><path d="M24 188V82L28 62L32 82V188ZM170 188V82L174 62L178 82V188Z"/><path d="M21 108H35V113H21ZM167 108H181V113H167ZM22 140H34V144H22ZM168 140H180V144H168Z"/><path d="M0 188H200V260H0Z" fill="#102342"/></g><g fill="#ffc857"><rect x="58" y="172" width="4" height="9" rx="1"/><rect x="72" y="172" width="4" height="9" rx="1"/><rect x="86" y="172" width="4" height="9" rx="1"/><rect x="100" y="172" width="4" height="9" rx="1"/><rect x="114" y="172" width="4" height="9" rx="1"/><rect x="128" y="172" width="4" height="9" rx="1"/><rect x="142" y="172" width="4" height="9" rx="1"/></g><path d="M30 200H78M112 207H168M62 216H108" stroke="#ff9c6b" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span><span class="legende"><b>Casablanca → Istanbul</b><small dir="ltr">CMN · IST</small></span></button>
+      <button type="button" data-de="CMN" data-vers="DXB"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielDubai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05495a"/><stop offset=".5" stop-color="#1d9490"/><stop offset=".82" stop-color="#ffe0a0"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielDubai)"/><circle cx="46" cy="88" r="20" fill="#fff3cf"/><g fill="#0b3a46"><path d="M107 34H109V62L113 66V96L118 101V132L123 138V186H93V138L98 132V101L103 96V66L107 62Z"/><path d="M26 186V132H48V186ZM54 186V112L66 100V186ZM132 186V120H150V186ZM155 186V104Q172 118 176 186Z"/></g><g fill="#ffc857"><rect x="31" y="140" width="3" height="5" rx="1"/><rect x="39" y="140" width="3" height="5" rx="1"/><rect x="31" y="154" width="3" height="5" rx="1"/><rect x="39" y="154" width="3" height="5" rx="1"/><rect x="137" y="130" width="3" height="5" rx="1"/><rect x="137" y="146" width="3" height="5" rx="1"/><rect x="105" y="110" width="3" height="5" rx="1"/><rect x="105" y="128" width="3" height="5" rx="1"/><rect x="105" y="146" width="3" height="5" rx="1"/></g><path d="M0 260V188Q52 168 104 186T200 180V260Z" fill="#d89a4a"/><path d="M0 260V214Q66 188 128 210T200 206V260Z" fill="#8c5524"/></svg></span><span class="legende"><b>Casablanca → Dubaï</b><small dir="ltr">CMN · DXB</small></span></button>
+    </div>
+  </section>
+
+  <section class="carte methode" aria-labelledby="titreMethode">
+    <div>
+      <h2 id="titreMethode">Le vrai prix, en trois étapes</h2>
+      <ol class="pas">
+        <li><b>Saisissez votre trajet</b><span>Une seule fois, pour tous les voyageurs.</span></li>
+        <li><b>Ouvrez les sites de prix</b><span>Comparateurs et compagnies, à un clic.</span></li>
+        <li><b>Comparez le coût réel</b><span>Notez les offres vues, avec bagages et frais.</span></li>
+      </ol>
+    </div>
+    <div class="recu">
+      <dl>
+        <div><dt>Prix affiché</dt><dd></dd></div>
+        <div><dt>Bagages</dt><dd></dd></div>
+        <div><dt>Sièges</dt><dd></dd></div>
+        <div><dt>Autres frais</dt><dd></dd></div>
+        <div class="total"><dt>Vrai prix</dt><dd></dd></div>
+      </dl>
+      <button type="button" id="comparerBillets">Comparer mes billets</button>
+    </div>
+  </section>
+
   <section class="carte verifier">
     <h2>Avant de payer</h2>
     <p>Vérifiez ces quatre points.</p>
@@ -376,6 +461,7 @@
   </section>
 </main>
 
+<div class="pied">
 <nav class="guides" aria-label="Guides par trajet">
   <a href="vol-casablanca-paris.html" data-guide="vol-casablanca-paris">Vol Casablanca – Paris : bagages et vrai prix</a>
 </nav>
@@ -383,6 +469,7 @@
 <footer id="mention">
   CapAsfar ne vend aucun billet. Le site charge un script de Travelpayouts : certains liens et offres peuvent être affiliés et rapporter une commission à CapAsfar. La réservation et le paiement se font sur le site choisi.
 </footer>
+</div>
 
 <template id="modeleEtape"><div class="etape" role="group">
   <div class="tete"><b></b><button type="button" class="retirer">Retirer ce vol</button></div>
@@ -988,6 +1075,19 @@ $("taux").querySelectorAll("label").forEach(l => l.querySelector("input").addEve
 }));
 $("ajouterOffre").addEventListener("click", () => { ajouterOffre(); classer(); garderOffres(); });
 $("vraiPrix").addEventListener("input", () => { classer(); garderOffres(); });
+
+// Cartes « idées de trajets » : elles remplissent le départ et la destination.
+document.querySelectorAll(".arches button").forEach(b => {
+  const choix = [["de", ville(b.dataset.de)], ["vers", ville(b.dataset.vers)]];
+  b.querySelector("b").textContent = `${choix[0][1].nom} ${FLECHE} ${choix[1][1].nom}`;
+  b.addEventListener("click", () => {
+    choix.forEach(([id, v]) => { $(id).value = `${v.nom} (${v.iata})`; $(id).dispatchEvent(new Event("change", {bubbles: true})); });
+    borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+    $("recherche").scrollIntoView({behavior: calme ? "auto" : "smooth"});
+    $("aller").focus({preventScroll: true});
+  });
+});
+$("comparerBillets").addEventListener("click", () => $("ouvrirCalcul").click());
 
 // « &calcul=1 » dans l'adresse ouvre directement le calcul du vrai prix.
 if (demande.get("calcul") === "1") $("ouvrirCalcul").click();
