@@ -148,7 +148,9 @@
   .vol-liens a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--bleu);border-radius:999px;background:#fff;color:var(--nuit);text-decoration:none;font-weight:700}
   .vol-liens a:first-child{background:var(--bleu);color:#fff}
   .vol-liens svg{width:18px;height:18px}
-  .separes{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#fff1cc;color:var(--texte);font-size:.92rem}
+  .separes{margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#fff1cc;color:var(--texte);font-size:.92rem}
+  .vol-par-vol{margin-top:18px}
+  .vol-par-vol summary{padding:12px 4px;color:var(--nuit);font-weight:800;cursor:pointer}
   .principal{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:0;border-radius:15px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 14px 26px -14px rgba(178,119,0,.85);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s}
   .principal:hover{background:#ffd77f;transform:translateY(-2px)}
   .principal:active{transform:translateY(0)}
@@ -391,14 +393,17 @@
         <div><dt>Voyageurs</dt><dd id="voyageurs"></dd></div>
       </dl>
     </div>
-    <ol class="parcours" id="parcours" hidden></ol>
-    <p class="separes" id="separes" hidden>Ouverts un par un, ces vols sont des billets séparés : si un retard vous fait manquer le suivant, la compagnie suivante n'est en général pas tenue de vous replacer. Gardez au moins un jour entre deux vols.</p>
     <div class="copie"><p id="resume"></p><button type="button" id="copier">Copier mon trajet</button></div>
     <div class="comparer">
       <h2 id="titreComparer">Comparer les prix</h2>
       <p class="note" id="noteComparer">Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.</p>
       <div class="liens" id="comparateurs"></div>
     </div>
+    <details class="vol-par-vol" id="volParVol" hidden>
+      <summary>Ou chercher vol par vol, en billets séparés</summary>
+      <p class="separes">Ouverts un par un, ces vols sont des billets séparés : si un retard vous fait manquer le suivant, la compagnie suivante n'est en général pas tenue de vous replacer. Gardez au moins un jour entre deux vols.</p>
+      <ol class="parcours" id="parcours"></ol>
+    </details>
   </section>
 
   <section class="carte" id="compagnies" hidden>
@@ -502,7 +507,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=eedd7a09"></script>
+<script src="langues.js?v=72af30c2"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
@@ -1132,12 +1137,12 @@ $("recherche").addEventListener("submit", e => {
   const {de, vers, date: aller} = vols[0];
   const affilie = LIEN_AFFILIE ? [carte("Aviasales", t("Lien affilié · copiez votre trajet, puis saisissez-le"), LIEN_AFFILIE, "sponsored noopener")] : [];
   $("billet").hidden = md;
-  $("parcours").hidden = $("separes").hidden = !md;
+  $("volParVol").hidden = !md;
 
   if (md) {
     $("titre").textContent = t("Trajet multi-destinations");
     $("parcours").replaceChildren(...vols.map((v, i) => ligneVol(v, i, n, ages)));
-    $("titreComparer").textContent = t("Un seul billet pour tout le trajet ?");
+    $("titreComparer").textContent = t("Tous vos vols en une seule recherche");
     $("noteComparer").textContent = t("Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.");
     $("comparateurs").replaceChildren(...affilie, carte("Google Flights", t("Billet unique, tous les vols préremplis"), lienGoogle(vols, MULTI, n, ages.length)));
     $("resume").textContent = vols.map((v, i) => t("Vol {n} : {de} {fleche} {vers} le {date}", {n: i + 1, de: `${v.de.nom} (${v.de.iata})`, fleche: FLECHE, vers: `${v.vers.nom} (${v.vers.iata})`, date: jour(v.date)})).join(" · ") + " · " + voyageurs;
