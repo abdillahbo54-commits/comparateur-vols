@@ -6,6 +6,18 @@
 <meta name="theme-color" content="#061c47">
 <title>CapSafar · Préparer et comparer vos vols</title>
 <meta name="description" content="CapSafar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
+<!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, X). Ces adresses changent avec le nom de domaine. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="CapSafar">
+<meta property="og:title" content="CapSafar · Quel vol coûte vraiment le moins cher ?">
+<meta property="og:description" content="Préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
+<meta property="og:url" content="https://abdillahbo54-commits.github.io/comparateur-vols/">
+<meta property="og:image" content="https://abdillahbo54-commits.github.io/comparateur-vols/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CapSafar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230b2e6f'/%3E%3Cpath transform='rotate(-35)' fill='%23ffc857' d='M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z'/%3E%3C/svg%3E">
 <style>
   :root{--encre:#061c47;--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#52617c;--bord:#cfdcf0;--brume:#cfe0ff;
@@ -60,6 +72,20 @@
   .champ input::placeholder{color:#5f6e8a;font-weight:400}
   .champ input:hover,.champ select:hover{border-color:var(--bleu)}
   .champ input:focus,.champ select:focus{background:#fff;border-color:var(--bleu);outline:3px solid rgba(22,104,214,.35);outline-offset:0}
+  .titre-champ{display:block;margin-bottom:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .compteur{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 5px;border:1.5px solid var(--bord);border-radius:13px;background:#f7faff}
+  .compteur button{width:42px;height:42px;border:0;border-radius:10px;background:#dcebff;color:var(--nuit);font:inherit;font-size:1.4rem;font-weight:700;line-height:1;cursor:pointer}
+  .compteur button:hover{background:#cadfff}
+  .compteur button:disabled{opacity:.35;cursor:default}
+  .compteur output{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .ages{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+  .ages .champ{display:grid;gap:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .aide{display:block;margin-top:6px;font-size:.82rem;color:var(--gris)}
+  .raccourci{display:block;margin:12px auto 0;padding:8px 10px;border:0;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .suggestions{position:absolute;z-index:5;margin:4px 0 0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:#fff;border:1.5px solid var(--bord);border-radius:13px;box-shadow:var(--ombre)}
+  .suggestions li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 10px;border-radius:9px;cursor:pointer;font-weight:600}
+  .suggestions li small{color:var(--gris);font-weight:400}
+  .suggestions li:hover,.suggestions li[aria-selected=true]{background:var(--ciel)}
   .etapes{grid-column:1/-1;display:grid;gap:16px}
   .vol1{grid-column:1/-1;margin:0 0 -8px;font-weight:800;color:var(--nuit)}
   .grille.multi #blocAller{grid-column:1/-1}
@@ -73,11 +99,17 @@
   #ajouter:hover,#ajouterOffre:hover{background:var(--ciel)}
   .monnaie{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.88rem;color:var(--nuit)}
   .monnaie select{height:40px;padding:0 10px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:700;background:#f7faff;color:var(--texte)}
+  .pour{margin:10px 0 0;font-size:.88rem;color:var(--gris)}
   #offres{display:grid;gap:18px;margin:18px 0 16px}
   .offre{border-top:1px solid var(--bord);padding-top:14px}
   .offre .tete{margin-bottom:10px}
   .offre .tete b{color:var(--nuit)}
-  .offre-champs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .offre-champs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .taux{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;padding:12px 16px 16px;border:1.5px solid var(--bord);border-radius:14px;min-width:0}
+  .taux legend{padding:0 6px;font-weight:800;color:var(--nuit)}
+  .taux p{flex-basis:100%;margin:0;font-size:.88rem;color:var(--gris)}
+  .taux label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--nuit);white-space:nowrap}
+  .taux input{width:7em;height:44px;padding:0 12px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:600;background:#f7faff;color:var(--texte)}
   #classement{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
   #classement li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;padding:14px 18px;border-radius:14px;background:var(--ciel);overflow-wrap:anywhere}
   #classement li:first-child{background:var(--nuit);color:#fff}
@@ -161,10 +193,14 @@
     .talon::after{left:auto;right:-12px}
     .verifier ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  @media(max-width:820px){
+    .offre-champs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
   @media(max-width:600px){
     .grille,.rangees,.etape-champs{grid-template-columns:minmax(0,1fr)}
-    .offre-champs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .offre-champs{gap:12px}
     .offre-champs .champ input,.offre-champs .champ select{padding:0 8px;font-size:1rem}
+    .offre-champs .champ select.o-baseFrais{font-size:.9rem;padding:0 4px}
     #classement b{font-size:1.2rem}
     .types{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:16px}
     .types span{display:flex;align-items:center;justify-content:center;min-height:50px;height:100%;padding:6px 4px;border-radius:12px;font-size:.82rem;line-height:1.2;text-align:center}
@@ -174,6 +210,9 @@
     .arc circle{r:12px}
     .billet-route{gap:8px}
     .liaison svg{width:22px;height:22px}
+  }
+  @media(max-width:360px){
+    .offre-champs{grid-template-columns:minmax(0,1fr)}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -204,20 +243,25 @@
     </div>
     <div class="grille" id="grille">
       <p class="vol1" id="titreVol1" hidden>Vol 1</p>
-      <div class="champ"><label for="de">Départ</label><input id="de" list="villes" placeholder="Casablanca (CMN)" autocomplete="off"></div>
-      <div class="champ"><div class="tete"><label for="vers">Destination</label><button type="button" id="inverser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Inverser</button></div><input id="vers" list="villes" placeholder="Paris (PAR)" autocomplete="off"></div>
+      <div class="champ"><label for="de">Départ</label><input id="de" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Casablanca (CMN)" autocomplete="off"></div>
+      <div class="champ"><div class="tete"><label for="vers">Destination</label><button type="button" id="inverser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Inverser</button></div><input id="vers" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Paris (PAR)" autocomplete="off"></div>
       <div class="champ" id="blocAller"><label for="aller">Date aller</label><input id="aller" type="date"></div>
-      <div class="champ" id="blocRetour"><label for="retour">Date retour</label><input id="retour" type="date"></div>
+      <div class="champ" id="blocRetour"><label for="retour">Date retour</label><input id="retour" type="date" aria-describedby="aideRetour"><small class="aide" id="aideRetour" hidden>Proposée 7 jours après l'aller, modifiable.</small></div>
       <div class="etapes" id="blocEtapes" hidden>
         <div id="etapes"></div>
         <button type="button" id="ajouter">Ajouter un vol</button>
       </div>
-      <div class="champ"><label for="adultes">Adultes</label><select id="adultes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
-      <div class="champ"><label for="enfants">Âges des enfants (2 à 11 ans)</label><input id="enfants" placeholder="ex. 9, 5" inputmode="numeric"></div>
+      <div class="champ"><span class="titre-champ" id="titreAdultes">Adultes</span>
+        <div class="compteur" role="group" aria-labelledby="titreAdultes"><button type="button" data-qui="adultes" data-pas="-1" aria-label="Retirer un adulte">−</button><output id="nbAdultes">1</output><button type="button" data-qui="adultes" data-pas="1" aria-label="Ajouter un adulte">+</button></div>
+        <input type="hidden" id="adultes" value="1"></div>
+      <div class="champ"><span class="titre-champ" id="titreEnfants">Enfants (2 à 11 ans)</span>
+        <div class="compteur" role="group" aria-labelledby="titreEnfants"><button type="button" data-qui="enfants" data-pas="-1" aria-label="Retirer un enfant">−</button><output id="nbEnfants">0</output><button type="button" data-qui="enfants" data-pas="1" aria-label="Ajouter un enfant">+</button></div></div>
+      <div class="ages" id="ages" hidden></div>
     </div>
-    <datalist id="villes"></datalist>
     <button type="submit" class="principal">Préparer ma recherche <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+    <button type="button" class="raccourci" id="ouvrirCalcul">Déjà repéré des billets ? Comparer leur vrai prix</button>
     <p id="erreur" role="alert" hidden></p>
+    <ul class="suggestions" id="suggestions" role="listbox" aria-label="Villes proposées" hidden></ul>
   </form>
 
   <section id="resultats" hidden>
@@ -246,9 +290,17 @@
 
   <section class="carte" id="vraiPrix" hidden>
     <h2>Le moins cher, tout compris</h2>
-    <p class="note">Notez ici les offres vues sur les sites. Les frais se comptent pour tout le voyage&nbsp;: tous les voyageurs, tous les vols. Laissez vide ce que vous ne connaissez pas. Ces montants restent sur votre appareil.</p>
-    <label class="monnaie">Monnaie <select id="monnaie"><option>DH</option><option>€</option><option>$</option></select></label>
+    <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Laissez vide ce que vous ne connaissez pas. Ces montants restent sur votre appareil.</p>
+    <label class="monnaie">Comparer en <select id="monnaie"><option>DH</option><option>€</option><option>$</option></select></label>
+    <p class="pour" id="pour"></p>
     <div id="offres"></div>
+    <fieldset class="taux" id="taux" hidden>
+      <legend>Taux de change</legend>
+      <p>Indiquez celui de votre banque ou de votre carte&nbsp;: aucun taux n'est prérempli.</p>
+      <label data-devise="DH"><span class="de">1 DH =</span><input inputmode="decimal" autocomplete="off"><span class="vers"></span></label>
+      <label data-devise="€"><span class="de">1 € =</span><input inputmode="decimal" autocomplete="off"><span class="vers"></span></label>
+      <label data-devise="$"><span class="de">1 $ =</span><input inputmode="decimal" autocomplete="off"><span class="vers"></span></label>
+    </fieldset>
     <button type="button" id="ajouterOffre">Ajouter une offre</button>
     <ol id="classement" aria-label="Offres, de la moins chère à la plus chère" hidden></ol>
     <p id="verdict" role="status"></p>
@@ -279,8 +331,8 @@
 <template id="modeleEtape"><div class="etape" role="group">
   <div class="tete"><b></b><button type="button" class="retirer">Retirer ce vol</button></div>
   <div class="etape-champs">
-    <label class="champ">Départ<input class="e-de" list="villes" autocomplete="off"></label>
-    <label class="champ">Destination<input class="e-vers" list="villes" autocomplete="off"></label>
+    <label class="champ">Départ<input class="e-de" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label>
+    <label class="champ">Destination<input class="e-vers" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label>
     <label class="champ">Date<input class="e-date" type="date"></label>
   </div>
 </div></template>
@@ -288,37 +340,72 @@
   <div class="tete"><b></b><button type="button" class="retirer">Retirer cette offre</button></div>
   <div class="offre-champs">
     <label class="champ">Vu sur<input class="o-nom" autocomplete="off" placeholder="site ou compagnie"></label>
+    <label class="champ">Montants en<select class="o-devise"><option>DH</option><option>€</option><option>$</option></select></label>
     <label class="champ">Prix affiché<input class="o-prix" inputmode="decimal" autocomplete="off"></label>
     <label class="champ">Ce prix est<select class="o-base"><option value="tous">pour tous</option><option value="un">par personne</option></select></label>
     <label class="champ">Bagages<input class="o-bagages" inputmode="decimal" autocomplete="off"></label>
     <label class="champ">Sièges<input class="o-sieges" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">Bagages et sièges<select class="o-baseFrais"><option value="tous">au total</option><option value="un">par pers. et trajet</option></select></label>
     <label class="champ">Autres frais<input class="o-autres" inputmode="decimal" autocomplete="off" placeholder="paiement, navette"></label>
   </div>
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
 <script>
-// [nom, code IATA, code Skyscanner]
-const VILLES = [
-  ["Casablanca","CMN","cmn"],["Marrakech","RAK","rak"],["Agadir","AGA","aga"],["Tanger","TNG","tng"],["Rabat","RBA","rba"],["Fès","FEZ","fez"],["Nador","NDR","ndr"],["Oujda","OUD","oud"],
-  ["Paris","PAR","pari"],["Lyon","LYS","lys"],["Marseille","MRS","mrs"],["Toulouse","TLS","tls"],["Bordeaux","BOD","bod"],["Nice","NCE","nce"],["Nantes","NTE","nte"],["Lille","LIL","lil"],
-  ["Bruxelles","BRU","bru"],["Amsterdam","AMS","ams"],["Francfort","FRA","fra"],["Genève","GVA","gva"],["Madrid","MAD","mad"],["Barcelone","BCN","bcn"],["Malaga","AGP","agp"],["Lisbonne","LIS","lis"],["Rome","FCO","fco"],
-  ["Istanbul","IST","ist"],["Dubaï","DXB","dxb"],["Doha","DOH","doh"],["Djeddah","JED","jed"],["Le Caire","CAI","cai"],["Tunis","TUN","tun"],["Alger","ALG","alg"],["Dakar","DSS","dss"],["Montréal","YUL","yul"],["New York JFK","JFK","jfk"]
-];
+// Par pays : "Nom:CODE", ou "Nom:CODE:code Skyscanner" quand ce dernier diffère.
+const PAYS = {
+  "Maroc": "Casablanca:CMN,Marrakech:RAK,Agadir:AGA,Tanger:TNG,Rabat:RBA,Fès:FEZ,Nador:NDR,Oujda:OUD,Essaouira:ESU,Ouarzazate:OZZ,Dakhla:VIL,Laâyoune:EUN,Al Hoceïma:AHU,Errachidia:ERH,Béni Mellal:BEM,Tétouan:TTU,Guelmim:GLN,Zagora:OZG",
+  "France": "Paris:PAR:pari,Lyon:LYS,Marseille:MRS,Toulouse:TLS,Bordeaux:BOD,Nice:NCE,Nantes:NTE,Lille:LIL,Paris Beauvais:BVA,Montpellier:MPL,Strasbourg:SXB,Bâle-Mulhouse:BSL,Rennes:RNS,Brest:BES,Clermont-Ferrand:CFE,Perpignan:PGF,Toulon:TLN,Pau:PUF,Biarritz:BIQ,Grenoble:GNB,Nîmes:FNI,Ajaccio:AJA,Bastia:BIA,La Réunion:RUN,Pointe-à-Pitre:PTP,Fort-de-France:FDF,Cayenne:CAY",
+  "Belgique": "Bruxelles:BRU,Bruxelles Charleroi:CRL",
+  "Pays-Bas": "Amsterdam:AMS,Rotterdam:RTM,Eindhoven:EIN",
+  "Luxembourg": "Luxembourg:LUX",
+  "Espagne": "Madrid:MAD,Barcelone:BCN,Malaga:AGP,Valence:VLC,Séville:SVQ,Bilbao:BIO,Alicante:ALC,Palma de Majorque:PMI,Tenerife Sud:TFS,Grande Canarie:LPA",
+  "Portugal": "Lisbonne:LIS,Porto:OPO,Faro:FAO,Madère:FNC",
+  "Italie": "Rome:FCO,Milan:MIL:mila,Venise:VCE,Naples:NAP,Bologne:BLQ,Turin:TRN,Florence:FLR,Pise:PSA,Catane:CTA,Palerme:PMO",
+  "Royaume-Uni": "Londres:LON:lond,Manchester:MAN,Birmingham:BHX,Édimbourg:EDI",
+  "Irlande": "Dublin:DUB",
+  "Allemagne": "Francfort:FRA,Berlin:BER,Munich:MUC,Düsseldorf:DUS,Cologne:CGN,Hambourg:HAM,Stuttgart:STR",
+  "Suisse": "Genève:GVA,Zurich:ZRH",
+  "Autriche": "Vienne:VIE",
+  "Europe": "Copenhague:CPH,Oslo:OSL,Stockholm:ARN,Helsinki:HEL,Reykjavik:KEF,Prague:PRG,Budapest:BUD,Varsovie:WAW,Bucarest:OTP,Sofia:SOF,Athènes:ATH,Malte:MLA",
+  "Turquie": "Istanbul:IST,Antalya:AYT,Ankara:ESB,Izmir:ADB",
+  "Moyen-Orient": "Dubaï:DXB,Abu Dhabi:AUH,Doha:DOH,Djeddah:JED,Médine:MED,Riyad:RUH,Mascate:MCT,Koweït:KWI,Manama:BAH,Beyrouth:BEY,Amman:AMM",
+  "Égypte": "Le Caire:CAI,Hurghada:HRG,Charm el-Cheikh:SSH",
+  "Maghreb": "Tunis:TUN,Djerba:DJE,Alger:ALG,Oran:ORN,Constantine:CZL,Nouakchott:NKC",
+  "Afrique": "Dakar:DSS,Abidjan:ABJ,Bamako:BKO,Conakry:CKY,Ouagadougou:OUA,Niamey:NIM,Lomé:LFW,Cotonou:COO,Lagos:LOS,Accra:ACC,Douala:DLA,Yaoundé:NSI,Libreville:LBV,Brazzaville:BZV,Kinshasa:FIH,N'Djamena:NDJ,Banjul:BJL,Bissau:OXB,Freetown:FNA,Monrovia:ROB,Praia:RAI,Nairobi:NBO,Addis-Abeba:ADD,Johannesburg:JNB,Le Cap:CPT,Maurice:MRU,Antananarivo:TNR,Zanzibar:ZNZ",
+  "Canada": "Montréal:YUL,Québec:YQB,Toronto:YYZ",
+  "Amériques": "New York JFK:JFK,Washington:IAD,Boston:BOS,Chicago:ORD,Miami:MIA,Los Angeles:LAX,Cancún:CUN,Mexico:MEX,La Havane:HAV,Punta Cana:PUJ,São Paulo:GRU,Rio de Janeiro:GIG,Buenos Aires:EZE",
+  "Asie": "Bangkok:BKK,Phuket:HKT,Kuala Lumpur:KUL,Singapour:SIN,Bali:DPS,Jakarta:CGK,Manille:MNL,Hô Chi Minh-Ville:SGN,Hanoï:HAN,Hong Kong:HKG,Pékin:PEK,Shanghai:PVG,Séoul:ICN,Tokyo Narita:NRT,Tokyo Haneda:HND,Delhi:DEL,Bombay:BOM,Malé:MLE,Colombo:CMB,Karachi:KHI,Tbilissi:TBS,Bakou:GYD,Tachkent:TAS",
+  "Australie": "Sydney:SYD"
+};
+// [nom, code IATA, code Skyscanner, pays]
+const VILLES = Object.entries(PAYS).flatMap(([pays, liste]) => liste.split(",").map(v => {
+  const [nom, code, sky] = v.split(":");
+  return [nom, code, sky || code.toLowerCase(), pays];
+}));
 const COMPAGNIES = [
   ["Royal Air Maroc","https://www.royalairmaroc.com/"],["Air Arabia","https://www.airarabia.com/"],["Transavia","https://www.transavia.com/"],
-  ["easyJet","https://www.easyjet.com/"],["Air France","https://www.airfrance.com/"],
+  ["easyJet","https://www.easyjet.com/"],["Vueling","https://www.vueling.com/"],["Air France","https://www.airfrance.com/"],
   ["Turkish Airlines","https://www.turkishairlines.com/"],["Emirates","https://www.emirates.com/"],["Qatar Airways","https://www.qatarairways.com/"]
 ];
 // Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
 // Vide : aucun lien affilié. Rempli : la carte Aviasales remplace Skyscanner et la mention change.
 const LIEN_AFFILIE = "";
 const $ = id => document.getElementById(id);
-if (LIEN_AFFILIE) $("mention").textContent = "CapSafar ne vend aucun billet.Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.";
-$("villes").append(...VILLES.map(v => new Option("", `${v[0]} (${v[1]})`)));
+if (LIEN_AFFILIE) $("mention").textContent = "CapSafar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.";
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
-$("aller").addEventListener("change", e => $("retour").min = e.target.value || aujourdhui);
+const plusJours = (date, n) => { const d = new Date(date + "T12:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+// Sans date retour valable, on en propose une : son calendrier s'ouvre alors au bon mois.
+$("aller").addEventListener("change", e => {
+  const aller = e.target.value;
+  $("retour").min = aller || aujourdhui;
+  if (aller >= aujourdhui && (!$("retour").value || $("retour").value < aller || !$("aideRetour").hidden)) {
+    $("retour").value = plusJours(aller, 7);
+    $("aideRetour").hidden = false;
+  }
+});
+$("retour").addEventListener("input", () => $("aideRetour").hidden = true);
 const genre = () => document.querySelector("[name=type]:checked").value;
 const MAX_VOLS_EN_PLUS = 4;
 function numeroter(){
@@ -362,14 +449,110 @@ $("etapes").addEventListener("change", e => {
 });
 const saisieVols = () => [...$("etapes").children].map(el => ({de: el.querySelector(".e-de").value, vers: el.querySelector(".e-vers").value, date: el.querySelector(".e-date").value}));
 
+// Sans accents, tirets ni majuscules, pour que « fes » trouve « Fès ».
+const plat = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-'’\s]+/g, " ").trim();
+
 function ville(saisie){
-  const s = saisie.trim().toLowerCase();
-  const code = (s.match(/\(([a-z]{3})\)/) || [])[1] || (s.length === 3 ? s : "");
-  const connue = VILLES.find(v => v[1].toLowerCase() === code || v[0].toLowerCase() === s);
+  const s = saisie.trim();
+  const entre = (s.match(/\(([a-z]{3})\)/i) || [])[1]?.toUpperCase();
+  const code = entre || (/^[a-z]{3}$/i.test(s) ? s.toUpperCase() : "");
+  const connue = (!entre && VILLES.find(v => plat(v[0]) === plat(s))) || VILLES.find(v => v[1] === code);
   if (connue) return {nom: connue[0], iata: connue[1], sky: connue[2]};
-  if (code) return {nom: code.toUpperCase(), iata: code.toUpperCase(), sky: code};
+  if (code) return {nom: code, iata: code, sky: code.toLowerCase()};
   return null;
 }
+
+// Nombre de fautes entre deux mots (lettre en trop, manquante, changée ou inversée).
+function distance(a, b){
+  const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function proposer(saisie){
+  const q = plat(saisie.replace(/\(.*$/, ""));
+  if (!q) return [];
+  const fautes = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
+  return VILLES.map(v => {
+    const nom = plat(v[0]);
+    const rang = nom === q ? 0 : nom.startsWith(q) ? 1 : v[1].toLowerCase() === q ? 2
+      : nom.split(" ").some(m => m.startsWith(q)) ? 3 : q.length >= 3 && plat(v[3]).startsWith(q) ? 4
+      : fautes && [-1, 0, 1].some(e => distance(q, nom.slice(0, q.length + e)) <= fautes) ? 5 : -1;
+    return {v, rang};
+  }).filter(x => x.rang >= 0).sort((a, b) => a.rang - b.rang).slice(0, 7).map(x => x.v);
+}
+
+// Liste de villes proposée sous le champ, au clavier comme au doigt.
+const liste = $("suggestions");
+let champVille = null, choix = [], actif = 0, silence = false;
+function fermer(){
+  liste.hidden = true;
+  champVille?.setAttribute("aria-expanded", "false");
+  champVille?.removeAttribute("aria-activedescendant");
+  champVille = null;
+}
+function marquer(){
+  [...liste.children].forEach((li, i) => li.setAttribute("aria-selected", i === actif));
+  champVille.setAttribute("aria-activedescendant", "choix" + actif);
+  liste.children[actif].scrollIntoView({block: "nearest"});
+}
+function ouvrir(champ){
+  fermer();
+  choix = proposer(champ.value);
+  if (!choix.length) return;
+  champVille = champ; actif = 0;
+  liste.replaceChildren(...choix.map((v, i) => {
+    const li = document.createElement("li");
+    li.id = "choix" + i; li.setAttribute("role", "option");
+    const nom = document.createElement("span"); nom.textContent = `${v[0]} (${v[1]})`;
+    const pays = document.createElement("small"); pays.textContent = v[3];
+    li.append(nom, pays);
+    return li;
+  }));
+  const c = champ.getBoundingClientRect(), f = $("recherche").getBoundingClientRect();
+  Object.assign(liste.style, {top: c.bottom - f.top + "px", left: c.left - f.left + "px", width: c.width + "px"});
+  liste.hidden = false;
+  champ.setAttribute("aria-expanded", "true");
+  marquer();
+}
+function choisir(i){
+  const champ = champVille, v = choix[i];
+  champ.value = `${v[0]} (${v[1]})`;
+  fermer();
+  silence = true;
+  ["input", "change"].forEach(t => champ.dispatchEvent(new Event(t, {bubbles: true})));
+  silence = false;
+}
+$("recherche").addEventListener("input", e => { if (!silence && e.target.matches("[data-ville]")) ouvrir(e.target); });
+$("recherche").addEventListener("keydown", e => {
+  if (!e.target.matches("[data-ville]")) return;
+  const ouverte = champVille === e.target;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    if (!ouverte) return ouvrir(e.target);
+    actif = (actif + (e.key === "ArrowDown" ? 1 : choix.length - 1)) % choix.length;
+    marquer();
+  } else if (ouverte && e.key === "Enter") { e.preventDefault(); choisir(actif); }
+  else if (ouverte && e.key === "Tab" && plat(choix[actif][0]).startsWith(plat(e.target.value))) choisir(actif);
+  else if (ouverte && e.key === "Escape") { e.preventDefault(); fermer(); }
+});
+$("recherche").addEventListener("focusout", e => {
+  if (!e.target.matches("[data-ville]")) return;
+  const exacte = VILLES.find(v => plat(v[0]) === plat(e.target.value));
+  if (exacte) e.target.value = `${exacte[0]} (${exacte[1]})`;
+  fermer();
+});
+liste.addEventListener("mousedown", e => e.preventDefault());
+liste.addEventListener("click", e => {
+  const li = e.target.closest("li");
+  if (li) choisir([...liste.children].indexOf(li));
+});
+// Sur téléphone, la hauteur change toute seule (clavier, barre d'adresse) : seule la largeur compte.
+let largeur = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== largeur) { largeur = innerWidth; fermer(); } });
 
 // Trajet affiché dans l'en-tête, mis à jour pendant la saisie.
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -411,11 +594,42 @@ $("inverser").addEventListener("click", () => {
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
 });
 
+// Voyageurs : deux compteurs, et un âge à choisir par enfant.
+const MAX_ADULTES = 6, MAX_ENFANTS = 6;
+let agesEnfants = []; // "" tant que l'âge n'est pas choisi
+function majPassagers(){
+  const adultes = Math.min(MAX_ADULTES, Math.max(1, Number($("adultes").value) || 1));
+  $("adultes").value = $("nbAdultes").value = adultes;
+  $("nbEnfants").value = agesEnfants.length;
+  document.querySelectorAll("[data-qui]").forEach(b => {
+    const [valeur, min, max] = b.dataset.qui === "adultes" ? [adultes, 1, MAX_ADULTES] : [agesEnfants.length, 0, MAX_ENFANTS];
+    b.disabled = b.dataset.pas === "-1" ? valeur <= min : valeur >= max;
+  });
+  $("ages").replaceChildren(...agesEnfants.map((age, i) => {
+    const bloc = document.createElement("label"), choixAge = document.createElement("select");
+    bloc.className = "champ";
+    choixAge.append(new Option("Choisir", ""), ...Array.from({length: 10}, (_, k) => new Option(`${k + 2} ans`, k + 2)));
+    choixAge.value = age;
+    choixAge.addEventListener("change", () => agesEnfants[i] = choixAge.value);
+    bloc.append(`Âge de l'enfant ${i + 1}`, choixAge);
+    return bloc;
+  }));
+  $("ages").hidden = !agesEnfants.length;
+}
+document.querySelectorAll("[data-qui]").forEach(b => b.addEventListener("click", () => {
+  const pas = Number(b.dataset.pas);
+  if (b.dataset.qui === "adultes") $("adultes").value = Number($("adultes").value) + pas;
+  else if (pas > 0) agesEnfants.push("");
+  else agesEnfants.pop();
+  majPassagers();
+}));
+
 // La dernière recherche reste sur cet appareil, pour ne pas la ressaisir.
-const CHAMPS = ["de", "vers", "aller", "retour", "adultes", "enfants"];
+const CHAMPS = ["de", "vers", "aller", "retour", "adultes"];
 function retenir(){
   const r = Object.fromEntries(CHAMPS.map(c => [c, $(c).value]));
   r.type = genre();
+  r.enfants = agesEnfants.map(a => a || "?").join(",");
   r.etapes = saisieVols();
   try { localStorage.setItem("trajet", JSON.stringify(r)); } catch {}
 }
@@ -424,12 +638,15 @@ function rappeler(){
   try { r = JSON.parse(localStorage.getItem("trajet")); } catch {}
   if (!r) return;
   CHAMPS.forEach(c => { if (typeof r[c] === "string") $(c).value = r[c]; });
+  const ages = typeof r.enfants === "string" ? r.enfants.trim() : "";
+  agesEnfants = ages ? ages.split(/\s*[,;]\s*|\s+/).slice(0, MAX_ENFANTS).map(a => /^([2-9]|1[01])$/.test(a) ? a : "") : [];
   if ($("aller").value < aujourdhui) $("aller").value = $("retour").value = "";
   if (Array.isArray(r.etapes)) r.etapes.slice(0, MAX_VOLS_EN_PLUS).forEach(v => ajouterVol(v));
   if (r.type === "as" || r.type === "md") document.querySelector(`[name=type][value=${r.type}]`).click();
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
 }
 rappeler();
+majPassagers();
 
 function carte(nom, detail, url, rel = "noopener noreferrer"){
   const a = document.createElement("a");
@@ -471,14 +688,23 @@ function ligneVol(v, i, n, ages){
 
 // Le moins cher tout compris : le calcul ne porte que sur les montants saisis.
 const MAX_OFFRES = 6;
-const CHAMPS_OFFRE = ["nom", "prix", "base", "bagages", "sieges", "autres"];
-let trajetCourant = "", nbVoyageurs = 1;
+const CHAMPS_OFFRE = ["nom", "devise", "prix", "base", "bagages", "sieges", "baseFrais", "autres"];
+const MONTANTS = ["prix", "bagages", "sieges", "autres"];
+let trajetCourant = "", nbVoyageurs = 1, nbTrajets = 2;
+// Taux saisis par le visiteur, un par couple de monnaies : {"€>DH": "10,8"}.
+let taux = {};
 // Vide : null. Illisible : NaN. « 1.234 » est refusé pour ne pas le lire comme 1,234.
 const nombre = s => {
   const t = s.replace(/\s/g, "").replace(",", ".");
   return t === "" ? null : /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : NaN;
 };
-const montant = x => x.toLocaleString("fr-FR", {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + $("monnaie").value;
+const nombreTaux = s => {
+  const t = s.replace(/\s/g, "").replace(",", ".");
+  return t === "" ? null : /^\d+(\.\d{1,6})?$/.test(t) && Number(t) > 0 ? Number(t) : NaN;
+};
+const arrondi = x => Math.round(x * 100) / 100;
+const montant = (x, devise = $("monnaie").value) => x.toLocaleString("fr-FR", {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + devise;
+const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
 const saisieOffres = () => [...$("offres").children].map(el => Object.fromEntries(CHAMPS_OFFRE.map(c => [c, el.querySelector(".o-" + c).value])));
 function numeroterOffres(){
   [...$("offres").children].forEach((el, i, tous) => {
@@ -490,62 +716,117 @@ function numeroterOffres(){
 }
 function ajouterOffre(o = {}){
   const el = $("modeleOffre").content.firstElementChild.cloneNode(true);
+  el.querySelector(".o-devise").value = $("monnaie").value;
   CHAMPS_OFFRE.forEach(c => { if (typeof o[c] === "string") el.querySelector(".o-" + c).value = o[c]; });
   el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroterOffres(); classer(); garderOffres(); });
   $("offres").append(el);
   numeroterOffres();
 }
+// Une ligne de taux par monnaie différente de celle de la comparaison.
+function montrerTaux(){
+  const vers = $("monnaie").value, utiles = saisieOffres().map(o => o.devise);
+  $("taux").querySelectorAll("label").forEach(l => {
+    const de = l.dataset.devise, champ = l.querySelector("input");
+    l.hidden = de === vers || !utiles.includes(de);
+    l.querySelector(".vers").textContent = vers;
+    if (champ !== document.activeElement) champ.value = taux[`${de}>${vers}`] ?? "";
+  });
+  $("taux").hidden = !utiles.some(d => d !== vers);
+}
 function classer(){
+  montrerTaux();
+  const vers = $("monnaie").value, sansTaux = new Set();
   let illisible = false;
   const offres = saisieOffres().map((o, i) => {
-    const prix = nombre(o.prix), frais = [o.bagages, o.sieges, o.autres].map(nombre);
-    if ([prix, ...frais].some(Number.isNaN)) { illisible = true; return null; }
+    const [prix, bagages, sieges, autres] = MONTANTS.map(c => nombre(o[c]));
+    if ([prix, bagages, sieges, autres].some(Number.isNaN)) { illisible = true; return null; }
     if (prix === null) return null;
+    const cours = o.devise === vers ? 1 : nombreTaux(taux[`${o.devise}>${vers}`] ?? "");
+    if (!cours) { sansTaux.add(o.devise); return null; }
+    const fois = o.baseFrais === "un" ? nbVoyageurs * nbTrajets : 1;
     const affiche = prix * (o.base === "un" ? nbVoyageurs : 1);
-    const ajout = frais.reduce((somme, f) => somme + (f ?? 0), 0);
-    return {nom: o.nom.trim() || "Offre " + (i + 1), affiche, ajout, total: Math.round((affiche + ajout) * 100) / 100,
-      parPersonne: o.base === "un" && nbVoyageurs > 1, sansBagages: frais[0] === null};
+    const ajout = ((bagages ?? 0) + (sieges ?? 0)) * fois + (autres ?? 0);
+    const detail = [`Affiché ${montant(affiche, o.devise)}${o.base === "un" && nbVoyageurs > 1 ? ` (${nbVoyageurs} voyageurs)` : ""}`,
+      `frais ajoutés ${montant(arrondi(ajout), o.devise)}${fois > 1 && (bagages || sieges) ? ` (bagages et sièges comptés ${fois} fois)` : ""}`];
+    if (o.devise !== vers) detail.push(`converti à 1 ${o.devise} = ${taux[`${o.devise}>${vers}`].trim()} ${vers}`);
+    if (bagages === null) detail.push("bagages non renseignés");
+    return {nom: o.nom.trim() || "Offre " + (i + 1), affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
+      converti: o.devise !== vers, sansBagages: bagages === null, detail: detail.join(" · ")};
   }).filter(Boolean).sort((a, b) => a.total - b.total);
   $("classement").replaceChildren(...offres.map(o => {
     const li = document.createElement("li");
     const nom = document.createElement("strong"); nom.textContent = o.nom;
-    const total = document.createElement("b"); total.textContent = montant(o.total);
-    const detail = document.createElement("span");
-    detail.textContent = `Affiché ${montant(o.affiche)}${o.parPersonne ? ` (${nbVoyageurs} voyageurs)` : ""} · frais ajoutés ${montant(o.ajout)}${o.sansBagages ? " · bagages non renseignés" : ""}`;
+    const total = document.createElement("b"); total.textContent = (o.converti ? "≈ " : "") + montant(o.total);
+    const detail = document.createElement("span"); detail.textContent = o.detail;
     li.append(nom, total, detail);
     return li;
   }));
   $("classement").hidden = !offres.length;
   const phrases = [];
   if (illisible) phrases.push("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50.");
+  if (sansTaux.size) phrases.push(`Indiquez le taux de change (${[...sansTaux].map(d => `1 ${d} en ${vers}`).join(", ")}) pour classer toutes les offres.`);
   if (offres.length > 1) {
-    const [un, deux] = offres, ecart = Math.round((deux.total - un.total) * 100) / 100;
+    const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
     phrases.push(ecart ? `${un.nom} revient le moins cher : ${montant(ecart)} de moins que ${deux.nom}.` : `${un.nom} et ${deux.nom} reviennent au même prix.`);
     const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
     if (piege) phrases.push(`${piege.nom} affichait un prix plus bas, mais coûte plus cher avec les frais.`);
     if (offres.some(o => o.sansBagages)) phrases.push("Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir.");
   }
   $("verdict").textContent = phrases.join(" ");
+  $("pour").textContent = `Calcul pour ${pluriel(nbVoyageurs, "voyageur")} et ${pluriel(nbTrajets, "trajet")}, d'après votre saisie.`;
 }
+// Les offres notées sans recherche sont rangées à part de celles d'un trajet.
+const cleOffres = trajet => trajet ? "offres" : "offresLibres";
 function garderOffres(){
-  try { localStorage.setItem("offres", JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, offres: saisieOffres()})); } catch {}
+  try { localStorage.setItem(cleOffres(trajetCourant), JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, taux, offres: saisieOffres()})); } catch {}
+}
+function chargerOffres(trajet){
+  let g;
+  try { g = JSON.parse(localStorage.getItem(cleOffres(trajet))); } catch {}
+  $("offres").replaceChildren();
+  if (g?.trajet === trajet && Array.isArray(g.offres) && g.offres.length) {
+    if (typeof g.monnaie === "string") $("monnaie").value = g.monnaie;
+    Object.entries(g.taux || {}).forEach(([couple, t]) => { if (typeof t === "string") taux[couple] ??= t; });
+    g.offres.slice(0, MAX_OFFRES).forEach(o => ajouterOffre(o));
+  } else { ajouterOffre(); ajouterOffre(); }
 }
 // Les offres notées reviennent seulement pour le même trajet et les mêmes voyageurs.
-function preparerOffres(trajet, voyageurs){
+function preparerOffres(trajet, voyageurs, trajets){
   nbVoyageurs = voyageurs;
+  nbTrajets = trajets;
+  const dejaNotees = !trajetCourant && saisieOffres().some(o => o.prix.trim());
   if (trajet !== trajetCourant) {
     trajetCourant = trajet;
-    let g;
-    try { g = JSON.parse(localStorage.getItem("offres")); } catch {}
-    $("offres").replaceChildren();
-    if (g?.trajet === trajet && Array.isArray(g.offres) && g.offres.length) {
-      if (typeof g.monnaie === "string") $("monnaie").value = g.monnaie;
-      g.offres.slice(0, MAX_OFFRES).forEach(o => ajouterOffre(o));
-    } else { ajouterOffre(); ajouterOffre(); }
+    if (!dejaNotees) chargerOffres(trajet);
   }
   classer();
+  if (dejaNotees) { garderOffres(); try { localStorage.removeItem("offresLibres"); } catch {} }
 }
-$("ajouterOffre").addEventListener("click", () => { ajouterOffre(); garderOffres(); });
+function calculSansRecherche(){
+  nbVoyageurs = Number($("adultes").value) + agesEnfants.length;
+  nbTrajets = genre() === "ar" ? 2 : genre() === "as" ? 1 : 1 + $("etapes").children.length;
+  if (!$("offres").children.length) chargerOffres("");
+  classer();
+}
+$("ouvrirCalcul").addEventListener("click", () => {
+  if (!trajetCourant) calculSansRecherche();
+  $("vraiPrix").hidden = false;
+  $("vraiPrix").scrollIntoView({behavior: calme ? "auto" : "smooth"});
+});
+// Sans recherche, le calcul suit les voyageurs et les vols saisis dans le formulaire.
+["click", "change"].forEach(t => $("recherche").addEventListener(t, () => {
+  if (!trajetCourant && !$("vraiPrix").hidden) calculSansRecherche();
+}));
+// Ces deux écouteurs passent avant le recalcul fait par le bloc entier.
+$("monnaie").addEventListener("input", () => {
+  [...$("offres").children].forEach(el => {
+    if (MONTANTS.every(c => !el.querySelector(".o-" + c).value.trim())) el.querySelector(".o-devise").value = $("monnaie").value;
+  });
+});
+$("taux").querySelectorAll("label").forEach(l => l.querySelector("input").addEventListener("input", e => {
+  taux[`${l.dataset.devise}>${$("monnaie").value}`] = e.target.value;
+}));
+$("ajouterOffre").addEventListener("click", () => { ajouterOffre(); classer(); garderOffres(); });
 $("vraiPrix").addEventListener("input", () => { classer(); garderOffres(); });
 
 $("recherche").addEventListener("submit", e => {
@@ -554,8 +835,7 @@ $("recherche").addEventListener("submit", e => {
   const saisies = [{de: $("de").value, vers: $("vers").value, date: $("aller").value}, ...(md ? saisieVols() : [])];
   const vols = saisies.map(v => ({de: ville(v.de), vers: ville(v.vers), date: v.date}));
   const retour = $("retour").value;
-  const saisieAges = $("enfants").value.trim();
-  const ages = saisieAges ? saisieAges.split(/[\s,;]+/).filter(Boolean).map(Number) : [];
+  const ages = agesEnfants.map(Number);
   let message = "";
   vols.some((v, i) => {
     let m = "";
@@ -567,9 +847,11 @@ $("recherche").addEventListener("submit", e => {
     return m;
   });
   if (!message && ar && (!retour || retour < vols[0].date)) message = "La date retour doit suivre la date aller.";
-  if (!message && ages.some(a => !Number.isInteger(a) || a < 2 || a > 11)) message = "Âges des enfants : des nombres de 2 à 11.";
+  if (!message && agesEnfants.includes("")) message = "Choisissez l'âge de chaque enfant.";
   $("erreur").textContent = message; $("erreur").hidden = !message;
-  $("resultats").hidden = $("vraiPrix").hidden = $("compagnies").hidden = !!message;
+  $("resultats").hidden = $("compagnies").hidden = !!message;
+  // Le calcul ouvert sans recherche reste visible malgré une erreur de saisie.
+  if (!message || trajetCourant) $("vraiPrix").hidden = !!message;
   if (message) return;
 
   const n = Number($("adultes").value);
@@ -607,7 +889,7 @@ $("recherche").addEventListener("submit", e => {
     $("resume").textContent = `${de.nom} (${de.iata}) → ${vers.nom} (${vers.iata}) · aller ${jour(aller)}${ar ? " · retour " + jour(retour) : ""} · ${voyageurs}`;
   }
   retenir();
-  preparerOffres($("resume").textContent, n + ages.length);
+  preparerOffres($("resume").textContent, n + ages.length, ar ? 2 : vols.length);
   $("copier").textContent = "Copier mon trajet";
   $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => carte(c[0], "Site officiel", c[1])));
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
