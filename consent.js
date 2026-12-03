@@ -9,13 +9,13 @@
   const TEXTES = {
     fr: {titre: "Cookies et partenaire",
       texte: "Avec votre accord, CapAsfar charge un script de son partenaire Travelpayouts. Il dépose un cookie, analyse votre navigation sur le site, peut ajouter des liens affiliés ou en transformer d'existants, et afficher des offres. Sans accord, la recherche et le calcul fonctionnent quand même.",
-      refuser: "Refuser", accepter: "Accepter", changer: "Changer mon choix sur les cookies", oui: "Votre choix actuel : accepté.", non: "Votre choix actuel : refusé."},
+      suite: "En savoir plus", page: "confidentialite", refuser: "Refuser", accepter: "Accepter", changer: "Changer mon choix sur les cookies", oui: "Votre choix actuel : accepté.", non: "Votre choix actuel : refusé."},
     en: {titre: "Cookies and partner",
       texte: "With your agreement, CapAsfar loads a script from its partner Travelpayouts. It sets a cookie, analyses your browsing on the site, may add affiliate links or turn existing links into affiliate ones, and may show offers. Without it, search and price comparison still work.",
-      refuser: "Refuse", accepter: "Accept", changer: "Change my cookie choice", oui: "Your current choice: accepted.", non: "Your current choice: refused."},
+      suite: "Learn more", page: "privacy", refuser: "Refuse", accepter: "Accept", changer: "Change my cookie choice", oui: "Your current choice: accepted.", non: "Your current choice: refused."},
     ar: {titre: "ملفات الارتباط والشريك",
       texte: "بموافقتك، يحمّل CapAsfar برنامجاً نصياً من شريكه Travelpayouts. يضع ملف ارتباط، ويحلل تصفحك للموقع، وقد يضيف روابط تابعة أو يحوّل روابط موجودة إلى روابط تابعة، وقد يعرض عروضاً. دون موافقتك، يبقى البحث وحساب السعر متاحين.",
-      refuser: "رفض", accepter: "قبول", changer: "تغيير اختياري بشأن ملفات الارتباط", oui: "اختيارك الحالي: مقبول.", non: "اختيارك الحالي: مرفوض."}
+      suite: "معرفة المزيد", page: "privacy", refuser: "رفض", accepter: "قبول", changer: "تغيير اختياري بشأن ملفات الارتباط", oui: "اختيارك الحالي: مقبول.", non: "اختيارك الحالي: مرفوض."}
   };
   const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
   let enMemoire = null; // si l'appareil refuse l'enregistrement, le choix vaut pour la page ouverte
@@ -64,6 +64,7 @@
 #consentement div{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;max-width:848px;margin:0 auto}
 #consentement h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #consentement p{flex:1 1 380px;margin:0;font-size:.88rem;line-height:1.45}
+#consentement p a{color:#0b2e6f;font-weight:700;text-underline-offset:3px;white-space:nowrap}
 #consentement p span{display:block;margin-top:4px;font-weight:700}
 #consentement nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1 1 260px;max-width:340px;margin-inline:auto}
 #consentement button{min-height:46px;padding:0 14px;border:2px solid #0b2e6f;border-radius:12px;background:#0b2e6f;color:#fff;font:inherit;font-weight:800;cursor:pointer}
@@ -95,7 +96,11 @@
     const bloc = document.createElement("div"), titre = document.createElement("h2"), texte = document.createElement("p"), boutons = document.createElement("nav");
     titre.id = "titreConsentement";
     titre.textContent = T.titre;
-    texte.textContent = T.texte;
+    texte.textContent = T.texte + " ";
+    const suite = document.createElement("a");
+    suite.href = T.page; // même dossier que la page ouverte : / en français, /en/ et /ar/
+    suite.textContent = T.suite;
+    texte.append(suite);
     if (choix) { const etat = document.createElement("span"); etat.textContent = T[choix]; texte.append(etat); }
     boutons.setAttribute("aria-label", T.titre);
     // Les deux boutons sont identiques : refuser est aussi visible qu'accepter.

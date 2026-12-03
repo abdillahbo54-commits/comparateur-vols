@@ -42,4 +42,88 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-paris"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-paris"/>
   </url>
+  <url>
+    <loc>https://capasfar.com/a-propos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/a-propos"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/a-propos"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/about"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/a-propos"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/contact"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/contact"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/contact"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/legal-notice"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/confidentialite"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/confidentialite"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/confidentialite"/>
+  </url>
 </urlset>

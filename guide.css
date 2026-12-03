@@ -77,6 +77,19 @@ dd{margin:0}
 
 .pied{margin-top:14px;padding-top:30px;background:var(--encre)}
 footer{max-width:68ch;margin:0 auto;padding:0 16px 44px;text-align:center;color:var(--brume);font-size:.87rem}
+.infos{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;max-width:848px;margin:0 auto 14px;padding:0 16px;font-size:.9rem}
+.infos a{display:inline-block;padding:7px 0;color:#fff;font-weight:700}
+.infos a[aria-current]{color:var(--soleil)}
+header.simple{padding-bottom:128px}
+header.simple .horizon{height:48px}
+.carte ul{max-width:68ch;margin:10px 0;padding-inline-start:22px}
+.carte li{margin-bottom:6px}
+.carte .pas li{margin-bottom:0}
+.carte a,.carte code{overflow-wrap:anywhere}
+.carte .actions a{overflow-wrap:normal}
+code{font-family:Consolas,ui-monospace,monospace;font-size:.92em}
+dl.stockage dd span{display:block;color:var(--gris);font-size:.9rem}
+.acompleter{padding:1px 6px;border-radius:6px;background:var(--soleil);color:var(--encre);font-weight:800}
 @media(max-width:600px){
   .marque{font-size:1.15rem;gap:8px}
   .marque svg{width:30px;height:30px}
