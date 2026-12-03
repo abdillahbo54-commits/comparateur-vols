@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<!-- Fichier produit par generer-capasfar.cjs : modifier index.html ou langues.js, pas ce fichier. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061c47">
+<title>CapAsfar · Plan and compare your flights</title>
+<meta name="description" content="CapAsfar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.">
+<!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, X). Ces adresses changent avec le nom de domaine. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="CapAsfar">
+<meta property="og:title" content="CapAsfar · Which flight really costs the least?">
+<meta property="og:description" content="Enter your trip once, open the price sites, then compare the real cost, bags and fees included.">
+<meta property="og:url" content="https://capasfar.com/en/">
+<meta property="og:image" content="https://capasfar.com/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CapAsfar: which flight really costs the least? Bags, seats and fees included.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://capasfar.com/en/">
+<link rel="alternate" hreflang="fr" href="https://capasfar.com/">
+<link rel="alternate" hreflang="en" href="https://capasfar.com/en/">
+<link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://capasfar.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230b2e6f'/%3E%3Cpath transform='rotate(-35)' fill='%23ffc857' d='M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z'/%3E%3C/svg%3E">
+<style>
+  :root{--encre:#061c47;--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#52617c;--bord:#cfdcf0;--brume:#cfe0ff;
+    --ombre:0 24px 48px -20px rgba(6,28,71,.35)}
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--texte);background:var(--ciel);line-height:1.5;accent-color:var(--bleu);caret-color:var(--bleu)}
+  ::selection{background:var(--soleil);color:var(--encre)}
+  :focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+  h1,h2{text-wrap:balance}
+  svg{display:block}
+
+  header{position:relative;color:#fff;text-align:center;padding:14px 16px 96px;
+    background:linear-gradient(var(--ciel),var(--ciel)) bottom/100% 3px no-repeat,radial-gradient(90% 55% at 50% 104%,rgba(255,200,87,.75),rgba(255,200,87,.18) 45%,transparent 70%),linear-gradient(180deg,var(--encre) 0%,var(--nuit) 48%,var(--bleu) 100%)}
+  .barre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;max-width:848px;margin:0 auto clamp(14px,2.4vw,20px)}
+  .marque{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:800;letter-spacing:-.015em}
+  .marque svg{width:34px;height:34px}
+  .marque rect{fill:var(--soleil)}
+  .marque path{fill:var(--encre)}
+  .marque b{color:var(--soleil)}
+  header h1{margin:0 auto;max-width:880px;font-size:clamp(1.85rem,3.3vw,2.5rem);line-height:1.1;letter-spacing:-.028em;font-weight:800}
+  header p{margin:6px auto 0;max-width:84ch;font-size:1rem;color:var(--brume);text-wrap:balance}
+  .horizon{position:absolute;left:0;bottom:-1px;width:100%;height:60px;fill:var(--ciel)}
+  .trajet{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(8px,2vw,20px);max-width:440px;margin:10px auto 0}
+  .borne{min-width:3.3em;font-size:clamp(1.6rem,5vw,2rem);line-height:1}
+  .borne b{display:block;font-weight:800;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+  .borne span{display:block;margin-top:2px;line-height:1.3;font-size:.82rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:9.5em;margin-inline:auto}
+  .borne.vide b{opacity:.5}
+  .borne.vide span{color:var(--brume)}
+  .arc{width:100%;height:auto;overflow:visible;margin-bottom:15px}
+  .arc .route{fill:none;stroke:var(--soleil);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8;vector-effect:non-scaling-stroke}
+  .arc circle{fill:var(--soleil)}
+  #avion{fill:#fff;filter:drop-shadow(0 4px 6px rgba(6,28,71,.5))}
+
+  main{max-width:880px;margin:0 auto;padding:0 16px 32px;display:grid;gap:28px}
+  .carte{background:#fff;border-radius:22px;padding:clamp(18px,3.5vw,32px);box-shadow:var(--ombre);min-width:0}
+  form.carte{position:relative;margin-top:-84px;padding:clamp(16px,2.2vw,22px)}
+  .types{display:inline-grid;grid-auto-flow:column;gap:4px;padding:4px;margin-bottom:14px;background:var(--ciel);border-radius:999px}
+  .types label{position:relative;cursor:pointer}
+  .types input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+  .types span{display:block;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.95rem;color:var(--nuit);transition:background .2s,color .2s}
+  .types label:hover span{background:#d8e8ff}
+  .types input:checked+span{background:var(--nuit);color:#fff}
+  .types input:focus-visible+span{outline:3px solid var(--bleu);outline-offset:2px}
+  .grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .grille .principal{grid-column:1/-1;margin-top:4px}
+  .champ label{display:block;margin-bottom:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .tete{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .tete label{margin:0}
+  .tete button{display:inline-flex;align-items:center;gap:6px;height:21px;padding:0 4px;border:0;border-radius:6px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+  .tete button:hover{text-decoration:underline;text-underline-offset:3px}
+  .tete svg{width:16px;height:16px}
+  .champ input,.champ select{width:100%;height:54px;padding:0 15px;border:1.5px solid var(--bord);border-radius:13px;font:inherit;font-size:1.05rem;font-weight:600;background:#f7faff;color:var(--texte);transition:border-color .2s,background .2s}
+  .champ input::placeholder{color:#5f6e8a;font-weight:400}
+  .champ input:hover,.champ select:hover{border-color:var(--bleu)}
+  .champ input:focus,.champ select:focus{background:#fff;border-color:var(--bleu);outline:3px solid rgba(22,104,214,.35);outline-offset:0}
+  .titre-champ{display:block;margin-bottom:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .compteur{display:flex;align-items:center;justify-content:space-between;height:54px;padding:0 5px;border:1.5px solid var(--bord);border-radius:13px;background:#f7faff}
+  .compteur button{width:42px;height:42px;border:0;border-radius:10px;background:#dcebff;color:var(--nuit);font:inherit;font-size:1.4rem;font-weight:700;line-height:1;cursor:pointer}
+  .compteur button:hover{background:#cadfff}
+  .compteur button:disabled{opacity:.35;cursor:default}
+  .compteur output{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .ages{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+  .ages .champ{display:grid;gap:6px;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .aide{display:block;margin-top:6px;font-size:.82rem;color:var(--gris)}
+  .raccourci{display:block;margin:8px auto -6px;padding:8px 10px;border:0;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .suggestions{position:absolute;z-index:5;margin:4px 0 0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:#fff;border:1.5px solid var(--bord);border-radius:13px;box-shadow:var(--ombre)}
+  .suggestions li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 10px;border-radius:9px;cursor:pointer;font-weight:600}
+  .suggestions li span{min-width:0;overflow-wrap:anywhere}
+  .suggestions li small{color:var(--gris);font-weight:400;text-align:end;max-width:42%}
+  .suggestions li:hover,.suggestions li[aria-selected=true]{background:var(--ciel)}
+  .etapes{grid-column:1/-1;display:grid;gap:16px}
+  .vol1{grid-column:1/-1;margin:0 0 -8px;font-weight:800;color:var(--nuit)}
+  .grille.multi #blocAller{grid-column:1/-1}
+  #etapes{display:grid;gap:16px}
+  .etape{border-top:1px solid var(--bord);padding-top:14px}
+  .etape .tete{margin-bottom:10px}
+  .etape .tete b{color:var(--nuit)}
+  .etape-champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 200px;gap:14px}
+  .etape-champs .champ,.offre-champs .champ{display:grid;gap:6px;align-content:start;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  #ajouter,#ajouterOffre{justify-self:start;padding:10px 18px;border:1.5px dashed var(--bleu);border-radius:999px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+  #ajouter:hover,#ajouterOffre:hover{background:var(--ciel)}
+  .monnaie{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:100%;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .monnaie select{max-width:100%;height:40px;padding:0 10px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:700;background:#f7faff;color:var(--texte)}
+  .pour{margin:10px 0 0;font-size:.88rem;color:var(--gris)}
+  #offres{display:grid;gap:18px;margin:18px 0 16px}
+  .offre{border-top:1px solid var(--bord);padding-top:14px}
+  .offre .tete{margin-bottom:10px}
+  .offre .tete b{color:var(--nuit)}
+  .offre-champs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .taux{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 16px;padding:12px 16px 16px;border:1.5px solid var(--bord);border-radius:14px;min-width:0}
+  .taux legend{padding:0 6px;font-weight:800;color:var(--nuit)}
+  .taux p{flex-basis:100%;margin:0;font-size:.88rem;color:var(--gris)}
+  .taux label{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--nuit);white-space:nowrap}
+  .taux input{width:7em;height:44px;padding:0 12px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:600;background:#f7faff;color:var(--texte)}
+  #classement{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+  #classement li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 16px;padding:14px 18px;border-radius:14px;background:var(--ciel);overflow-wrap:anywhere}
+  #classement li:first-child{background:var(--nuit);color:#fff}
+  #classement strong{font-size:1.08rem}
+  #classement b{grid-column:2;grid-row:1/span 2;font-size:1.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #classement span{font-size:.85rem;color:var(--gris)}
+  #classement li:first-child span{color:var(--brume)}
+  #verdict{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff1cc;font-weight:600}
+  #verdict:empty{display:none}
+  .parcours{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .parcours li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px 22px;border-radius:18px;background:#fff;box-shadow:var(--ombre)}
+  .parcours li b{display:block;font-size:1.75rem;line-height:1.15;color:var(--nuit);font-variant-numeric:tabular-nums}
+  .parcours li span{display:block;color:var(--gris);font-size:.9rem;font-weight:600}
+  .vol-liens{display:flex;flex-wrap:wrap;gap:10px}
+  .vol-liens a{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:2px solid var(--bleu);border-radius:999px;background:#fff;color:var(--nuit);text-decoration:none;font-weight:700}
+  .vol-liens a:first-child{background:var(--bleu);color:#fff}
+  .vol-liens svg{width:18px;height:18px}
+  .separes{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#fff1cc;color:var(--texte);font-size:.92rem}
+  .principal{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:0 16px;border:0;border-radius:15px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 14px 26px -14px rgba(178,119,0,.85);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s}
+  .principal:hover{background:#ffd77f;transform:translateY(-2px)}
+  .principal:active{transform:translateY(0)}
+  .principal svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+  .principal:hover svg{transform:translateX(5px)}
+  #erreur{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fdecea;color:#9c1c15;font-weight:600}
+
+  #resultats,#compagnies{scroll-margin-top:16px}
+  #resultats{min-width:0}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .billet{display:grid;grid-template-columns:minmax(0,1fr) 250px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--ombre)}
+  .billet-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:clamp(20px,4vw,36px)}
+  .billet-route b{display:block;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1;font-weight:800;color:var(--nuit);font-variant-numeric:tabular-nums}
+  .billet-route span{display:block;margin-top:6px;color:var(--gris);font-weight:600}
+  .billet-route>div:last-child{text-align:end}
+  .liaison{display:flex;align-items:center;gap:8px;color:var(--bleu)}
+  .liaison::before,.liaison::after{content:"";flex:1;border-top:2px dashed var(--bord)}
+  .liaison svg{width:30px;height:30px;fill:currentColor}
+  .talon{position:relative;margin:0;padding:24px 26px;background:var(--nuit);color:#fff;display:grid;align-content:center;gap:12px}
+  .talon::before,.talon::after{content:"";position:absolute;left:-12px;width:24px;height:24px;border-radius:50%;background:var(--ciel)}
+  .talon::before{top:-12px}
+  .talon::after{bottom:-12px}
+  .talon dt{font-size:.8rem;color:var(--brume)}
+  .talon dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+  .copie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;margin:14px 4px 0}
+  .copie p{margin:0;flex:1 1 280px;font-size:.92rem;color:var(--gris);font-variant-numeric:tabular-nums}
+  .copie button{padding:10px 18px;border:1.5px solid var(--nuit);border-radius:999px;background:transparent;color:var(--nuit);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;transition:background .2s,color .2s}
+  .copie button:hover{background:var(--nuit);color:#fff}
+
+  h2{margin:0 0 4px;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2;letter-spacing:-.015em;color:var(--nuit)}
+  .note{margin:0 0 16px;color:var(--gris);font-size:.95rem;max-width:68ch}
+  .comparer{margin-top:34px}
+  .liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .liens a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;padding:22px 24px;border-radius:18px;text-decoration:none;background:#fff;color:var(--nuit);border:2px solid var(--bleu);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+  .liens a:first-child{background:var(--bleu);border-color:var(--bleu);color:#fff}
+  .liens a:hover{transform:translateY(-3px);box-shadow:var(--ombre)}
+  .liens strong{font-size:1.35rem;line-height:1.25}
+  .liens span{grid-row:2;font-size:.9rem;color:var(--gris)}
+  .liens a:first-child span{color:#fff}
+  .liens svg{grid-column:2;grid-row:1/span 2;width:28px;height:28px}
+
+  .rangees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
+  .rangees>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--bord)}
+  .rangees strong{font-size:1.08rem}
+  .rangees span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .rangees a{color:var(--bleu);font-weight:700;font-size:.88rem;text-decoration:none}
+  .rangees a:hover{text-decoration:underline;text-underline-offset:3px}
+  .rangees a.rempli{padding:8px 14px;border-radius:999px;background:var(--bleu);color:#fff}
+
+  .verifier{background:linear-gradient(150deg,var(--encre),var(--nuit));color:#fff}
+  .verifier h2{color:#fff}
+  .verifier p{margin:0 0 20px;color:var(--brume)}
+  .verifier ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+  .verifier li{padding-top:18px;border-top:1px solid rgba(207,224,255,.3);font-weight:600;line-height:1.35}
+  .verifier li svg{width:32px;height:32px;margin-bottom:12px;fill:none;stroke:var(--soleil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .guides{max-width:880px;margin:0 auto;padding:0 16px 22px;text-align:center}
+  .guides a{color:var(--bleu);font-weight:700;text-underline-offset:3px}
+  footer{max-width:68ch;margin:0 auto;padding:0 16px 44px;text-align:center;color:var(--gris);font-size:.87rem}
+  [hidden]{display:none!important}
+
+  .langues{display:flex;gap:6px;margin:0}
+  .langues a{padding:6px 14px;border:1.5px solid rgba(207,224,255,.45);border-radius:999px;color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
+  .langues a:hover{background:rgba(255,255,255,.14)}
+  .langues a[aria-current]{background:var(--soleil);border-color:var(--soleil);color:var(--encre)}
+  [lang=ar] *{letter-spacing:normal!important}
+  [dir=rtl] .arc,[dir=rtl] .liaison svg,[dir=rtl] .principal svg,[dir=rtl] .liens svg,[dir=rtl] .vol-liens svg{transform:scaleX(-1)}
+  [dir=rtl] .principal:hover svg{transform:translateX(-5px) scaleX(-1)}
+  @media(min-width:721px){[dir=rtl] .talon::before,[dir=rtl] .talon::after{left:auto;right:-12px}}
+
+  @media(max-width:720px){
+    .billet{grid-template-columns:minmax(0,1fr)}
+    .talon::before,.talon::after{top:-12px;bottom:auto;left:-12px}
+    .talon::after{left:auto;right:-12px}
+    .verifier ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(min-width:861px){
+    .grille{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .grille.multi #blocAller,.grille:not(.multi):has(#blocRetour[hidden]) #blocAller{grid-column:span 2}
+    .grille:has(#ages[hidden]) .principal{grid-column:span 2;align-self:end;margin-top:0}
+  }
+  @media(max-width:820px){
+    .offre-champs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:600px){
+    .rangees,.etape-champs{grid-template-columns:minmax(0,1fr)}
+    .grille{gap:12px}
+    .grille>.ville,.grille:has(#blocRetour[hidden]) #blocAller{grid-column:1/-1}
+    .grille input[type=date]{padding:0 10px;font-size:1rem}
+    .marque{font-size:1.15rem;gap:8px}
+    .marque svg{width:30px;height:30px}
+    .langues{gap:4px}
+    .langues a{padding:5px 9px;font-size:.78rem}
+    .offre-champs{gap:12px}
+    .offre-champs .champ input,.offre-champs .champ select{padding:0 8px;font-size:1rem}
+    .offre-champs .champ select.o-baseFrais{font-size:.9rem;padding:0 4px}
+    #classement b{font-size:1.2rem}
+    .types{display:grid;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;border-radius:16px}
+    .types span{display:flex;align-items:center;justify-content:center;min-height:50px;height:100%;padding:6px 4px;border-radius:12px;font-size:.82rem;line-height:1.2;text-align:center}
+    .vol-liens{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));width:100%}
+    .vol-liens a{justify-content:center;padding:10px 6px;font-size:.88rem}
+    .borne span{max-width:6.5em}
+    .arc circle{r:12px}
+    .billet-route{gap:8px}
+    .liaison svg{width:22px;height:22px}
+  }
+  @media(max-width:360px){
+    .grille>*{grid-column:1/-1}
+    .offre-champs{grid-template-columns:minmax(0,1fr)}
+  }
+  /* Décor : motif zellige dans le ciel, Maroc et Paris dessinés à l'horizon. */
+  header{isolation:isolate}
+  header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l5.9 5.9h8.3v8.3L48 28l-5.8 5.9v8.3h-8.3L28 48l-5.9-5.8h-8.3v-8.3L8 28l5.8-5.9v-8.3h8.3zM0 28h8M48 28h8M28 0v8M28 48v8' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000,transparent 72%);mask-image:linear-gradient(#000,transparent 72%)}
+  .decor{display:none;position:absolute;z-index:-1;bottom:8px;width:clamp(220px,calc(50vw - 424px),340px);height:auto;pointer-events:none}
+  .decor.gauche{left:0}
+  .decor.droite{right:0}
+  [dir=rtl] .decor.gauche{left:auto;right:0}
+  [dir=rtl] .decor.droite{right:auto;left:0}
+  @media(min-width:1000px){.decor{display:block}}
+
+  .idees .note{margin-bottom:18px}
+  .arches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .arches button{position:relative;display:block;padding:0;border:0;border-radius:18px;background:none;font:inherit;color:#fff;cursor:pointer;aspect-ratio:10/13;transition:transform .3s cubic-bezier(.16,1,.3,1),filter .3s}
+  .arches button:hover{transform:translateY(-6px);filter:drop-shadow(0 18px 18px rgba(6,28,71,.3))}
+  .arches .art{position:absolute;inset:0;border-radius:0 0 18px 18px;overflow:hidden;clip-path:url(#arche)}
+  .arches .art svg{width:100%;height:100%}
+  .arches .legende{position:absolute;inset:auto 0 0;padding:42px 10px 14px;border-radius:0 0 18px 18px;background:linear-gradient(transparent,rgba(5,14,38,.88) 62%);text-align:center}
+  .arches b{display:block;font-size:1.02rem;line-height:1.25;text-wrap:balance}
+  .arches small{display:block;margin-top:3px;font-size:.78rem;letter-spacing:.04em;color:var(--soleil);font-weight:700}
+
+  .methode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(22px,4vw,44px);align-items:center}
+  .pas{list-style:none;counter-reset:pas;margin:18px 0 0;padding:0;display:grid;gap:20px}
+  .pas li{counter-increment:pas;position:relative;padding-inline-start:54px}
+  .pas li::before{content:counter(pas);position:absolute;inset-inline-start:0;top:2px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soleil);color:var(--encre);font-weight:800}
+  .pas li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:18px;top:44px;bottom:-18px;border-inline-start:2px dashed #9dbbe6}
+  .pas b{display:block;font-size:1.1rem;color:var(--nuit)}
+  .pas span{display:block;color:var(--gris);font-size:.95rem}
+  .recu{padding:22px 22px 20px;border-radius:20px;background:linear-gradient(160deg,var(--nuit),var(--encre));color:#fff;rotate:1.5deg;box-shadow:var(--ombre)}
+  [dir=rtl] .recu{rotate:-1.5deg}
+  .recu dl{margin:0;display:grid;gap:13px}
+  .recu dl div{display:flex;align-items:baseline;gap:10px}
+  .recu dt{font-weight:600;color:var(--brume)}
+  .recu dt::before{content:"+ ";color:var(--soleil)}
+  .recu div:first-child dt::before,.recu .total dt::before{content:none}
+  .recu dd{flex:1;margin:0;border-bottom:2px dotted rgba(207,224,255,.4)}
+  .recu .total{margin-top:6px;padding-top:15px;border-top:2px dashed rgba(207,224,255,.35)}
+  .recu .total dt{font-size:1.35rem;font-weight:800;color:var(--soleil)}
+  .recu .total dd{border-bottom:3px solid var(--soleil)}
+  .recu button{width:100%;min-height:48px;margin-top:20px;border:0;border-radius:13px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;cursor:pointer;transition:background .2s}
+  .recu button:hover{background:#ffd77f}
+
+  .carte.verifier{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l5.9 5.9h8.3v8.3L48 28l-5.8 5.9v8.3h-8.3L28 48l-5.9-5.8h-8.3v-8.3L8 28l5.8-5.9v-8.3h8.3zM0 28h8M48 28h8M28 0v8M28 48v8' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E"),linear-gradient(150deg,var(--encre),var(--nuit))}
+  .pied{margin-top:14px;padding-top:30px;background:var(--encre)}
+  .pied .guides a{color:var(--soleil)}
+  .pied footer{color:var(--brume)}
+
+  @media(max-width:720px){
+    .arches{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .methode{grid-template-columns:minmax(0,1fr)}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
+<script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tp-em.com/NjEwOTMz.js?t=610933';
+      document.head.appendChild(script);
+  })();
+</script>
+<script src="../consent.js?v=1d736add" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></div>
+    <nav class="langues" aria-label="Language"><a data-langue="fr" lang="fr" href="../">Français</a><a data-langue="en" lang="en" href="./" aria-current="true">English</a><a data-langue="ar" lang="ar" href="../ar/">العربية</a></nav>
+  </div>
+  <h1>Which flight really costs the least?</h1>
+  <p>Enter your trip once, open the price sites, then compare, bags and fees included.</p>
+  <div class="trajet" aria-hidden="true">
+    <div class="borne vide" id="borneDe"><b>CMN</b><span>From</span></div>
+    <svg class="arc" viewBox="0 0 400 96">
+      <path class="route" id="route" d="M8 86 Q200 -34 392 86"/>
+      <circle cx="8" cy="86" r="5"/><circle cx="392" cy="86" r="5"/>
+      <path id="avion" transform="translate(262 31) rotate(18) scale(1.5)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/>
+    </svg>
+    <div class="borne vide" id="borneVers"><b>PAR</b><span>To</span></div>
+  </div>
+  <svg class="decor gauche" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V98L52 58L92 92L142 46L206 108L242 88L300 140V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M0 170V128H150V170Z"/><rect x="0" y="121" width="8" height="8"/><rect x="14" y="121" width="8" height="8"/><rect x="28" y="121" width="8" height="8"/><rect x="42" y="121" width="8" height="8"/><rect x="56" y="121" width="8" height="8"/><rect x="70" y="121" width="8" height="8"/><rect x="84" y="121" width="8" height="8"/><rect x="98" y="121" width="8" height="8"/><rect x="112" y="121" width="8" height="8"/><rect x="126" y="121" width="8" height="8"/><rect x="140" y="121" width="8" height="8"/><path d="M94 170V46H126V170ZM99 46V32H121V46ZM106 32V20H114V32Z"/><path d="M94 46v-6h6v6zM107 46v-6h6v6zM120 46v-6h6v6z"/><path d="M109.200 20V6h1.600v14z"/><circle cx="110" cy="13" r="2.800"/><circle cx="110" cy="7" r="1.900"/><g transform="translate(180 100)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g><g transform="translate(232 122) scale(.72)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g></g><g fill="#ffc857"><path d="M48 170V150Q48 138 62 130Q76 138 76 150V170Z" opacity=".9"/><path d="M104 74V64Q104 59 110 56Q116 59 116 64V74Z"/><rect x="105" y="94" width="3" height="5" rx="1"/><rect x="112" y="94" width="3" height="5" rx="1"/><rect x="16" y="140" width="3" height="5" rx="1"/><rect x="28" y="140" width="3" height="5" rx="1"/><rect x="130" y="140" width="3" height="5" rx="1"/></g></svg>
+  <svg class="decor droite" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V138H34V122H62V134H88V112H104V128H140V150H236V118H258V104H272V126H300V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M159 2H161L162.500 36C166 80 176 122 202 170H184C178 150 171 142 160 142S142 150 136 170H118C144 122 154 80 157.500 36Z"/><path d="M141 108H179V114H141ZM149 66H171V71H149Z"/><path d="M210 170V130L219 114H284L293 130V170ZM28 170V142L36 128H92L100 142V170Z"/><path d="M228 114v-11h7v11zM262 114v-9h6v9zM48 128v-10h7v10z"/></g><g fill="#ffc857"><rect x="222" y="136" width="4" height="7" rx="1"/><rect x="236" y="136" width="4" height="7" rx="1"/><rect x="250" y="136" width="4" height="7" rx="1"/><rect x="264" y="136" width="4" height="7" rx="1"/><rect x="278" y="136" width="4" height="7" rx="1"/><rect x="42" y="146" width="4" height="7" rx="1"/><rect x="56" y="146" width="4" height="7" rx="1"/><rect x="70" y="146" width="4" height="7" rx="1"/><rect x="84" y="146" width="4" height="7" rx="1"/><circle cx="160" cy="3" r="2.500"/></g></svg>
+  <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
+</header>
+
+<main>
+  <form class="carte" id="recherche" novalidate>
+    <div class="types">
+      <label><input type="radio" name="type" value="ar" checked><span>Return</span></label>
+      <label><input type="radio" name="type" value="as"><span>One way</span></label>
+      <label><input type="radio" name="type" value="md"><span>Multi-city</span></label>
+    </div>
+    <div class="grille" id="grille">
+      <p class="vol1" id="titreVol1" hidden>Flight 1</p>
+      <div class="champ ville"><label for="de">From</label><input id="de" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Casablanca (CMN)" autocomplete="off"></div>
+      <div class="champ ville"><div class="tete"><label for="vers">To</label><button type="button" id="inverser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Swap</button></div><input id="vers" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" placeholder="Paris (PAR)" autocomplete="off"></div>
+      <div class="champ" id="blocAller"><label for="aller">Departure date</label><input id="aller" type="date"></div>
+      <div class="champ" id="blocRetour"><label for="retour">Return date</label><input id="retour" type="date" aria-describedby="aideRetour"><small class="aide" id="aideRetour" hidden>Suggested 7 days after departure; you can change it.</small></div>
+      <div class="etapes" id="blocEtapes" hidden>
+        <div id="etapes"></div>
+        <button type="button" id="ajouter">Add a flight</button>
+      </div>
+      <div class="champ"><span class="titre-champ" id="titreAdultes">Adults</span>
+        <div class="compteur" role="group" aria-labelledby="titreAdultes"><button type="button" data-qui="adultes" data-pas="-1" aria-label="Remove an adult">−</button><output id="nbAdultes">1</output><button type="button" data-qui="adultes" data-pas="1" aria-label="Add an adult">+</button></div>
+        <input type="hidden" id="adultes" value="1"></div>
+      <div class="champ"><span class="titre-champ" id="titreEnfants">Children (2 to 11)</span>
+        <div class="compteur" role="group" aria-labelledby="titreEnfants"><button type="button" data-qui="enfants" data-pas="-1" aria-label="Remove a child">−</button><output id="nbEnfants">0</output><button type="button" data-qui="enfants" data-pas="1" aria-label="Add a child">+</button></div></div>
+      <div class="ages" id="ages" hidden></div>
+      <button type="submit" class="principal">Prepare my search <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+    </div>
+    <button type="button" class="raccourci" id="ouvrirCalcul">Already found tickets? Compare their real price</button>
+    <p id="erreur" role="alert" hidden></p>
+    <ul class="suggestions" id="suggestions" role="listbox" aria-label="Suggested cities" hidden></ul>
+  </form>
+
+  <section id="resultats" hidden>
+    <h2 class="sr" id="titre"></h2>
+    <div class="billet" id="billet">
+      <div class="billet-route">
+        <div><b id="codeDe"></b><span id="nomDe"></span></div>
+        <div class="liaison" aria-hidden="true"><svg viewBox="-13 -13 26 26"><path d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg></div>
+        <div><b id="codeVers"></b><span id="nomVers"></span></div>
+      </div>
+      <dl class="talon">
+        <div><dt>Outbound</dt><dd id="jourAller"></dd></div>
+        <div id="blocJourRetour"><dt>Return</dt><dd id="jourRetour"></dd></div>
+        <div><dt>Travellers</dt><dd id="voyageurs"></dd></div>
+      </dl>
+    </div>
+    <ol class="parcours" id="parcours" hidden></ol>
+    <p class="separes" id="separes" hidden>Opened one by one, these flights are separate tickets: if a delay makes you miss the next one, the next airline generally does not have to rebook you. Keep at least one day between two flights.</p>
+    <div class="copie"><p id="resume"></p><button type="button" id="copier">Copy my trip</button></div>
+    <div class="comparer">
+      <h2 id="titreComparer">Compare prices</h2>
+      <p class="note" id="noteComparer">Each button opens a new tab. Prices are shown on the site that opens.</p>
+      <div class="liens" id="comparateurs"></div>
+    </div>
+  </section>
+
+  <section class="carte" id="compagnies" hidden>
+    <h2>Book with the airline</h2>
+    <p class="note">“Prefilled flights” opens Google Flights on your trip, limited to that airline: pick a flight, then follow the booking link. If nothing shows, the airline does not offer this trip there on these dates. “Official site” opens the home page, where you type your trip.</p>
+    <div class="rangees" id="listeCompagnies"></div>
+  </section>
+
+  <section class="carte" id="vraiPrix" hidden>
+    <h2>Cheapest, all included</h2>
+    <p class="note">Note the offers you saw on the sites. Say whether bags and seats are counted in total or per person and per journey. Other fees are counted in total. Leave blank what you do not know. These amounts are saved on your device.</p>
+    <label class="monnaie">Compare in <select id="monnaie"></select></label>
+    <p class="pour" id="pour"></p>
+    <div id="offres"></div>
+    <fieldset class="taux" id="taux" hidden>
+      <legend>Exchange rate</legend>
+      <p>Enter your bank's or card's rate: no rate is filled in for you.</p>
+    </fieldset>
+    <button type="button" id="ajouterOffre">Add an offer</button>
+    <ol id="classement" aria-label="Offers, from cheapest to most expensive" hidden></ol>
+    <p id="verdict" role="status"></p>
+  </section>
+
+  <section class="idees" aria-labelledby="titreIdees">
+    <svg class="sr" aria-hidden="true"><clipPath id="arche" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .26 .13 .5 0C.74 .13 1 .2 1 .4V1Z"/></clipPath></svg>
+    <h2 id="titreIdees">Trip ideas</h2>
+    <p class="note">Tap a card: the route fills in, only the dates are left.</p>
+    <div class="arches">
+      <button type="button" data-de="CMN" data-vers="PAR"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielParis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f63"/><stop offset=".5" stop-color="#7457a8"/><stop offset=".82" stop-color="#ffab91"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielParis)"/><circle cx="54" cy="104" r="22" fill="#ffe0b0"/><g fill="#1d1549"><path d="M117 40H119L120.500 74C124 112 134 150 160 196H142C136 178 129 170 118 170S100 178 94 196H76C102 150 112 112 115.500 74Z"/><path d="M99 138H137V144H99ZM107 100H129V105H107Z"/><path d="M0 260V180L10 166H48L56 180V196H84V186L94 174H130V196H146L156 178H192L200 192V260Z"/></g><g fill="#ffc857"><rect x="14" y="184" width="5" height="8" rx="1"/><rect x="27" y="184" width="5" height="8" rx="1"/><rect x="40" y="184" width="5" height="8" rx="1"/><rect x="162" y="192" width="5" height="8" rx="1"/><rect x="175" y="192" width="5" height="8" rx="1"/><rect x="100" y="188" width="5" height="8" rx="1"/><rect x="113" y="188" width="5" height="8" rx="1"/></g></svg></span><span class="legende"><b>Casablanca → Paris</b><small dir="ltr">CMN · PAR</small></span></button>
+      <button type="button" data-de="PAR" data-vers="RAK"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielMarrakech" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553f"/><stop offset=".5" stop-color="#ff9259"/><stop offset=".82" stop-color="#ffd27a"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielMarrakech)"/><circle cx="142" cy="76" r="25" fill="#fff0c2"/><path d="M0 190V132L38 98L70 128L116 84L168 136L200 114V190Z" fill="#b4564a"/><path d="M23 112L38 98L52 112L44 109L38 116L31 108ZM99 100L116 84L134 103L124 99L117 108L109 99Z" fill="#fff1e2"/><g fill="#6b2418"><path d="M0 260V178H200V260Z"/><path d="M54 180V82H86V180ZM59 82V68H81V82ZM66 68V56H74V68ZM69.200 56V42H70.800V56Z"/><circle cx="70" cy="49" r="3"/><circle cx="70" cy="43" r="2"/><g transform="translate(132 108)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#6b2418" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#6b2418"/></g><g transform="translate(164 132) scale(.75)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#6b2418" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#6b2418"/></g></g><g fill="#ffc857"><path d="M64 112V101Q64 96 70 93Q76 96 76 101V112Z"/><rect x="65" y="132" width="3" height="5" rx="1"/><rect x="72" y="132" width="3" height="5" rx="1"/></g></svg></span><span class="legende"><b>Paris → Marrakech</b><small dir="ltr">PAR · RAK</small></span></button>
+      <button type="button" data-de="CMN" data-vers="IST"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielIstanbul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3566"/><stop offset=".5" stop-color="#8a4f86"/><stop offset=".82" stop-color="#ff9c6b"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielIstanbul)"/><circle cx="152" cy="98" r="21" fill="#ffd9a8"/><g fill="#14294d"><path d="M64 158Q64 118 102 112Q140 118 140 158ZM46 170Q46 146 68 143Q90 146 90 170ZM114 170Q114 146 136 143Q158 146 158 170ZM101 112V102H103V112Z"/><path d="M40 156H164V188H40Z"/><path d="M24 188V82L28 62L32 82V188ZM170 188V82L174 62L178 82V188Z"/><path d="M21 108H35V113H21ZM167 108H181V113H167ZM22 140H34V144H22ZM168 140H180V144H168Z"/><path d="M0 188H200V260H0Z" fill="#102342"/></g><g fill="#ffc857"><rect x="58" y="172" width="4" height="9" rx="1"/><rect x="72" y="172" width="4" height="9" rx="1"/><rect x="86" y="172" width="4" height="9" rx="1"/><rect x="100" y="172" width="4" height="9" rx="1"/><rect x="114" y="172" width="4" height="9" rx="1"/><rect x="128" y="172" width="4" height="9" rx="1"/><rect x="142" y="172" width="4" height="9" rx="1"/></g><path d="M30 200H78M112 207H168M62 216H108" stroke="#ff9c6b" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span><span class="legende"><b>Casablanca → Istanbul</b><small dir="ltr">CMN · IST</small></span></button>
+      <button type="button" data-de="CMN" data-vers="DXB"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielDubai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05495a"/><stop offset=".5" stop-color="#1d9490"/><stop offset=".82" stop-color="#ffe0a0"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielDubai)"/><circle cx="46" cy="88" r="20" fill="#fff3cf"/><g fill="#0b3a46"><path d="M107 34H109V62L113 66V96L118 101V132L123 138V186H93V138L98 132V101L103 96V66L107 62Z"/><path d="M26 186V132H48V186ZM54 186V112L66 100V186ZM132 186V120H150V186ZM155 186V104Q172 118 176 186Z"/></g><g fill="#ffc857"><rect x="31" y="140" width="3" height="5" rx="1"/><rect x="39" y="140" width="3" height="5" rx="1"/><rect x="31" y="154" width="3" height="5" rx="1"/><rect x="39" y="154" width="3" height="5" rx="1"/><rect x="137" y="130" width="3" height="5" rx="1"/><rect x="137" y="146" width="3" height="5" rx="1"/><rect x="105" y="110" width="3" height="5" rx="1"/><rect x="105" y="128" width="3" height="5" rx="1"/><rect x="105" y="146" width="3" height="5" rx="1"/></g><path d="M0 260V188Q52 168 104 186T200 180V260Z" fill="#d89a4a"/><path d="M0 260V214Q66 188 128 210T200 206V260Z" fill="#8c5524"/></svg></span><span class="legende"><b>Casablanca → Dubaï</b><small dir="ltr">CMN · DXB</small></span></button>
+    </div>
+  </section>
+
+  <section class="carte methode" aria-labelledby="titreMethode">
+    <div>
+      <h2 id="titreMethode">The real price in three steps</h2>
+      <ol class="pas">
+        <li><b>Enter your trip</b><span>Just once, for every traveller.</span></li>
+        <li><b>Open the price sites</b><span>Comparison sites and airlines, one click away.</span></li>
+        <li><b>Compare the real cost</b><span>Note the offers you saw, with bags and fees.</span></li>
+      </ol>
+    </div>
+    <div class="recu">
+      <dl>
+        <div><dt>Shown price</dt><dd></dd></div>
+        <div><dt>Bags</dt><dd></dd></div>
+        <div><dt>Seats</dt><dd></dd></div>
+        <div><dt>Other fees</dt><dd></dd></div>
+        <div class="total"><dt>Real price</dt><dd></dd></div>
+      </dl>
+      <button type="button" id="comparerBillets">Compare my tickets</button>
+    </div>
+  </section>
+
+  <section class="carte verifier">
+    <h2>Before you pay</h2>
+    <p>Check these four points.</p>
+    <ul>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="10" width="20" height="17" rx="3"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M12 15v7M20 15v7"/></svg>The total price with bags</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7M5 13a3.7 3.7 0 0 0 7.3 0 3.7 3.7 0 0 0 7.4 0 3.7 3.7 0 0 0 7.3 0M7 17v10h18V17M13 27v-6h6v6"/></svg>The seller (airline or agency)</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="24" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="26" cy="24" r="3"/><path d="M8 21.5l6-10M18 11.500l6 10"/></svg>The stopovers</li>
+      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16a10 10 0 1 0 3-7.1L6 12M6 5v7h7M16 11v6l4 2"/></svg>The refund conditions</li>
+    </ul>
+  </section>
+</main>
+
+<div class="pied">
+<nav class="guides" aria-label="Route guides">
+  <a href="vol-casablanca-paris">Casablanca – Paris flights: bags and real price</a>
+</nav>
+
+<footer id="mention">
+  CapAsfar sells no tickets. With your agreement, the site loads a Travelpayouts script: some links and offers may be affiliate ones and earn CapAsfar a commission. Booking and payment take place on the site you choose.
+</footer>
+</div>
+
+<template id="modeleEtape"><div class="etape" role="group">
+  <div class="tete"><b></b><button type="button" class="retirer">Remove this flight</button></div>
+  <div class="etape-champs">
+    <label class="champ">From<input class="e-de" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label>
+    <label class="champ">To<input class="e-vers" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label>
+    <label class="champ">Date<input class="e-date" type="date"></label>
+  </div>
+</div></template>
+<template id="modeleOffre"><div class="offre" role="group">
+  <div class="tete"><b></b><button type="button" class="retirer">Remove this offer</button></div>
+  <div class="offre-champs">
+    <label class="champ">Seen on<input class="o-nom" autocomplete="off" placeholder="site or airline"></label>
+    <label class="champ">Amounts in<select class="o-devise"></select></label>
+    <label class="champ">Shown price<input class="o-prix" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">This price is<select class="o-base"><option value="tous">for everyone</option><option value="un">per person</option></select></label>
+    <label class="champ">Bags<input class="o-bagages" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">Seats<input class="o-sieges" inputmode="decimal" autocomplete="off"></label>
+    <label class="champ">Bags and seats<select class="o-baseFrais"><option value="tous">in total</option><option value="un">per person, per journey</option></select></label>
+    <label class="champ">Other fees<input class="o-autres" inputmode="decimal" autocomplete="off" placeholder="payment, shuttle"></label>
+  </div>
+</div></template>
+<template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
+
+<script src="../langues.js?v=eedd7a09"></script>
+<script src="../aeroports.js?v=3b0aa23f"></script>
+<script>
+reglerLangues();
+// Villes proposées en premier : "Nom|autre nom:CODE", puis ":code Skyscanner" quand ce dernier diffère.
+// Les autres aéroports viennent d'aeroports.js.
+const PAYS = {
+  "Maroc": "Casablanca:CMN,Marrakech:RAK,Agadir:AGA,Tanger:TNG,Rabat:RBA,Fès:FEZ,Nador:NDR,Oujda:OUD,Essaouira:ESU,Ouarzazate:OZZ,Dakhla:VIL,Laâyoune:EUN,Al Hoceïma:AHU,Errachidia:ERH,Béni Mellal:BEM,Tétouan:TTU,Guelmim:GLN,Zagora:OZG",
+  "France": "Paris:PAR:pari,Paris Charles de Gaulle|Roissy:CDG,Paris Orly|Orly:ORY,Lyon:LYS,Marseille:MRS,Toulouse:TLS,Bordeaux:BOD,Nice:NCE,Nantes:NTE,Lille:LIL,Paris Beauvais|Beauvais:BVA,Montpellier:MPL,Strasbourg:SXB,Bâle-Mulhouse|Mulhouse|Basel:BSL,Rennes:RNS,Brest:BES,Clermont-Ferrand:CFE,Perpignan:PGF,Toulon:TLN,Pau:PUF,Biarritz:BIQ,Grenoble:GNB,Nîmes:FNI,Ajaccio:AJA,Bastia:BIA,La Réunion:RUN,Pointe-à-Pitre|Guadeloupe:PTP,Fort-de-France|Martinique:FDF,Cayenne:CAY,Mayotte|Dzaoudzi:DZA,Nouméa:NOU,Papeete|Tahiti:PPT",
+  "Belgique": "Bruxelles|Brussels:BRU,Bruxelles Charleroi|Charleroi:CRL",
+  "Pays-Bas": "Amsterdam:AMS,Rotterdam:RTM,Eindhoven:EIN",
+  "Luxembourg": "Luxembourg:LUX",
+  "Espagne": "Madrid:MAD,Barcelone:BCN,Malaga:AGP,Valence:VLC,Séville|Sevilla:SVQ,Bilbao:BIO,Alicante:ALC,Palma de Majorque|Majorque:PMI,Tenerife Sud:TFS,Grande Canarie|Las Palmas:LPA",
+  "Portugal": "Lisbonne|Lisbon:LIS,Porto:OPO,Faro:FAO,Madère|Funchal:FNC",
+  "Italie": "Rome|Roma:FCO,Milan|Milano:MIL:mila,Venise|Venezia:VCE,Naples|Napoli:NAP,Bologne|Bologna:BLQ,Turin|Torino:TRN,Florence|Firenze:FLR,Pise|Pisa:PSA,Catane|Catania:CTA,Palerme|Palermo:PMO",
+  "Royaume-Uni": "Londres|London:LON:lond,Manchester:MAN,Birmingham:BHX,Édimbourg|Edinburgh:EDI",
+  "Irlande": "Dublin:DUB",
+  "Allemagne": "Francfort|Frankfurt:FRA,Berlin:BER,Munich|München:MUC,Düsseldorf:DUS,Cologne|Köln:CGN,Hambourg|Hamburg:HAM,Stuttgart:STR,Hanovre|Hannover:HAJ,Nuremberg:NUE",
+  "Suisse": "Genève|Geneva:GVA,Zurich:ZRH",
+  "Autriche": "Vienne|Vienna:VIE",
+  "Europe": "Copenhague|Copenhagen:CPH,Oslo:OSL,Stockholm:ARN,Helsinki:HEL,Reykjavik:KEF,Prague:PRG,Budapest:BUD,Varsovie|Warsaw:WAW,Cracovie|Krakow:KRK,Bucarest|Bucharest:OTP,Sofia:SOF,Belgrade:BEG,Zagreb:ZAG,Dubrovnik:DBV,Tirana:TIA,Sarajevo:SJJ,Athènes|Athens:ATH,Thessalonique|Salonique:SKG,Héraklion|Crète:HER,Rhodes:RHO,Larnaca|Chypre:LCA,Malte:MLA,Riga:RIX,Vilnius:VNO,Tallinn:TLL,Moscou Cheremetievo|Moscou:SVO",
+  "Turquie": "Istanbul:IST,Istanbul Sabiha Gökçen|Sabiha:SAW,Antalya:AYT,Ankara:ESB,Izmir:ADB",
+  "Moyen-Orient": "Dubaï:DXB,Abu Dhabi|Abou Dabi|Abou Dhabi:AUH,Charjah|Sharjah:SHJ,Ras el Khaïmah|Ras al Khaimah:RKT,Doha:DOH,Djeddah|Jeddah|La Mecque|Makkah:JED,Médine|Medina|Madinah:MED,Riyad|Riyadh:RUH,Dammam:DMM,Taïf|Taif:TIF,Tabouk|Tabuk:TUU,Abha:AHB,Yanbu:YNB,Mascate|Muscat:MCT,Salalah:SLL,Sohar|Suhar:OHS,Koweït|Kuwait:KWI,Manama|Bahreïn:BAH,Beyrouth|Beirut:BEY,Amman:AMM,Aqaba:AQJ,Bagdad|Baghdad:BGW,Erbil:EBL,Bassorah|Basra:BSR,Damas|Damascus:DAM,Téhéran|Tehran:IKA",
+  "Égypte": "Le Caire|Caire|Cairo:CAI,Alexandrie|Alexandria:HBE,Louxor|Luxor:LXR,Assouan|Aswan:ASW,Hurghada:HRG,Charm el-Cheikh|Sharm el Sheikh:SSH,Marsa Alam:RMF",
+  "Maghreb": "Tunis:TUN,Djerba:DJE,Alger:ALG,Oran:ORN,Constantine:CZL,Tripoli:MJI,Benghazi:BEN,Nouakchott:NKC",
+  "Afrique": "Dakar:DSS,Abidjan:ABJ,Bamako:BKO,Conakry:CKY,Ouagadougou:OUA,Niamey:NIM,Lomé:LFW,Cotonou:COO,Lagos:LOS,Accra:ACC,Douala:DLA,Yaoundé:NSI,Libreville:LBV,Brazzaville:BZV,Kinshasa:FIH,N'Djamena|Ndjamena:NDJ,Banjul:BJL,Bissau:OXB,Freetown:FNA,Monrovia:ROB,Praia:RAI,Djibouti:JIB,Moroni|Comores:HAH,Nairobi:NBO,Addis-Abeba|Addis Ababa:ADD,Kigali:KGL,Entebbe|Kampala:EBB,Dar es Salam|Dar es Salaam:DAR,Johannesburg:JNB,Le Cap|Cape Town:CPT,Maurice|Mauritius:MRU,Antananarivo|Tananarive:TNR,Zanzibar:ZNZ",
+  "Canada": "Montréal:YUL,Québec:YQB,Toronto:YYZ",
+  "Amériques": "New York JFK:JFK,Washington:IAD,Boston:BOS,Chicago:ORD,Miami:MIA,Los Angeles:LAX,Cancún:CUN,Mexico|Mexico City:MEX,La Havane|Havana:HAV,Punta Cana:PUJ,São Paulo:GRU,Rio de Janeiro:GIG,Buenos Aires:EZE",
+  "Asie": "Bangkok:BKK,Phuket:HKT,Kuala Lumpur:KUL,Singapour|Singapore:SIN,Bali|Denpasar:DPS,Jakarta:CGK,Manille|Manila:MNL,Hô Chi Minh-Ville|Saigon:SGN,Hanoï:HAN,Hong Kong:HKG,Pékin|Beijing:PEK,Shanghai:PVG,Canton|Guangzhou:CAN,Taipei:TPE,Séoul|Seoul:ICN,Tokyo Narita:NRT,Tokyo Haneda:HND,Osaka:KIX,Delhi|New Delhi:DEL,Bombay|Mumbai:BOM,Madras|Chennai:MAA,Calcutta|Kolkata:CCU,Katmandou|Kathmandu:KTM,Dacca|Dhaka:DAC,Islamabad:ISB,Lahore:LHE,Karachi:KHI,Malé|Maldives:MLE,Colombo:CMB,Tbilissi|Tbilisi:TBS,Erevan|Yerevan:EVN,Bakou|Baku:GYD,Tachkent|Tashkent:TAS,Samarcande|Samarkand:SKD,Almaty:ALA",
+  "Australie": "Sydney:SYD"
+};
+// Nom d'un pays, dans la langue choisie, d'après son code à 2 lettres.
+const nomPays = (() => {
+  try {
+    const noms = new Intl.DisplayNames([LOCALE], {type: "region"});
+    return cc => cc === "EH" ? t("Maroc") : noms.of(cc);
+  } catch { return cc => cc; }
+})();
+// Une ligne par aéroport : "CODE|nom|pays", des plus grands aux plus petits.
+const AEROPORTS = new Map((window.AEROPORTS || "").split("\n").filter(Boolean).map(l => {
+  const [code, nom, cc] = l.split("|");
+  return [code, {nom, cc}];
+}));
+// [nom, code IATA, code Skyscanner, pays, autres noms]
+const VILLES = Object.entries(PAYS).flatMap(([groupe, liste]) => liste.split(",").map(v => {
+  const [noms, code, sky] = v.split(":");
+  const [nom, ...autres] = noms.split("|");
+  const a = AEROPORTS.get(code);
+  AEROPORTS.delete(code);
+  return [nom, code, sky || code.toLowerCase(), a ? nomPays(a.cc) : groupe, a ? [...autres, a.nom] : autres];
+}));
+const NB_CONNUES = VILLES.length;
+AEROPORTS.forEach((a, code) => VILLES.push([a.nom, code, code.toLowerCase(), nomPays(a.cc), []]));
+// Chaque ville se trouve dans les trois langues ; son nom affiché suit la langue choisie.
+VILLES.forEach(v => {
+  const noms = {en: NOMS_EN[v[1]], ar: NOMS_AR[v[1]]};
+  const affiche = noms[LANGUE] || v[0];
+  v[4] = [...new Set([v[0], ...v[4], noms.en, noms.ar].filter(n => n && n !== affiche))];
+  v[0] = affiche;
+});
+// [nom, codes de la compagnie, accueil du site officiel quand on y renvoie]
+const COMPAGNIES = [
+  ["Royal Air Maroc",["AT"],"https://www.royalairmaroc.com/"],["Air Arabia",["3O","G9"],"https://www.airarabia.com/"],
+  ["Transavia",["TO","HV"],"https://www.transavia.com/"],["TUI fly",["TB","OR","X3"],"https://www.tuifly.ma/"],["easyJet",["U2","EC","DS"],"https://www.easyjet.com/"],
+  ["Ryanair",["FR"]],["Vueling",["VY"],"https://www.vueling.com/"],["Air France",["AF"],"https://www.airfrance.com/"],
+  ["Saudia",["SV"],"https://www.saudia.com/"],["Oman Air",["WY"]],["Turkish Airlines",["TK"],"https://www.turkishairlines.com/"],
+  ["Emirates",["EK"],"https://www.emirates.com/"],["Qatar Airways",["QR"],"https://www.qatarairways.com/"]
+];
+// Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
+// Vide : pas de carte Aviasales. Rempli : la carte Aviasales remplace Skyscanner.
+const LIEN_AFFILIE = "";
+const $ = id => document.getElementById(id);
+const aujourdhui = new Date().toLocaleDateString("sv-SE");
+$("aller").min = $("retour").min = aujourdhui;
+const plusJours = (date, n) => { const d = new Date(date + "T12:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
+// Sans date retour valable, on en propose une : son calendrier s'ouvre alors au bon mois.
+$("aller").addEventListener("change", e => {
+  const aller = e.target.value;
+  $("retour").min = aller || aujourdhui;
+  if (aller >= aujourdhui && (!$("retour").value || $("retour").value < aller || !$("aideRetour").hidden)) {
+    $("retour").value = plusJours(aller, 7);
+    $("aideRetour").hidden = false;
+  }
+});
+$("retour").addEventListener("input", () => $("aideRetour").hidden = true);
+const genre = () => document.querySelector("[name=type]:checked").value;
+const MAX_VOLS_EN_PLUS = 4;
+function numeroter(){
+  [...$("etapes").children].forEach((el, i, tous) => {
+    el.querySelector("b").textContent = t("Vol {n}", {n: i + 2});
+    el.setAttribute("aria-label", t("Vol {n}", {n: i + 2}));
+    el.querySelector(".retirer").hidden = tous.length === 1;
+  });
+  $("ajouter").hidden = $("etapes").children.length >= MAX_VOLS_EN_PLUS;
+}
+function ajouterVol(v = {}){
+  const avant = $("etapes").lastElementChild;
+  const el = $("modeleEtape").content.firstElementChild.cloneNode(true);
+  el.querySelector(".e-de").value = v.de ?? (avant ? avant.querySelector(".e-vers").value : $("vers").value);
+  el.querySelector(".e-vers").value = v.vers ?? "";
+  const date = el.querySelector(".e-date");
+  date.min = aujourdhui;
+  date.value = v.date >= aujourdhui ? v.date : "";
+  el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroter(); });
+  $("etapes").append(el);
+  numeroter();
+}
+function changerType(){
+  const g = genre();
+  $("blocRetour").hidden = g !== "ar";
+  $("blocEtapes").hidden = $("titreVol1").hidden = g !== "md";
+  $("grille").classList.toggle("multi", g === "md");
+  if (g === "md" && !$("etapes").children.length) ajouterVol();
+}
+document.querySelectorAll("[name=type]").forEach(r => r.addEventListener("change", changerType));
+$("ajouter").addEventListener("click", () => ajouterVol());
+// Le départ d'un vol reprend l'arrivée du précédent s'il est encore vide.
+$("vers").addEventListener("change", () => {
+  const suivant = $("etapes").querySelector(".e-de");
+  if (suivant && !suivant.value) suivant.value = $("vers").value;
+});
+$("etapes").addEventListener("change", e => {
+  if (!e.target.matches(".e-vers")) return;
+  const suivant = e.target.closest(".etape").nextElementSibling?.querySelector(".e-de");
+  if (suivant && !suivant.value) suivant.value = e.target.value;
+});
+const saisieVols = () => [...$("etapes").children].map(el => ({de: el.querySelector(".e-de").value, vers: el.querySelector(".e-vers").value, date: el.querySelector(".e-date").value}));
+
+// Sans accents, tirets ni majuscules, pour que « fes » trouve « Fès ».
+const plat = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-'’\s]+/g, " ").trim();
+
+// Noms et pays mis à plat une seule fois par ville.
+const cles = v => v.cles ??= [v[0], ...v[4]].map(plat);
+const paysPlats = new Map();
+const paysPlat = p => paysPlats.get(p) ?? paysPlats.set(p, plat(p)).get(p);
+const villeNommee = s => { const q = plat(s); return VILLES.find(v => cles(v).includes(q)); };
+
+function ville(saisie){
+  const s = saisie.trim();
+  const entre = (s.match(/\(([a-z]{3})\)/i) || [])[1]?.toUpperCase();
+  const code = entre || (/^[a-z]{3}$/i.test(s) ? s.toUpperCase() : "");
+  const connue = (!entre && villeNommee(s)) || VILLES.find(v => v[1] === code);
+  if (connue) return {nom: connue[0], iata: connue[1], sky: connue[2]};
+  if (code) return {nom: code, iata: code, sky: code.toLowerCase()};
+  return null;
+}
+
+// Nombre de fautes entre deux mots (lettre en trop, manquante, changée ou inversée).
+function distance(a, b){
+  const d = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+    if (i > 1 && j > 1 && a[i-1] === b[j-2] && a[i-2] === b[j-1]) d[i][j] = Math.min(d[i][j], d[i-2][j-2] + 1);
+  }
+  return d[a.length][b.length];
+}
+function proposer(saisie){
+  const q = plat(saisie.replace(/\(.*$/, ""));
+  if (!q) return [];
+  const fautes = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
+  const proche = n => [-1, 0, 1].some(e => distance(q, n.slice(0, q.length + e)) <= fautes);
+  const trouves = VILLES.map(v => {
+    const noms = cles(v);
+    const rang = noms.includes(q) ? 0 : noms.some(n => n.startsWith(q)) ? 1 : v[1].toLowerCase() === q ? 2
+      : noms.some(n => n.split(" ").some(m => m.startsWith(q))) ? 3 : q.length >= 3 && paysPlat(v[3]).startsWith(q) ? 4 : -1;
+    return {v, rang};
+  }).filter(x => x.rang >= 0).sort((a, b) => a.rang - b.rang).map(x => x.v);
+  // Fautes de frappe, seulement quand rien ne correspond : sur toutes les villes principales, ailleurs si la première lettre est juste.
+  if (!trouves.length && fautes) trouves.push(...VILLES.filter((v, i) => cles(v).some(n => (i < NB_CONNUES || n[0] === q[0]) && proche(n))));
+  return trouves.slice(0, 8);
+}
+
+// Liste de villes proposée sous le champ, au clavier comme au doigt.
+const liste = $("suggestions");
+let champVille = null, choix = [], actif = 0, silence = false;
+function fermer(){
+  liste.hidden = true;
+  champVille?.setAttribute("aria-expanded", "false");
+  champVille?.removeAttribute("aria-activedescendant");
+  champVille = null;
+}
+function marquer(){
+  [...liste.children].forEach((li, i) => li.setAttribute("aria-selected", i === actif));
+  champVille.setAttribute("aria-activedescendant", "choix" + actif);
+  liste.children[actif].scrollIntoView({block: "nearest"});
+}
+function ouvrir(champ){
+  fermer();
+  choix = proposer(champ.value);
+  if (!choix.length) return;
+  champVille = champ; actif = 0;
+  liste.replaceChildren(...choix.map((v, i) => {
+    const li = document.createElement("li");
+    li.id = "choix" + i; li.setAttribute("role", "option");
+    const nom = document.createElement("span"); nom.textContent = `${v[0]} (${v[1]})`;
+    const pays = document.createElement("small"); pays.textContent = v[3];
+    li.append(nom, pays);
+    return li;
+  }));
+  const c = champ.getBoundingClientRect(), f = $("recherche").getBoundingClientRect();
+  Object.assign(liste.style, {top: c.bottom - f.top + "px", left: c.left - f.left + "px", width: c.width + "px"});
+  liste.hidden = false;
+  champ.setAttribute("aria-expanded", "true");
+  marquer();
+}
+function choisir(i){
+  const champ = champVille, v = choix[i];
+  champ.value = `${v[0]} (${v[1]})`;
+  fermer();
+  silence = true;
+  ["input", "change"].forEach(t => champ.dispatchEvent(new Event(t, {bubbles: true})));
+  silence = false;
+}
+$("recherche").addEventListener("input", e => { if (!silence && e.target.matches("[data-ville]")) ouvrir(e.target); });
+$("recherche").addEventListener("keydown", e => {
+  if (!e.target.matches("[data-ville]")) return;
+  const ouverte = champVille === e.target;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    if (!ouverte) return ouvrir(e.target);
+    actif = (actif + (e.key === "ArrowDown" ? 1 : choix.length - 1)) % choix.length;
+    marquer();
+  } else if (ouverte && e.key === "Enter") { e.preventDefault(); choisir(actif); }
+  else if (ouverte && e.key === "Tab" && plat(choix[actif][0]).startsWith(plat(e.target.value))) choisir(actif);
+  else if (ouverte && e.key === "Escape") { e.preventDefault(); fermer(); }
+});
+$("recherche").addEventListener("focusout", e => {
+  if (!e.target.matches("[data-ville]")) return;
+  const exacte = villeNommee(e.target.value);
+  if (exacte) e.target.value = `${exacte[0]} (${exacte[1]})`;
+  fermer();
+});
+liste.addEventListener("mousedown", e => e.preventDefault());
+liste.addEventListener("click", e => {
+  const li = e.target.closest("li");
+  if (li) choisir([...liste.children].indexOf(li));
+});
+// Sur téléphone, la hauteur change toute seule (clavier, barre d'adresse) : seule la largeur compte.
+let largeur = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== largeur) { largeur = innerWidth; fermer(); } });
+
+// Trajet affiché dans l'en-tête, mis à jour pendant la saisie.
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let position = .66;
+function poser(part){
+  position = part;
+  const route = $("route"), long = route.getTotalLength(), d = long * part;
+  const p = route.getPointAtLength(d), a = route.getPointAtLength(Math.max(0, d - 1)), b = route.getPointAtLength(Math.min(long, d + 1));
+  const taille = Math.max(1.5, 460 / (route.ownerSVGElement.clientWidth || 400));
+  $("avion").setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI}) scale(${taille})`);
+}
+addEventListener("resize", () => poser(position));
+let vol = 0;
+function voler(){
+  cancelAnimationFrame(vol);
+  if (calme) return poser(.66);
+  const debut = performance.now();
+  const pas = t => {
+    const x = Math.min(1, Math.max(0, (t - debut) / 1800));
+    poser(.04 + .62 * (x === 1 ? 1 : 1 - Math.pow(2, -9 * x)));
+    if (x < 1) vol = requestAnimationFrame(pas);
+  };
+  vol = requestAnimationFrame(pas);
+}
+function borne(champ, id, codeVide, nomVide){
+  const v = ville($(champ).value), el = $(id);
+  const change = el.querySelector("b").textContent !== (v ? v.iata : codeVide);
+  el.classList.toggle("vide", !v);
+  el.querySelector("b").textContent = v ? v.iata : codeVide;
+  el.querySelector("span").textContent = v ? v.nom : t(nomVide);
+  if (v && change) voler();
+}
+$("de").addEventListener("input", () => borne("de", "borneDe", "CMN", "Départ"));
+$("vers").addEventListener("input", () => borne("vers", "borneVers", "PAR", "Destination"));
+voler();
+
+$("inverser").addEventListener("click", () => {
+  [$("de").value, $("vers").value] = [$("vers").value, $("de").value];
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+});
+
+// Voyageurs : deux compteurs, et un âge à choisir par enfant.
+const MAX_ADULTES = 6, MAX_ENFANTS = 6;
+let agesEnfants = []; // "" tant que l'âge n'est pas choisi
+function majPassagers(){
+  const adultes = Math.min(MAX_ADULTES, Math.max(1, Number($("adultes").value) || 1));
+  $("adultes").value = $("nbAdultes").value = adultes;
+  $("nbEnfants").value = agesEnfants.length;
+  document.querySelectorAll("[data-qui]").forEach(b => {
+    const [valeur, min, max] = b.dataset.qui === "adultes" ? [adultes, 1, MAX_ADULTES] : [agesEnfants.length, 0, MAX_ENFANTS];
+    b.disabled = b.dataset.pas === "-1" ? valeur <= min : valeur >= max;
+  });
+  $("ages").replaceChildren(...agesEnfants.map((age, i) => {
+    const bloc = document.createElement("label"), choixAge = document.createElement("select");
+    bloc.className = "champ";
+    choixAge.append(new Option(t("Choisir"), ""), ...Array.from({length: 10}, (_, k) => new Option(t("{n} ans", {n: k + 2}), k + 2)));
+    choixAge.value = age;
+    choixAge.addEventListener("change", () => agesEnfants[i] = choixAge.value);
+    bloc.append(t("Âge de l'enfant {n}", {n: i + 1}), choixAge);
+    return bloc;
+  }));
+  $("ages").hidden = !agesEnfants.length;
+}
+document.querySelectorAll("[data-qui]").forEach(b => b.addEventListener("click", () => {
+  const pas = Number(b.dataset.pas);
+  if (b.dataset.qui === "adultes") $("adultes").value = Number($("adultes").value) + pas;
+  else if (pas > 0) agesEnfants.push("");
+  else agesEnfants.pop();
+  majPassagers();
+}));
+
+// La dernière recherche reste sur cet appareil, pour ne pas la ressaisir.
+const CHAMPS = ["de", "vers", "aller", "retour", "adultes"];
+function retenir(){
+  const r = Object.fromEntries(CHAMPS.map(c => [c, $(c).value]));
+  r.type = genre();
+  r.enfants = agesEnfants.map(a => a || "?").join(",");
+  r.etapes = saisieVols();
+  try { localStorage.setItem("trajet", JSON.stringify(r)); } catch {}
+}
+function rappeler(){
+  let r;
+  try { r = JSON.parse(localStorage.getItem("trajet")); } catch {}
+  if (!r) return;
+  CHAMPS.forEach(c => { if (typeof r[c] === "string") $(c).value = r[c]; });
+  const ages = typeof r.enfants === "string" ? r.enfants.trim() : "";
+  agesEnfants = ages ? ages.split(/\s*[,;]\s*|\s+/).slice(0, MAX_ENFANTS).map(a => /^([2-9]|1[01])$/.test(a) ? a : "") : [];
+  if ($("aller").value < aujourdhui) $("aller").value = $("retour").value = "";
+  if (Array.isArray(r.etapes)) r.etapes.slice(0, MAX_VOLS_EN_PLUS).forEach(v => ajouterVol(v));
+  if (r.type === "as" || r.type === "md") document.querySelector(`[name=type][value=${r.type}]`).click();
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+}
+rappeler();
+majPassagers();
+// Un guide par trajet peut arriver ici avec les deux villes dans l'adresse : ?de=CMN&vers=PAR
+const demande = new URLSearchParams(location.search);
+const villesDemandees = ["de", "vers"].map(c => ville(demande.get(c) || ""));
+if (villesDemandees.every(Boolean)) {
+  villesDemandees.forEach((v, i) => $(["de", "vers"][i]).value = `${v.nom} (${v.iata})`);
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+}
+// Les villes gardées d'une autre langue reprennent leur nom dans la langue choisie.
+document.querySelectorAll("input[data-ville]").forEach(c => {
+  const v = /\([A-Z]{3}\)/.test(c.value) && ville(c.value);
+  if (v) c.value = `${v.nom} (${v.iata})`;
+});
+
+function carte(nom, detail, url, rel = "noopener noreferrer"){
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = rel;
+  const t = document.createElement("strong"); t.textContent = nom;
+  const d = document.createElement("span"); d.textContent = detail;
+  a.append(t, d, $("fleche").content.firstElementChild.cloneNode(true)); return a;
+}
+
+const jour = d => d.split("-").reverse().join("/");
+const long = d => new Date(d + "T12:00").toLocaleDateString(LOCALE, {weekday: "short", day: "numeric", month: "short", year: "numeric"});
+
+// Lien Google Flights prérempli par son paramètre « tfs » (format protobuf), non documenté par Google :
+// trajet, dates, voyageurs, multi-destinations et filtre compagnie vérifiés dans le navigateur le 2026-12-03.
+const varint = n => { const o = []; do { const b = n & 127; n >>>= 7; o.push(n ? b | 128 : b); } while (n); return o; };
+const entier = (num, n) => [...varint(num << 3), ...varint(n)];
+const paquet = (num, octets) => [...varint(num << 3 | 2), ...varint(octets.length), ...octets];
+const lettres = s => [...new TextEncoder().encode(s)];
+const ALLER_RETOUR = 1, ALLER_SIMPLE = 2, MULTI = 3;
+function lienGoogle(vols, type, adultes, enfants, compagnies = []){
+  const trajets = vols.flatMap(v => paquet(3, [...paquet(2, lettres(v.date)), ...compagnies.flatMap(c => paquet(6, lettres(c))),
+    ...paquet(13, paquet(2, lettres(v.de.iata))), ...paquet(14, paquet(2, lettres(v.vers.iata)))]));
+  const octets = [...trajets, ...paquet(8, [...Array(adultes).fill(1), ...Array(enfants).fill(2)]), ...entier(9, 1), ...entier(19, type)];
+  const tfs = btoa(String.fromCharCode(...octets)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return "https://www.google.com/travel/flights/search?hl=" + LANGUE + "&tfs=" + tfs;
+}
+const allerRetour = (de, vers, aller, retour) => [{de, vers, date: aller}, {de: vers, vers: de, date: retour}];
+
+// Adresses préremplies pour un aller simple (retour vide) ou un aller-retour.
+function adresses(de, vers, aller, retour, adultes, ages){
+  const court = d => d.slice(2).replaceAll("-", "");
+  const sky = `https://www.skyscanner.fr/transport/vols/${de.sky}/${vers.sky}/${court(aller)}/${retour ? court(retour) + "/" : ""}?adultsv2=${adultes}${ages.length ? "&childrenv2=" + ages.join("%7C") : ""}&cabinclass=economy&rtn=${retour ? 1 : 0}`;
+  const google = retour ? lienGoogle(allerRetour(de, vers, aller, retour), ALLER_RETOUR, adultes, ages.length)
+    : lienGoogle([{de, vers, date: aller}], ALLER_SIMPLE, adultes, ages.length);
+  return {sky, google};
+}
+
+function lienSimple(texte, url, nomComplet){
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.textContent = texte; a.setAttribute("aria-label", nomComplet);
+  return a;
+}
+// Une compagnie : le trajet prérempli et limité à elle, puis son site officiel.
+function rangee([nom, codes, site], vols, type, adultes, enfants){
+  const div = document.createElement("div"), titre = document.createElement("strong"), liens = document.createElement("span");
+  titre.textContent = nom;
+  const rempli = lienSimple(t("Vols préremplis"), lienGoogle(vols, type, adultes, enfants, codes), t("{nom} : vols préremplis sur Google Flights", {nom}));
+  rempli.className = "rempli";
+  liens.append(rempli, ...(site ? [lienSimple(t("Site officiel"), site, t("Site officiel de {nom}, trajet à saisir", {nom}))] : []));
+  div.append(titre, liens);
+  return div;
+}
+
+function ligneVol(v, i, n, ages){
+  const li = document.createElement("li"), texte = document.createElement("div"), liens = document.createElement("div");
+  const codes = document.createElement("b"); codes.textContent = `${v.de.iata} – ${v.vers.iata}`;
+  const detail = document.createElement("span"); detail.textContent = t("Vol {n} · {de} – {vers} · {date}", {n: i + 1, de: v.de.nom, vers: v.vers.nom, date: long(v.date)});
+  texte.append(codes, detail);
+  liens.className = "vol-liens";
+  const url = adresses(v.de, v.vers, v.date, "", n, ages);
+  const boutons = LIEN_AFFILIE ? [["Google Flights", url.google]] : [["Skyscanner", url.sky], ["Google Flights", url.google]];
+  boutons.forEach(([nom, adresse]) => {
+    const a = document.createElement("a");
+    a.href = adresse; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", t("{site}, vol {n}", {site: nom, n: i + 1}));
+    a.append(nom, $("fleche").content.firstElementChild.cloneNode(true));
+    liens.append(a);
+  });
+  li.append(texte, liens);
+  return li;
+}
+
+// Le moins cher tout compris : le calcul ne porte que sur les montants saisis.
+const MAX_OFFRES = 6;
+const CHAMPS_OFFRE = ["nom", "devise", "prix", "base", "bagages", "sieges", "baseFrais", "autres"];
+const MONTANTS = ["prix", "bagages", "sieges", "autres"];
+let trajetCourant = "", nbVoyageurs = 1, nbTrajets = 2;
+// [signe affiché, code ISO]. Le signe sert aussi de clé pour les offres et les taux gardés sur l'appareil.
+const DEVISES = [["DH","MAD"],["€","EUR"],["$","USD"],["£","GBP"],["CHF","CHF"],["$ CA","CAD"],["FCFA","XOF"],["FCFA CEMAC","XAF"],
+  ["DA","DZD"],["DT","TND"],["EGP","EGP"],["AED","AED"],["SAR","SAR"],["QAR","QAR"],["KWD","KWD"],["OMR","OMR"],["TRY","TRY"]];
+const nomDevise = (() => {
+  try {
+    const noms = new Intl.DisplayNames([LOCALE], {type: "currency"});
+    return iso => noms.of(iso);
+  } catch { return iso => iso; }
+})();
+DEVISES.forEach(([signe, iso]) => {
+  $("monnaie").add(new Option(`${signe} · ${nomDevise(iso)}`, signe));
+  $("modeleOffre").content.querySelector(".o-devise").add(new Option(signe, signe));
+  const ligne = document.createElement("label"), de = document.createElement("span"), champ = document.createElement("input"), vers = document.createElement("span");
+  ligne.dataset.devise = signe; ligne.hidden = true;
+  de.className = "de"; de.textContent = `1 ${signe} =`;
+  champ.inputMode = "decimal"; champ.autocomplete = "off";
+  vers.className = "vers";
+  ligne.append(de, champ, vers);
+  $("taux").append(ligne);
+});
+// Taux saisis par le visiteur, un par couple de monnaies : {"€>DH": "10,8"}.
+let taux = {};
+// Vide : null. Illisible : NaN. « 1.234 » est refusé pour ne pas le lire comme 1,234.
+const nombre = s => {
+  const t = s.replace(/\s/g, "").replace(",", ".");
+  return t === "" ? null : /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : NaN;
+};
+const nombreTaux = s => {
+  const t = s.replace(/\s/g, "").replace(",", ".");
+  return t === "" ? null : /^\d+(\.\d{1,6})?$/.test(t) && Number(t) > 0 ? Number(t) : NaN;
+};
+const arrondi = x => Math.round(x * 100) / 100;
+const montant = (x, devise = $("monnaie").value) => x.toLocaleString(LOCALE, {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + devise;
+const saisieOffres = () => [...$("offres").children].map(el => Object.fromEntries(CHAMPS_OFFRE.map(c => [c, el.querySelector(".o-" + c).value])));
+function numeroterOffres(){
+  [...$("offres").children].forEach((el, i, tous) => {
+    el.querySelector("b").textContent = t("Offre {n}", {n: i + 1});
+    el.setAttribute("aria-label", t("Offre {n}", {n: i + 1}));
+    el.querySelector(".retirer").hidden = tous.length === 1;
+  });
+  $("ajouterOffre").hidden = $("offres").children.length >= MAX_OFFRES;
+}
+function ajouterOffre(o = {}){
+  const el = $("modeleOffre").content.firstElementChild.cloneNode(true);
+  el.querySelector(".o-devise").value = $("monnaie").value;
+  CHAMPS_OFFRE.forEach(c => { if (typeof o[c] === "string") el.querySelector(".o-" + c).value = o[c]; });
+  el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroterOffres(); classer(); garderOffres(); });
+  $("offres").append(el);
+  numeroterOffres();
+}
+// Une ligne de taux par monnaie différente de celle de la comparaison.
+function montrerTaux(){
+  const vers = $("monnaie").value, utiles = saisieOffres().map(o => o.devise);
+  $("taux").querySelectorAll("label").forEach(l => {
+    const de = l.dataset.devise, champ = l.querySelector("input");
+    l.hidden = de === vers || !utiles.includes(de);
+    l.querySelector(".vers").textContent = vers;
+    if (champ !== document.activeElement) champ.value = taux[`${de}>${vers}`] ?? "";
+  });
+  $("taux").hidden = !utiles.some(d => d !== vers);
+}
+function classer(){
+  montrerTaux();
+  const vers = $("monnaie").value, sansTaux = new Set();
+  let illisible = false;
+  const offres = saisieOffres().map((o, i) => {
+    const [prix, bagages, sieges, autres] = MONTANTS.map(c => nombre(o[c]));
+    if ([prix, bagages, sieges, autres].some(Number.isNaN)) { illisible = true; return null; }
+    if (prix === null) return null;
+    const cours = o.devise === vers ? 1 : nombreTaux(taux[`${o.devise}>${vers}`] ?? "");
+    if (!cours) { sansTaux.add(o.devise); return null; }
+    const fois = o.baseFrais === "un" ? nbVoyageurs * nbTrajets : 1;
+    const affiche = prix * (o.base === "un" ? nbVoyageurs : 1);
+    const ajout = ((bagages ?? 0) + (sieges ?? 0)) * fois + (autres ?? 0);
+    const detail = [t("Affiché {m}", {m: montant(affiche, o.devise)}) + (o.base === "un" && nbVoyageurs > 1 ? t(" ({n} voyageurs)", {n: nbVoyageurs}) : ""),
+      t("frais ajoutés {m}", {m: montant(arrondi(ajout), o.devise)}) + (fois > 1 && (bagages || sieges) ? " " + t("(bagages et sièges comptés {n} fois)", {n: fois}) : "")];
+    if (o.devise !== vers) detail.push(t("converti à 1 {de} = {taux} {vers}", {de: o.devise, taux: taux[`${o.devise}>${vers}`].trim(), vers}));
+    if (bagages === null) detail.push(t("bagages non renseignés"));
+    return {nom: o.nom.trim() || t("Offre {n}", {n: i + 1}), affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
+      converti: o.devise !== vers, sansBagages: bagages === null, detail: detail.join(" · ")};
+  }).filter(Boolean).sort((a, b) => a.total - b.total);
+  $("classement").replaceChildren(...offres.map(o => {
+    const li = document.createElement("li");
+    const nom = document.createElement("strong"); nom.textContent = o.nom;
+    const total = document.createElement("b"); total.textContent = (o.converti ? "≈ " : "") + montant(o.total);
+    const detail = document.createElement("span"); detail.textContent = o.detail;
+    li.append(nom, total, detail);
+    return li;
+  }));
+  $("classement").hidden = !offres.length;
+  const phrases = [];
+  if (illisible) phrases.push(t("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50."));
+  if (sansTaux.size) phrases.push(t("Indiquez le taux de change ({liste}) pour classer toutes les offres.", {liste: [...sansTaux].map(d => t("1 {de} en {vers}", {de: d, vers})).join(LANGUE === "ar" ? "، " : ", ")}));
+  if (offres.length > 1) {
+    const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
+    phrases.push(ecart ? t("{nom} revient le moins cher : {m} de moins que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
+    const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
+    if (piege) phrases.push(t("{nom} affichait un prix plus bas, mais coûte plus cher avec les frais.", {nom: piege.nom}));
+    if (offres.some(o => o.sansBagages)) phrases.push(t("Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir."));
+  }
+  $("verdict").textContent = phrases.join(" ");
+  $("pour").textContent = t("Calcul pour {voyageurs} et {trajets}, d'après votre saisie.", {voyageurs: compte(nbVoyageurs, "voyageur"), trajets: compte(nbTrajets, "trajet")});
+}
+// Les offres notées sans recherche sont rangées à part de celles d'un trajet.
+const cleOffres = trajet => trajet ? "offres" : "offresLibres";
+function garderOffres(){
+  try { localStorage.setItem(cleOffres(trajetCourant), JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, taux, offres: saisieOffres()})); } catch {}
+}
+function chargerOffres(trajet){
+  let g;
+  try { g = JSON.parse(localStorage.getItem(cleOffres(trajet))); } catch {}
+  $("offres").replaceChildren();
+  if (g?.trajet === trajet && Array.isArray(g.offres) && g.offres.length) {
+    if (typeof g.monnaie === "string") $("monnaie").value = g.monnaie;
+    Object.entries(g.taux || {}).forEach(([couple, t]) => { if (typeof t === "string") taux[couple] ??= t; });
+    g.offres.slice(0, MAX_OFFRES).forEach(o => ajouterOffre(o));
+  } else { ajouterOffre(); ajouterOffre(); }
+}
+// Les offres notées reviennent seulement pour le même trajet et les mêmes voyageurs.
+function preparerOffres(trajet, voyageurs, trajets){
+  nbVoyageurs = voyageurs;
+  nbTrajets = trajets;
+  const dejaNotees = !trajetCourant && saisieOffres().some(o => o.prix.trim());
+  if (trajet !== trajetCourant) {
+    trajetCourant = trajet;
+    if (!dejaNotees) chargerOffres(trajet);
+  }
+  classer();
+  if (dejaNotees) { garderOffres(); try { localStorage.removeItem("offresLibres"); } catch {} }
+}
+function calculSansRecherche(){
+  nbVoyageurs = Number($("adultes").value) + agesEnfants.length;
+  nbTrajets = genre() === "ar" ? 2 : genre() === "as" ? 1 : 1 + $("etapes").children.length;
+  if (!$("offres").children.length) chargerOffres("");
+  classer();
+}
+$("ouvrirCalcul").addEventListener("click", () => {
+  if (!trajetCourant) calculSansRecherche();
+  $("vraiPrix").hidden = false;
+  $("vraiPrix").scrollIntoView({behavior: calme ? "auto" : "smooth"});
+});
+// Sans recherche, le calcul suit les voyageurs et les vols saisis dans le formulaire.
+["click", "change"].forEach(t => $("recherche").addEventListener(t, () => {
+  if (!trajetCourant && !$("vraiPrix").hidden) calculSansRecherche();
+}));
+// Ces deux écouteurs passent avant le recalcul fait par le bloc entier.
+$("monnaie").addEventListener("input", () => {
+  [...$("offres").children].forEach(el => {
+    if (MONTANTS.every(c => !el.querySelector(".o-" + c).value.trim())) el.querySelector(".o-devise").value = $("monnaie").value;
+  });
+});
+$("taux").querySelectorAll("label").forEach(l => l.querySelector("input").addEventListener("input", e => {
+  taux[`${l.dataset.devise}>${$("monnaie").value}`] = e.target.value;
+}));
+$("ajouterOffre").addEventListener("click", () => { ajouterOffre(); classer(); garderOffres(); });
+$("vraiPrix").addEventListener("input", () => { classer(); garderOffres(); });
+
+// Cartes « idées de trajets » : elles remplissent le départ et la destination.
+document.querySelectorAll(".arches button").forEach(b => {
+  const choix = [["de", ville(b.dataset.de)], ["vers", ville(b.dataset.vers)]];
+  b.querySelector("b").textContent = `${choix[0][1].nom} ${FLECHE} ${choix[1][1].nom}`;
+  b.addEventListener("click", () => {
+    choix.forEach(([id, v]) => { $(id).value = `${v.nom} (${v.iata})`; $(id).dispatchEvent(new Event("change", {bubbles: true})); });
+    borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+    $("recherche").scrollIntoView({behavior: calme ? "auto" : "smooth"});
+    $("aller").focus({preventScroll: true});
+  });
+});
+$("comparerBillets").addEventListener("click", () => $("ouvrirCalcul").click());
+
+// « &calcul=1 » dans l'adresse ouvre directement le calcul du vrai prix.
+if (demande.get("calcul") === "1") $("ouvrirCalcul").click();
+
+$("recherche").addEventListener("submit", e => {
+  e.preventDefault();
+  const ar = genre() === "ar", md = genre() === "md";
+  const saisies = [{de: $("de").value, vers: $("vers").value, date: $("aller").value}, ...(md ? saisieVols() : [])];
+  const vols = saisies.map(v => ({de: ville(v.de), vers: ville(v.vers), date: v.date}));
+  const retour = $("retour").value;
+  const ages = agesEnfants.map(Number);
+  let message = "";
+  vols.some((v, i) => {
+    let m = "";
+    if (!v.de || !v.vers) m = t("Choisissez une ville dans la liste ou tapez son code à 3 lettres.");
+    else if (v.de.iata === v.vers.iata) m = t("Le départ et la destination sont identiques.");
+    else if (!v.date || v.date < aujourdhui) m = t(md ? "Choisissez une date à venir." : "Choisissez une date aller à venir.");
+    else if (i && v.date < vols[i - 1].date) m = t("La date doit suivre celle du vol précédent.");
+    if (m) message = md ? t("Vol {n} : {message}", {n: i + 1, message: m[0].toLowerCase() + m.slice(1)}) : m;
+    return m;
+  });
+  if (!message && ar && (!retour || retour < vols[0].date)) message = t("La date retour doit suivre la date aller.");
+  if (!message && agesEnfants.includes("")) message = t("Choisissez l'âge de chaque enfant.");
+  $("erreur").textContent = message; $("erreur").hidden = !message;
+  $("resultats").hidden = $("compagnies").hidden = !!message;
+  // Le calcul ouvert sans recherche reste visible malgré une erreur de saisie.
+  if (!message || trajetCourant) $("vraiPrix").hidden = !!message;
+  if (message) return;
+
+  const n = Number($("adultes").value);
+  const adultes = compte(n, "adulte");
+  const enfants = ages.length ? t(ages.length > 1 ? "enfants : {ages} ans" : "enfant : {ages} ans", {ages: ages.join(", ")}) : "";
+  const voyageurs = adultes + (enfants ? " · " + enfants : "");
+  const {de, vers, date: aller} = vols[0];
+  const affilie = LIEN_AFFILIE ? [carte("Aviasales", t("Lien affilié · copiez votre trajet, puis saisissez-le"), LIEN_AFFILIE, "sponsored noopener")] : [];
+  $("billet").hidden = md;
+  $("parcours").hidden = $("separes").hidden = !md;
+
+  if (md) {
+    $("titre").textContent = t("Trajet multi-destinations");
+    $("parcours").replaceChildren(...vols.map((v, i) => ligneVol(v, i, n, ages)));
+    $("titreComparer").textContent = t("Un seul billet pour tout le trajet ?");
+    $("noteComparer").textContent = t("Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.");
+    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", t("Billet unique, tous les vols préremplis"), lienGoogle(vols, MULTI, n, ages.length)));
+    $("resume").textContent = vols.map((v, i) => t("Vol {n} : {de} {fleche} {vers} le {date}", {n: i + 1, de: `${v.de.nom} (${v.de.iata})`, fleche: FLECHE, vers: `${v.vers.nom} (${v.vers.iata})`, date: jour(v.date)})).join(" · ") + " · " + voyageurs;
+  } else {
+    const url = adresses(de, vers, aller, ar ? retour : "", n, ages);
+    // Google Flights n'accepte que 9 voyageurs.
+    const detailGoogle = t(n + ages.length > 9 ? "Trajet et dates préremplis · vérifiez les voyageurs" : "Trajet, dates et voyageurs préremplis");
+    $("titre").textContent = `${de.nom} ${FLECHE} ${vers.nom}`;
+    $("titreComparer").textContent = t("Comparer les prix");
+    $("noteComparer").textContent = t("Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.");
+    $("comparateurs").replaceChildren(
+      ...(affilie.length ? affilie : [carte("Skyscanner", t("Recherche déjà remplie"), url.sky)]),
+      carte("Google Flights", detailGoogle, url.google)
+    );
+    $("codeDe").textContent = de.iata; $("nomDe").textContent = de.nom;
+    $("codeVers").textContent = vers.iata; $("nomVers").textContent = vers.nom;
+    $("jourAller").textContent = long(aller);
+    $("blocJourRetour").hidden = !ar;
+    $("jourRetour").textContent = ar ? long(retour) : "";
+    $("voyageurs").textContent = voyageurs;
+    $("resume").textContent = `${de.nom} (${de.iata}) ${FLECHE} ${vers.nom} (${vers.iata}) · ${t("aller {date}", {date: jour(aller)})}${ar ? " · " + t("retour {date}", {date: jour(retour)}) : ""} · ${voyageurs}`;
+  }
+  retenir();
+  preparerOffres(JSON.stringify([vols.map(v => v.de.iata + v.vers.iata + v.date), ar ? retour : "", n, ages]), n + ages.length, ar ? 2 : vols.length);
+  $("copier").textContent = t("Copier mon trajet");
+  const trajets = md ? vols : ar ? allerRetour(de, vers, aller, retour) : [vols[0]];
+  $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => rangee(c, trajets, md ? MULTI : ar ? ALLER_RETOUR : ALLER_SIMPLE, n, ages.length)));
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+  $("resultats").scrollIntoView({behavior: calme ? "auto" : "smooth"});
+});
+$("copier").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("resume").textContent); $("copier").textContent = t("Trajet copié"); }
+  catch { getSelection().selectAllChildren($("resume")); $("copier").textContent = t("Texte sélectionné : copiez-le"); }
+});
+</script>
+</body>
+</html>

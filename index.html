@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061c47">
+<!-- seulement-fr -->
+<script>
+  // Anciennes adresses ?lang=en et ?lang=ar (capasfar.com les redirige déjà côté serveur),
+  // puis langue choisie lors d'une visite précédente. « ?lang=fr » reste en français.
+  (function () {
+    var p = new URLSearchParams(location.search), l = p.get("lang");
+    if (!l) try { l = localStorage.getItem("langue"); } catch (e) {}
+    if (l !== "en" && l !== "ar") return;
+    p.delete("lang");
+    location.replace(l + "/" + (p.toString() ? "?" + p : "") + location.hash);
+  })();
+</script>
+<!-- /seulement-fr -->
 <title>CapAsfar · Préparer et comparer vos vols</title>
 <meta name="description" content="CapAsfar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
 <!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, X). Ces adresses changent avec le nom de domaine. -->
@@ -18,21 +31,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CapAsfar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="fr" href="https://capasfar.com/?lang=fr">
-<link rel="alternate" hreflang="en" href="https://capasfar.com/?lang=en">
-<link rel="alternate" hreflang="ar" href="https://capasfar.com/?lang=ar">
+<link rel="canonical" href="https://capasfar.com/">
+<link rel="alternate" hreflang="fr" href="https://capasfar.com/">
+<link rel="alternate" hreflang="en" href="https://capasfar.com/en/">
+<link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/">
 <link rel="alternate" hreflang="x-default" href="https://capasfar.com/">
-<!-- Adresse de référence : une par langue demandée dans l'adresse, comme les liens hreflang.
-     Posée par script pour qu'elle suive le paramètre « lang » ; ne pas ajouter de balise canonical fixe. -->
-<script>
-  (function () {
-    var langue = new URLSearchParams(location.search).get("lang");
-    var lien = document.createElement("link");
-    lien.rel = "canonical";
-    lien.href = "https://capasfar.com/" + (["fr", "en", "ar"].indexOf(langue) > -1 ? "?lang=" + langue : "");
-    document.head.appendChild(lien);
-  })();
-</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230b2e6f'/%3E%3Cpath transform='rotate(-35)' fill='%23ffc857' d='M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z'/%3E%3C/svg%3E">
 <style>
   :root{--encre:#061c47;--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#52617c;--bord:#cfdcf0;--brume:#cfe0ff;
@@ -324,7 +327,7 @@
 <header>
   <div class="barre">
     <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></div>
-    <nav class="langues" aria-label="Langue"><a data-langue="fr" lang="fr" href="?lang=fr">Français</a><a data-langue="en" lang="en" href="?lang=en">English</a><a data-langue="ar" lang="ar" href="?lang=ar">العربية</a></nav>
+    <nav class="langues" aria-label="Langue"><a data-langue="fr" lang="fr" href="./" aria-current="true">Français</a><a data-langue="en" lang="en" href="en/">English</a><a data-langue="ar" lang="ar" href="ar/">العربية</a></nav>
   </div>
   <h1>Quel vol coûte vraiment le moins cher&nbsp;?</h1>
   <p>Saisissez votre trajet une fois, ouvrez les sites de prix, puis comparez, bagages et frais compris.</p>
@@ -464,7 +467,7 @@
 
 <div class="pied">
 <nav class="guides" aria-label="Guides par trajet">
-  <a href="vol-casablanca-paris.html" data-guide="vol-casablanca-paris">Vol Casablanca – Paris : bagages et vrai prix</a>
+  <a href="vol-casablanca-paris">Vol Casablanca – Paris : bagages et vrai prix</a>
 </nav>
 
 <footer id="mention">
@@ -495,10 +498,10 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=84be38be"></script>
+<script src="langues.js?v=eedd7a09"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
-traduirePage();
+reglerLangues();
 // Villes proposées en premier : "Nom|autre nom:CODE", puis ":code Skyscanner" quand ce dernier diffère.
 // Les autres aéroports viennent d'aeroports.js.
 const PAYS = {

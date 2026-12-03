@@ -2,51 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://capasfar.com/</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/"/>
   </url>
   <url>
-    <loc>https://capasfar.com/?lang=fr</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/?lang=ar"/>
+    <loc>https://capasfar.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/"/>
   </url>
   <url>
-    <loc>https://capasfar.com/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/?lang=ar"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/"/>
-  </url>
-  <url>
-    <loc>https://capasfar.com/?lang=ar</loc>
-    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/?lang=fr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/?lang=ar"/>
+    <loc>https://capasfar.com/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/"/>
   </url>
   <url>
     <loc>https://capasfar.com/vol-casablanca-paris</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-paris"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/vol-casablanca-paris-en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/vol-casablanca-paris-ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-paris"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-paris"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-paris"/>
   </url>
   <url>
-    <loc>https://capasfar.com/vol-casablanca-paris-en</loc>
+    <loc>https://capasfar.com/en/vol-casablanca-paris</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-paris"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/vol-casablanca-paris-en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/vol-casablanca-paris-ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-paris"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-paris"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-paris"/>
   </url>
   <url>
-    <loc>https://capasfar.com/vol-casablanca-paris-ar</loc>
+    <loc>https://capasfar.com/ar/vol-casablanca-paris</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-paris"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/vol-casablanca-paris-en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/vol-casablanca-paris-ar"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-paris"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-paris"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-paris"/>
   </url>
 </urlset>

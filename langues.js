@@ -1,20 +1,19 @@
-// Langues du site : français (texte de la page), anglais et arabe.
+// Langues du site : français (texte de index.html), anglais et arabe.
 // Chaque clé est le texte français ; la valeur donne [anglais, arabe].
 const LANGUES = ["fr", "en", "ar"];
-const LANGUE = (() => {
-  const demandee = new URLSearchParams(location.search).get("lang");
-  if (LANGUES.includes(demandee)) {
-    try { localStorage.setItem("langue", demandee); } catch {}
-    return demandee;
-  }
-  let gardee;
-  try { gardee = localStorage.getItem("langue"); } catch {}
-  return LANGUES.includes(gardee) ? gardee : "fr";
-})();
+// Chaque adresse a sa langue : / en français, /en/ et /ar/ (produites par generer-capasfar.cjs).
+const LANGUE = LANGUES.includes(document.documentElement.lang) ? document.documentElement.lang : "fr";
+// Choix retenu pour la prochaine visite de l'accueil. En français, seulement s'il est demandé (« ?lang=fr »).
+if (LANGUE !== "fr" || new URLSearchParams(location.search).get("lang") === "fr") {
+  try { localStorage.setItem("langue", LANGUE); } catch {}
+}
 const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
 const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
+  "CapAsfar · Quel vol coûte vraiment le moins cher ?": ["CapAsfar · Which flight really costs the least?", "CapAsfar · أي رحلة هي الأرخص فعلاً؟"],
+  "Préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["Enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
+  "CapAsfar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.": ["CapAsfar: which flight really costs the least? Bags, seats and fees included.", "CapAsfar: أي رحلة هي الأرخص فعلاً؟ مع الأمتعة والمقاعد والرسوم."],
   "CapAsfar · Préparer et comparer vos vols": ["CapAsfar · Plan and compare your flights", "CapAsfar · حضّر رحلاتك وقارنها"],
   "CapAsfar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["CapAsfar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "CapAsfar: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
   "Quel vol coûte vraiment le moins cher ?": ["Which flight really costs the least?", "أي رحلة هي الأرخص فعلاً؟"],
@@ -173,30 +172,13 @@ const lireNoms = s => Object.fromEntries(s.split(",").map(x => x.split(":").reve
 const NOMS_EN = lireNoms("Marrakesh:RAK,Tangier:TNG,Fez:FEZ,Laayoune:EUN,Al Hoceima:AHU,Tetouan:TTU,Basel-Mulhouse:BSL,Reunion:RUN,Noumea:NOU,Brussels:BRU,Brussels Charleroi:CRL,Barcelona:BCN,Valencia:VLC,Seville:SVQ,Palma de Mallorca:PMI,Tenerife South:TFS,Gran Canaria:LPA,Lisbon:LIS,Madeira:FNC,Rome:FCO,Milan:MIL,Venice:VCE,Naples:NAP,Bologna:BLQ,Turin:TRN,Florence:FLR,Pisa:PSA,Catania:CTA,Palermo:PMO,London:LON,Edinburgh:EDI,Frankfurt:FRA,Munich:MUC,Cologne:CGN,Hamburg:HAM,Hanover:HAJ,Geneva:GVA,Vienna:VIE,Copenhagen:CPH,Warsaw:WAW,Krakow:KRK,Bucharest:OTP,Athens:ATH,Thessaloniki:SKG,Heraklion:HER,Malta:MLA,Moscow Sheremetyevo:SVO,Dubai:DXB,Sharjah:SHJ,Ras al Khaimah:RKT,Jeddah:JED,Medina:MED,Riyadh:RUH,Taif:TIF,Tabuk:TUU,Muscat:MCT,Kuwait City:KWI,Beirut:BEY,Baghdad:BGW,Basra:BSR,Damascus:DAM,Tehran:IKA,Cairo:CAI,Alexandria:HBE,Luxor:LXR,Aswan:ASW,Sharm el-Sheikh:SSH,Algiers:ALG,Cape Town:CPT,Mauritius:MRU,Addis Ababa:ADD,Dar es Salaam:DAR,Montreal:YUL,Quebec City:YQB,Havana:HAV,Mexico City:MEX,Singapore:SIN,Manila:MNL,Ho Chi Minh City:SGN,Hanoi:HAN,Beijing:PEK,Guangzhou:CAN,Seoul:ICN,Mumbai:BOM,Chennai:MAA,Kolkata:CCU,Kathmandu:KTM,Dhaka:DAC,Tbilisi:TBS,Yerevan:EVN,Baku:GYD,Tashkent:TAS,Samarkand:SKD");
 const NOMS_AR = lireNoms("الدار البيضاء:CMN,مراكش:RAK,أكادير:AGA,طنجة:TNG,الرباط:RBA,فاس:FEZ,الناظور:NDR,وجدة:OUD,الصويرة:ESU,ورزازات:OZZ,الداخلة:VIL,العيون:EUN,الحسيمة:AHU,الرشيدية:ERH,بني ملال:BEM,تطوان:TTU,كلميم:GLN,زاكورة:OZG,باريس:PAR,باريس شارل ديغول:CDG,باريس أورلي:ORY,ليون:LYS,مرسيليا:MRS,تولوز:TLS,بوردو:BOD,نيس:NCE,نانت:NTE,ليل:LIL,باريس بوفيه:BVA,مونبلييه:MPL,ستراسبورغ:SXB,بروكسل:BRU,بروكسل شارلروا:CRL,أمستردام:AMS,مدريد:MAD,برشلونة:BCN,مالقة:AGP,فالنسيا:VLC,إشبيلية:SVQ,لشبونة:LIS,بورتو:OPO,روما:FCO,ميلانو:MIL,البندقية:VCE,نابولي:NAP,بولونيا:BLQ,تورينو:TRN,لندن:LON,مانشستر:MAN,دبلن:DUB,فرانكفورت:FRA,برلين:BER,ميونخ:MUC,دوسلدورف:DUS,جنيف:GVA,زيورخ:ZRH,فيينا:VIE,أثينا:ATH,موسكو:SVO,إسطنبول:IST,إسطنبول صبيحة كوكجن:SAW,أنطاليا:AYT,أنقرة:ESB,دبي:DXB,أبوظبي:AUH,الشارقة:SHJ,رأس الخيمة:RKT,الدوحة:DOH,جدة:JED,المدينة المنورة:MED,الرياض:RUH,الدمام:DMM,الطائف:TIF,تبوك:TUU,أبها:AHB,ينبع:YNB,مسقط:MCT,صلالة:SLL,صحار:OHS,الكويت:KWI,المنامة:BAH,بيروت:BEY,عمّان:AMM,العقبة:AQJ,بغداد:BGW,أربيل:EBL,البصرة:BSR,دمشق:DAM,طهران:IKA,القاهرة:CAI,الإسكندرية:HBE,الأقصر:LXR,أسوان:ASW,الغردقة:HRG,شرم الشيخ:SSH,مرسى علم:RMF,تونس:TUN,جربة:DJE,الجزائر:ALG,وهران:ORN,قسنطينة:CZL,طرابلس:MJI,بنغازي:BEN,نواكشوط:NKC,داكار:DSS,أبيدجان:ABJ,جيبوتي:JIB,مونتريال:YUL,تورنتو:YYZ,نيويورك:JFK,واشنطن:IAD,كوالالمبور:KUL,بانكوك:BKK,سنغافورة:SIN,جاكرتا:CGK,بكين:PEK,طوكيو ناريتا:NRT,دلهي:DEL,مومباي:BOM,إسلام آباد:ISB");
 
-// Traduit le texte déjà dans la page, modèles compris, et règle le sens de lecture.
-function traduirePage(){
-  document.documentElement.lang = LANGUE;
-  document.documentElement.dir = LANGUE === "ar" ? "rtl" : "ltr";
+// Les liens de langue gardent le trajet demandé dans l'adresse (de, vers, calcul).
+function reglerLangues(){
   document.querySelectorAll("[data-langue]").forEach(a => {
-    const adresse = new URL(location.href);
-    adresse.searchParams.set("lang", a.dataset.langue);
-    a.href = adresse.search;
-    if (a.dataset.langue === LANGUE) a.setAttribute("aria-current", "true");
-  });
-  if (LANGUE === "fr") return;
-  document.querySelectorAll("a[data-guide]").forEach(a => a.href = a.dataset.guide + "-" + LANGUE + ".html");
-  document.title = t(document.title);
-  const description = document.querySelector("meta[name=description]");
-  description.content = t(description.content);
-  [document.body, ...[...document.querySelectorAll("template")].map(m => m.content)].forEach(racine => {
-    const textes = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
-    for (let n = textes.nextNode(); n; n = textes.nextNode()) {
-      const autre = traduction(n.nodeValue);
-      if (autre !== null) n.nodeValue = n.nodeValue.match(/^\s*/)[0] + autre + n.nodeValue.match(/\s*$/)[0];
-    }
-    racine.querySelectorAll("[placeholder],[aria-label]").forEach(el => ["placeholder", "aria-label"].forEach(attribut => {
-      const autre = el.hasAttribute(attribut) ? traduction(el.getAttribute(attribut)) : null;
-      if (autre !== null) el.setAttribute(attribut, autre);
-    }));
+    const demande = new URLSearchParams(location.search);
+    demande.delete("lang");
+    if (a.dataset.langue === "fr") demande.set("lang", "fr");
+    const suite = demande.toString();
+    a.href = a.getAttribute("href").split("?")[0] + (suite ? "?" + suite : "");
   });
 }
