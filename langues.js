@@ -65,7 +65,7 @@ const TRADUCTIONS = {
   "Les conditions de remboursement": ["The refund conditions", "شروط استرداد المبلغ"],
   "Guides par trajet": ["Route guides", "أدلة الرحلات"],
   "Vol Casablanca – Paris : bagages et vrai prix": ["Casablanca – Paris flights: bags and real price", "رحلة الدار البيضاء – باريس: الأمتعة والسعر الحقيقي"],
-  "CapAsfar ne vend aucun billet. Le site charge un script de Travelpayouts : certains liens et offres peuvent être affiliés et rapporter une commission à CapAsfar. La réservation et le paiement se font sur le site choisi.": ["CapAsfar sells no tickets. The site loads a Travelpayouts script: some links and offers may be affiliate ones and earn CapAsfar a commission. Booking and payment take place on the site you choose.", "لا يبيع CapAsfar أي تذاكر. يحمّل الموقع برنامجاً نصياً من Travelpayouts: قد تكون بعض الروابط والعروض تابعة وتدرّ عمولة على CapAsfar. الحجز والدفع يتمان في الموقع الذي تختاره."],
+  "CapAsfar ne vend aucun billet. Avec votre accord, le site charge un script de Travelpayouts : certains liens et offres peuvent être affiliés et rapporter une commission à CapAsfar. La réservation et le paiement se font sur le site choisi.": ["CapAsfar sells no tickets. With your agreement, the site loads a Travelpayouts script: some links and offers may be affiliate ones and earn CapAsfar a commission. Booking and payment take place on the site you choose.", "لا يبيع CapAsfar أي تذاكر. بموافقتك، يحمّل الموقع برنامجاً نصياً من Travelpayouts: قد تكون بعض الروابط والعروض تابعة وتدرّ عمولة على CapAsfar. الحجز والدفع يتمان في الموقع الذي تختاره."],
   "Retirer ce vol": ["Remove this flight", "احذف هذه الرحلة"],
   "Date": ["Date", "التاريخ"],
   "Retirer cette offre": ["Remove this offer", "احذف هذا العرض"],
