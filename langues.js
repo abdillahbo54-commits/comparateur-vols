@@ -17,8 +17,8 @@ const FLECHE = LANGUE === "ar" ? "←" : "→";
 const TRADUCTIONS = {
   "CapAsfar · Préparer et comparer vos vols": ["CapAsfar · Plan and compare your flights", "CapAsfar · حضّر رحلاتك وقارنها"],
   "CapAsfar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["CapAsfar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "CapAsfar: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
-  "Préparez votre vol, comparez, réservez": ["Plan your flight, compare, book", "حضّر رحلتك، قارن، ثم احجز"],
-  "Saisissez votre trajet une fois, ouvrez les sites, puis voyez quelle offre coûte vraiment le moins, bagages compris.": ["Enter your trip once, open the sites, then see which offer really costs the least, bags included.", "أدخل رحلتك مرة واحدة، افتح المواقع، ثم اعرف أي عرض هو الأرخص فعلاً مع الأمتعة."],
+  "Quel vol coûte vraiment le moins cher ?": ["Which flight really costs the least?", "أي رحلة هي الأرخص فعلاً؟"],
+  "Saisissez votre trajet une fois, ouvrez les sites de prix, puis comparez, bagages et frais compris.": ["Enter your trip once, open the price sites, then compare, bags and fees included.", "أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن مع احتساب الأمتعة والرسوم."],
   "Départ": ["From", "المغادرة"],
   "Destination": ["To", "الوجهة"],
   "Aller-retour": ["Return", "ذهاب وإياب"],
