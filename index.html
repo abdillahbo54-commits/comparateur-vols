@@ -18,6 +18,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="CapSafar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="fr" href="https://abdillahbo54-commits.github.io/comparateur-vols/?lang=fr">
+<link rel="alternate" hreflang="en" href="https://abdillahbo54-commits.github.io/comparateur-vols/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://abdillahbo54-commits.github.io/comparateur-vols/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://abdillahbo54-commits.github.io/comparateur-vols/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230b2e6f'/%3E%3Cpath transform='rotate(-35)' fill='%23ffc857' d='M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z'/%3E%3C/svg%3E">
 <style>
   :root{--encre:#061c47;--nuit:#0b2e6f;--bleu:#1668d6;--ciel:#eaf3ff;--soleil:#ffc857;--texte:#15233b;--gris:#52617c;--bord:#cfdcf0;--brume:#cfe0ff;
@@ -85,7 +89,7 @@
   .suggestions{position:absolute;z-index:5;margin:4px 0 0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:#fff;border:1.5px solid var(--bord);border-radius:13px;box-shadow:var(--ombre)}
   .suggestions li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 10px;border-radius:9px;cursor:pointer;font-weight:600}
   .suggestions li span{min-width:0;overflow-wrap:anywhere}
-  .suggestions li small{color:var(--gris);font-weight:400;text-align:right;max-width:42%}
+  .suggestions li small{color:var(--gris);font-weight:400;text-align:end;max-width:42%}
   .suggestions li:hover,.suggestions li[aria-selected=true]{background:var(--ciel)}
   .etapes{grid-column:1/-1;display:grid;gap:16px}
   .vol1{grid-column:1/-1;margin:0 0 -8px;font-weight:800;color:var(--nuit)}
@@ -98,8 +102,8 @@
   .etape-champs .champ,.offre-champs .champ{display:grid;gap:6px;align-content:start;font-weight:700;font-size:.88rem;color:var(--nuit)}
   #ajouter,#ajouterOffre{justify-self:start;padding:10px 18px;border:1.5px dashed var(--bleu);border-radius:999px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
   #ajouter:hover,#ajouterOffre:hover{background:var(--ciel)}
-  .monnaie{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.88rem;color:var(--nuit)}
-  .monnaie select{height:40px;padding:0 10px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:700;background:#f7faff;color:var(--texte)}
+  .monnaie{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:100%;font-weight:700;font-size:.88rem;color:var(--nuit)}
+  .monnaie select{max-width:100%;height:40px;padding:0 10px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;font-weight:700;background:#f7faff;color:var(--texte)}
   .pour{margin:10px 0 0;font-size:.88rem;color:var(--gris)}
   #offres{display:grid;gap:18px;margin:18px 0 16px}
   .offre{border-top:1px solid var(--bord);padding-top:14px}
@@ -143,7 +147,7 @@
   .billet-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:clamp(20px,4vw,36px)}
   .billet-route b{display:block;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1;font-weight:800;color:var(--nuit);font-variant-numeric:tabular-nums}
   .billet-route span{display:block;margin-top:6px;color:var(--gris);font-weight:600}
-  .billet-route>div:last-child{text-align:right}
+  .billet-route>div:last-child{text-align:end}
   .liaison{display:flex;align-items:center;gap:8px;color:var(--bleu)}
   .liaison::before,.liaison::after{content:"";flex:1;border-top:2px dashed var(--bord)}
   .liaison svg{width:30px;height:30px;fill:currentColor}
@@ -185,8 +189,19 @@
   .verifier li{padding-top:18px;border-top:1px solid rgba(207,224,255,.3);font-weight:600;line-height:1.35}
   .verifier li svg{width:32px;height:32px;margin-bottom:12px;fill:none;stroke:var(--soleil);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+  .guides{max-width:880px;margin:0 auto;padding:0 16px 22px;text-align:center}
+  .guides a{color:var(--bleu);font-weight:700;text-underline-offset:3px}
   footer{max-width:68ch;margin:0 auto;padding:0 16px 44px;text-align:center;color:var(--gris);font-size:.87rem}
   [hidden]{display:none!important}
+
+  .langues{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
+  .langues a{padding:6px 14px;border:1.5px solid rgba(207,224,255,.45);border-radius:999px;color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
+  .langues a:hover{background:rgba(255,255,255,.14)}
+  .langues a[aria-current]{background:var(--soleil);border-color:var(--soleil);color:var(--encre)}
+  [lang=ar] *{letter-spacing:normal!important}
+  [dir=rtl] .arc,[dir=rtl] .liaison svg,[dir=rtl] .principal svg,[dir=rtl] .liens svg,[dir=rtl] .vol-liens svg{transform:scaleX(-1)}
+  [dir=rtl] .principal:hover svg{transform:translateX(-5px) scaleX(-1)}
+  @media(min-width:721px){[dir=rtl] .talon::before,[dir=rtl] .talon::after{left:auto;right:-12px}}
 
   @media(max-width:720px){
     .billet{grid-template-columns:minmax(0,1fr)}
@@ -220,6 +235,7 @@
 </head>
 <body>
 <header>
+  <nav class="langues" aria-label="Langue"><a data-langue="fr" lang="fr" href="?lang=fr">Français</a><a data-langue="en" lang="en" href="?lang=en">English</a><a data-langue="ar" lang="ar" href="?lang=ar">العربية</a></nav>
   <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Safar</b></span></div>
   <h1>Préparez votre vol, comparez, réservez</h1>
   <p>Saisissez votre trajet une fois, ouvrez les sites, puis voyez quelle offre coûte vraiment le moins, bagages compris.</p>
@@ -292,15 +308,12 @@
   <section class="carte" id="vraiPrix" hidden>
     <h2>Le moins cher, tout compris</h2>
     <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Laissez vide ce que vous ne connaissez pas. Ces montants restent sur votre appareil.</p>
-    <label class="monnaie">Comparer en <select id="monnaie"><option>DH</option><option>€</option><option>$</option></select></label>
+    <label class="monnaie">Comparer en <select id="monnaie"></select></label>
     <p class="pour" id="pour"></p>
     <div id="offres"></div>
     <fieldset class="taux" id="taux" hidden>
       <legend>Taux de change</legend>
       <p>Indiquez celui de votre banque ou de votre carte&nbsp;: aucun taux n'est prérempli.</p>
-      <label data-devise="DH"><span class="de">1 DH =</span><input inputmode="decimal" autocomplete="off"><span class="vers"></span></label>
-      <label data-devise="€"><span class="de">1 € =</span><input inputmode="decimal" autocomplete="off"><span class="vers"></span></label>
-      <label data-devise="$"><span class="de">1 $ =</span><input inputmode="decimal" autocomplete="off"><span class="vers"></span></label>
     </fieldset>
     <button type="button" id="ajouterOffre">Ajouter une offre</button>
     <ol id="classement" aria-label="Offres, de la moins chère à la plus chère" hidden></ol>
@@ -325,6 +338,10 @@
   </section>
 </main>
 
+<nav class="guides" aria-label="Guides par trajet">
+  <a href="vol-casablanca-paris.html" data-guide="vol-casablanca-paris">Vol Casablanca – Paris : bagages et vrai prix</a>
+</nav>
+
 <footer id="mention">
   CapSafar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
 </footer>
@@ -341,7 +358,7 @@
   <div class="tete"><b></b><button type="button" class="retirer">Retirer cette offre</button></div>
   <div class="offre-champs">
     <label class="champ">Vu sur<input class="o-nom" autocomplete="off" placeholder="site ou compagnie"></label>
-    <label class="champ">Montants en<select class="o-devise"><option>DH</option><option>€</option><option>$</option></select></label>
+    <label class="champ">Montants en<select class="o-devise"></select></label>
     <label class="champ">Prix affiché<input class="o-prix" inputmode="decimal" autocomplete="off"></label>
     <label class="champ">Ce prix est<select class="o-base"><option value="tous">pour tous</option><option value="un">par personne</option></select></label>
     <label class="champ">Bagages<input class="o-bagages" inputmode="decimal" autocomplete="off"></label>
@@ -352,8 +369,10 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
+<script src="langues.js"></script>
 <script src="aeroports.js"></script>
 <script>
+traduirePage();
 // Villes proposées en premier : "Nom|autre nom:CODE", puis ":code Skyscanner" quand ce dernier diffère.
 // Les autres aéroports viennent d'aeroports.js.
 const PAYS = {
@@ -381,11 +400,11 @@ const PAYS = {
   "Asie": "Bangkok:BKK,Phuket:HKT,Kuala Lumpur:KUL,Singapour|Singapore:SIN,Bali|Denpasar:DPS,Jakarta:CGK,Manille|Manila:MNL,Hô Chi Minh-Ville|Saigon:SGN,Hanoï:HAN,Hong Kong:HKG,Pékin|Beijing:PEK,Shanghai:PVG,Canton|Guangzhou:CAN,Taipei:TPE,Séoul|Seoul:ICN,Tokyo Narita:NRT,Tokyo Haneda:HND,Osaka:KIX,Delhi|New Delhi:DEL,Bombay|Mumbai:BOM,Madras|Chennai:MAA,Calcutta|Kolkata:CCU,Katmandou|Kathmandu:KTM,Dacca|Dhaka:DAC,Islamabad:ISB,Lahore:LHE,Karachi:KHI,Malé|Maldives:MLE,Colombo:CMB,Tbilissi|Tbilisi:TBS,Erevan|Yerevan:EVN,Bakou|Baku:GYD,Tachkent|Tashkent:TAS,Samarcande|Samarkand:SKD,Almaty:ALA",
   "Australie": "Sydney:SYD"
 };
-// Nom français d'un pays d'après son code à 2 lettres.
+// Nom d'un pays, dans la langue choisie, d'après son code à 2 lettres.
 const nomPays = (() => {
   try {
-    const noms = new Intl.DisplayNames(["fr"], {type: "region"});
-    return cc => cc === "EH" ? "Maroc" : noms.of(cc);
+    const noms = new Intl.DisplayNames([LOCALE], {type: "region"});
+    return cc => cc === "EH" ? t("Maroc") : noms.of(cc);
   } catch { return cc => cc; }
 })();
 // Une ligne par aéroport : "CODE|nom|pays", des plus grands aux plus petits.
@@ -403,6 +422,13 @@ const VILLES = Object.entries(PAYS).flatMap(([groupe, liste]) => liste.split(","
 }));
 const NB_CONNUES = VILLES.length;
 AEROPORTS.forEach((a, code) => VILLES.push([a.nom, code, code.toLowerCase(), nomPays(a.cc), []]));
+// Chaque ville se trouve dans les trois langues ; son nom affiché suit la langue choisie.
+VILLES.forEach(v => {
+  const noms = {en: NOMS_EN[v[1]], ar: NOMS_AR[v[1]]};
+  const affiche = noms[LANGUE] || v[0];
+  v[4] = [...new Set([v[0], ...v[4], noms.en, noms.ar].filter(n => n && n !== affiche))];
+  v[0] = affiche;
+});
 // [nom, codes de la compagnie, accueil du site officiel quand on y renvoie]
 const COMPAGNIES = [
   ["Royal Air Maroc",["AT"],"https://www.royalairmaroc.com/"],["Air Arabia",["3O","G9"],"https://www.airarabia.com/"],
@@ -415,7 +441,7 @@ const COMPAGNIES = [
 // Vide : aucun lien affilié. Rempli : la carte Aviasales remplace Skyscanner et la mention change.
 const LIEN_AFFILIE = "";
 const $ = id => document.getElementById(id);
-if (LIEN_AFFILIE) $("mention").textContent = "CapSafar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.";
+if (LIEN_AFFILIE) $("mention").textContent = t("CapSafar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.");
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
 const plusJours = (date, n) => { const d = new Date(date + "T12:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
@@ -433,8 +459,8 @@ const genre = () => document.querySelector("[name=type]:checked").value;
 const MAX_VOLS_EN_PLUS = 4;
 function numeroter(){
   [...$("etapes").children].forEach((el, i, tous) => {
-    el.querySelector("b").textContent = "Vol " + (i + 2);
-    el.setAttribute("aria-label", "Vol " + (i + 2));
+    el.querySelector("b").textContent = t("Vol {n}", {n: i + 2});
+    el.setAttribute("aria-label", t("Vol {n}", {n: i + 2}));
     el.querySelector(".retirer").hidden = tous.length === 1;
   });
   $("ajouter").hidden = $("etapes").children.length >= MAX_VOLS_EN_PLUS;
@@ -614,7 +640,7 @@ function borne(champ, id, codeVide, nomVide){
   const change = el.querySelector("b").textContent !== (v ? v.iata : codeVide);
   el.classList.toggle("vide", !v);
   el.querySelector("b").textContent = v ? v.iata : codeVide;
-  el.querySelector("span").textContent = v ? v.nom : nomVide;
+  el.querySelector("span").textContent = v ? v.nom : t(nomVide);
   if (v && change) voler();
 }
 $("de").addEventListener("input", () => borne("de", "borneDe", "CMN", "Départ"));
@@ -640,10 +666,10 @@ function majPassagers(){
   $("ages").replaceChildren(...agesEnfants.map((age, i) => {
     const bloc = document.createElement("label"), choixAge = document.createElement("select");
     bloc.className = "champ";
-    choixAge.append(new Option("Choisir", ""), ...Array.from({length: 10}, (_, k) => new Option(`${k + 2} ans`, k + 2)));
+    choixAge.append(new Option(t("Choisir"), ""), ...Array.from({length: 10}, (_, k) => new Option(t("{n} ans", {n: k + 2}), k + 2)));
     choixAge.value = age;
     choixAge.addEventListener("change", () => agesEnfants[i] = choixAge.value);
-    bloc.append(`Âge de l'enfant ${i + 1}`, choixAge);
+    bloc.append(t("Âge de l'enfant {n}", {n: i + 1}), choixAge);
     return bloc;
   }));
   $("ages").hidden = !agesEnfants.length;
@@ -679,6 +705,18 @@ function rappeler(){
 }
 rappeler();
 majPassagers();
+// Un guide par trajet peut arriver ici avec les deux villes dans l'adresse : ?de=CMN&vers=PAR
+const demande = new URLSearchParams(location.search);
+const villesDemandees = ["de", "vers"].map(c => ville(demande.get(c) || ""));
+if (villesDemandees.every(Boolean)) {
+  villesDemandees.forEach((v, i) => $(["de", "vers"][i]).value = `${v.nom} (${v.iata})`);
+  borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+}
+// Les villes gardées d'une autre langue reprennent leur nom dans la langue choisie.
+document.querySelectorAll("input[data-ville]").forEach(c => {
+  const v = /\([A-Z]{3}\)/.test(c.value) && ville(c.value);
+  if (v) c.value = `${v.nom} (${v.iata})`;
+});
 
 function carte(nom, detail, url, rel = "noopener noreferrer"){
   const a = document.createElement("a");
@@ -689,7 +727,7 @@ function carte(nom, detail, url, rel = "noopener noreferrer"){
 }
 
 const jour = d => d.split("-").reverse().join("/");
-const long = d => new Date(d + "T12:00").toLocaleDateString("fr-FR", {weekday: "short", day: "numeric", month: "short", year: "numeric"});
+const long = d => new Date(d + "T12:00").toLocaleDateString(LOCALE, {weekday: "short", day: "numeric", month: "short", year: "numeric"});
 
 // Lien Google Flights prérempli par son paramètre « tfs » (format protobuf), non documenté par Google :
 // trajet, dates, voyageurs, multi-destinations et filtre compagnie vérifiés dans le navigateur le 2026-12-03.
@@ -703,7 +741,7 @@ function lienGoogle(vols, type, adultes, enfants, compagnies = []){
     ...paquet(13, paquet(2, lettres(v.de.iata))), ...paquet(14, paquet(2, lettres(v.vers.iata)))]));
   const octets = [...trajets, ...paquet(8, [...Array(adultes).fill(1), ...Array(enfants).fill(2)]), ...entier(9, 1), ...entier(19, type)];
   const tfs = btoa(String.fromCharCode(...octets)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  return "https://www.google.com/travel/flights/search?hl=fr&tfs=" + tfs;
+  return "https://www.google.com/travel/flights/search?hl=" + LANGUE + "&tfs=" + tfs;
 }
 const allerRetour = (de, vers, aller, retour) => [{de, vers, date: aller}, {de: vers, vers: de, date: retour}];
 
@@ -726,9 +764,9 @@ function lienSimple(texte, url, nomComplet){
 function rangee([nom, codes, site], vols, type, adultes, enfants){
   const div = document.createElement("div"), titre = document.createElement("strong"), liens = document.createElement("span");
   titre.textContent = nom;
-  const rempli = lienSimple("Vols préremplis", lienGoogle(vols, type, adultes, enfants, codes), `${nom} : vols préremplis sur Google Flights`);
+  const rempli = lienSimple(t("Vols préremplis"), lienGoogle(vols, type, adultes, enfants, codes), t("{nom} : vols préremplis sur Google Flights", {nom}));
   rempli.className = "rempli";
-  liens.append(rempli, ...(site ? [lienSimple("Site officiel", site, `Site officiel de ${nom}, trajet à saisir`)] : []));
+  liens.append(rempli, ...(site ? [lienSimple(t("Site officiel"), site, t("Site officiel de {nom}, trajet à saisir", {nom}))] : []));
   div.append(titre, liens);
   return div;
 }
@@ -736,7 +774,7 @@ function rangee([nom, codes, site], vols, type, adultes, enfants){
 function ligneVol(v, i, n, ages){
   const li = document.createElement("li"), texte = document.createElement("div"), liens = document.createElement("div");
   const codes = document.createElement("b"); codes.textContent = `${v.de.iata} – ${v.vers.iata}`;
-  const detail = document.createElement("span"); detail.textContent = `Vol ${i + 1} · ${v.de.nom} – ${v.vers.nom} · ${long(v.date)}`;
+  const detail = document.createElement("span"); detail.textContent = t("Vol {n} · {de} – {vers} · {date}", {n: i + 1, de: v.de.nom, vers: v.vers.nom, date: long(v.date)});
   texte.append(codes, detail);
   liens.className = "vol-liens";
   const url = adresses(v.de, v.vers, v.date, "", n, ages);
@@ -744,7 +782,7 @@ function ligneVol(v, i, n, ages){
   boutons.forEach(([nom, adresse]) => {
     const a = document.createElement("a");
     a.href = adresse; a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.setAttribute("aria-label", `${nom}, vol ${i + 1}`);
+    a.setAttribute("aria-label", t("{site}, vol {n}", {site: nom, n: i + 1}));
     a.append(nom, $("fleche").content.firstElementChild.cloneNode(true));
     liens.append(a);
   });
@@ -757,6 +795,26 @@ const MAX_OFFRES = 6;
 const CHAMPS_OFFRE = ["nom", "devise", "prix", "base", "bagages", "sieges", "baseFrais", "autres"];
 const MONTANTS = ["prix", "bagages", "sieges", "autres"];
 let trajetCourant = "", nbVoyageurs = 1, nbTrajets = 2;
+// [signe affiché, code ISO]. Le signe sert aussi de clé pour les offres et les taux gardés sur l'appareil.
+const DEVISES = [["DH","MAD"],["€","EUR"],["$","USD"],["£","GBP"],["CHF","CHF"],["$ CA","CAD"],["FCFA","XOF"],["FCFA CEMAC","XAF"],
+  ["DA","DZD"],["DT","TND"],["EGP","EGP"],["AED","AED"],["SAR","SAR"],["QAR","QAR"],["KWD","KWD"],["OMR","OMR"],["TRY","TRY"]];
+const nomDevise = (() => {
+  try {
+    const noms = new Intl.DisplayNames([LOCALE], {type: "currency"});
+    return iso => noms.of(iso);
+  } catch { return iso => iso; }
+})();
+DEVISES.forEach(([signe, iso]) => {
+  $("monnaie").add(new Option(`${signe} · ${nomDevise(iso)}`, signe));
+  $("modeleOffre").content.querySelector(".o-devise").add(new Option(signe, signe));
+  const ligne = document.createElement("label"), de = document.createElement("span"), champ = document.createElement("input"), vers = document.createElement("span");
+  ligne.dataset.devise = signe; ligne.hidden = true;
+  de.className = "de"; de.textContent = `1 ${signe} =`;
+  champ.inputMode = "decimal"; champ.autocomplete = "off";
+  vers.className = "vers";
+  ligne.append(de, champ, vers);
+  $("taux").append(ligne);
+});
 // Taux saisis par le visiteur, un par couple de monnaies : {"€>DH": "10,8"}.
 let taux = {};
 // Vide : null. Illisible : NaN. « 1.234 » est refusé pour ne pas le lire comme 1,234.
@@ -769,13 +827,12 @@ const nombreTaux = s => {
   return t === "" ? null : /^\d+(\.\d{1,6})?$/.test(t) && Number(t) > 0 ? Number(t) : NaN;
 };
 const arrondi = x => Math.round(x * 100) / 100;
-const montant = (x, devise = $("monnaie").value) => x.toLocaleString("fr-FR", {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + devise;
-const pluriel = (n, mot) => `${n} ${mot}${n > 1 ? "s" : ""}`;
+const montant = (x, devise = $("monnaie").value) => x.toLocaleString(LOCALE, {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + devise;
 const saisieOffres = () => [...$("offres").children].map(el => Object.fromEntries(CHAMPS_OFFRE.map(c => [c, el.querySelector(".o-" + c).value])));
 function numeroterOffres(){
   [...$("offres").children].forEach((el, i, tous) => {
-    el.querySelector("b").textContent = "Offre " + (i + 1);
-    el.setAttribute("aria-label", "Offre " + (i + 1));
+    el.querySelector("b").textContent = t("Offre {n}", {n: i + 1});
+    el.setAttribute("aria-label", t("Offre {n}", {n: i + 1}));
     el.querySelector(".retirer").hidden = tous.length === 1;
   });
   $("ajouterOffre").hidden = $("offres").children.length >= MAX_OFFRES;
@@ -812,11 +869,11 @@ function classer(){
     const fois = o.baseFrais === "un" ? nbVoyageurs * nbTrajets : 1;
     const affiche = prix * (o.base === "un" ? nbVoyageurs : 1);
     const ajout = ((bagages ?? 0) + (sieges ?? 0)) * fois + (autres ?? 0);
-    const detail = [`Affiché ${montant(affiche, o.devise)}${o.base === "un" && nbVoyageurs > 1 ? ` (${nbVoyageurs} voyageurs)` : ""}`,
-      `frais ajoutés ${montant(arrondi(ajout), o.devise)}${fois > 1 && (bagages || sieges) ? ` (bagages et sièges comptés ${fois} fois)` : ""}`];
-    if (o.devise !== vers) detail.push(`converti à 1 ${o.devise} = ${taux[`${o.devise}>${vers}`].trim()} ${vers}`);
-    if (bagages === null) detail.push("bagages non renseignés");
-    return {nom: o.nom.trim() || "Offre " + (i + 1), affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
+    const detail = [t("Affiché {m}", {m: montant(affiche, o.devise)}) + (o.base === "un" && nbVoyageurs > 1 ? t(" ({n} voyageurs)", {n: nbVoyageurs}) : ""),
+      t("frais ajoutés {m}", {m: montant(arrondi(ajout), o.devise)}) + (fois > 1 && (bagages || sieges) ? " " + t("(bagages et sièges comptés {n} fois)", {n: fois}) : "")];
+    if (o.devise !== vers) detail.push(t("converti à 1 {de} = {taux} {vers}", {de: o.devise, taux: taux[`${o.devise}>${vers}`].trim(), vers}));
+    if (bagages === null) detail.push(t("bagages non renseignés"));
+    return {nom: o.nom.trim() || t("Offre {n}", {n: i + 1}), affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
       converti: o.devise !== vers, sansBagages: bagages === null, detail: detail.join(" · ")};
   }).filter(Boolean).sort((a, b) => a.total - b.total);
   $("classement").replaceChildren(...offres.map(o => {
@@ -829,17 +886,17 @@ function classer(){
   }));
   $("classement").hidden = !offres.length;
   const phrases = [];
-  if (illisible) phrases.push("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50.");
-  if (sansTaux.size) phrases.push(`Indiquez le taux de change (${[...sansTaux].map(d => `1 ${d} en ${vers}`).join(", ")}) pour classer toutes les offres.`);
+  if (illisible) phrases.push(t("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50."));
+  if (sansTaux.size) phrases.push(t("Indiquez le taux de change ({liste}) pour classer toutes les offres.", {liste: [...sansTaux].map(d => t("1 {de} en {vers}", {de: d, vers})).join(LANGUE === "ar" ? "، " : ", ")}));
   if (offres.length > 1) {
     const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
-    phrases.push(ecart ? `${un.nom} revient le moins cher : ${montant(ecart)} de moins que ${deux.nom}.` : `${un.nom} et ${deux.nom} reviennent au même prix.`);
+    phrases.push(ecart ? t("{nom} revient le moins cher : {m} de moins que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
     const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
-    if (piege) phrases.push(`${piege.nom} affichait un prix plus bas, mais coûte plus cher avec les frais.`);
-    if (offres.some(o => o.sansBagages)) phrases.push("Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir.");
+    if (piege) phrases.push(t("{nom} affichait un prix plus bas, mais coûte plus cher avec les frais.", {nom: piege.nom}));
+    if (offres.some(o => o.sansBagages)) phrases.push(t("Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir."));
   }
   $("verdict").textContent = phrases.join(" ");
-  $("pour").textContent = `Calcul pour ${pluriel(nbVoyageurs, "voyageur")} et ${pluriel(nbTrajets, "trajet")}, d'après votre saisie.`;
+  $("pour").textContent = t("Calcul pour {voyageurs} et {trajets}, d'après votre saisie.", {voyageurs: compte(nbVoyageurs, "voyageur"), trajets: compte(nbTrajets, "trajet")});
 }
 // Les offres notées sans recherche sont rangées à part de celles d'un trajet.
 const cleOffres = trajet => trajet ? "offres" : "offresLibres";
@@ -895,6 +952,9 @@ $("taux").querySelectorAll("label").forEach(l => l.querySelector("input").addEve
 $("ajouterOffre").addEventListener("click", () => { ajouterOffre(); classer(); garderOffres(); });
 $("vraiPrix").addEventListener("input", () => { classer(); garderOffres(); });
 
+// « &calcul=1 » dans l'adresse ouvre directement le calcul du vrai prix.
+if (demande.get("calcul") === "1") $("ouvrirCalcul").click();
+
 $("recherche").addEventListener("submit", e => {
   e.preventDefault();
   const ar = genre() === "ar", md = genre() === "md";
@@ -905,15 +965,15 @@ $("recherche").addEventListener("submit", e => {
   let message = "";
   vols.some((v, i) => {
     let m = "";
-    if (!v.de || !v.vers) m = "Choisissez une ville dans la liste ou tapez son code à 3 lettres.";
-    else if (v.de.iata === v.vers.iata) m = "Le départ et la destination sont identiques.";
-    else if (!v.date || v.date < aujourdhui) m = md ? "Choisissez une date à venir." : "Choisissez une date aller à venir.";
-    else if (i && v.date < vols[i - 1].date) m = "La date doit suivre celle du vol précédent.";
-    if (m) message = md ? `Vol ${i + 1} : ${m[0].toLowerCase()}${m.slice(1)}` : m;
+    if (!v.de || !v.vers) m = t("Choisissez une ville dans la liste ou tapez son code à 3 lettres.");
+    else if (v.de.iata === v.vers.iata) m = t("Le départ et la destination sont identiques.");
+    else if (!v.date || v.date < aujourdhui) m = t(md ? "Choisissez une date à venir." : "Choisissez une date aller à venir.");
+    else if (i && v.date < vols[i - 1].date) m = t("La date doit suivre celle du vol précédent.");
+    if (m) message = md ? t("Vol {n} : {message}", {n: i + 1, message: m[0].toLowerCase() + m.slice(1)}) : m;
     return m;
   });
-  if (!message && ar && (!retour || retour < vols[0].date)) message = "La date retour doit suivre la date aller.";
-  if (!message && agesEnfants.includes("")) message = "Choisissez l'âge de chaque enfant.";
+  if (!message && ar && (!retour || retour < vols[0].date)) message = t("La date retour doit suivre la date aller.");
+  if (!message && agesEnfants.includes("")) message = t("Choisissez l'âge de chaque enfant.");
   $("erreur").textContent = message; $("erreur").hidden = !message;
   $("resultats").hidden = $("compagnies").hidden = !!message;
   // Le calcul ouvert sans recherche reste visible malgré une erreur de saisie.
@@ -921,30 +981,30 @@ $("recherche").addEventListener("submit", e => {
   if (message) return;
 
   const n = Number($("adultes").value);
-  const adultes = `${n} adulte${n > 1 ? "s" : ""}`;
-  const enfants = ages.length ? "enfant" + (ages.length > 1 ? "s" : "") + " : " + ages.join(", ") + " ans" : "";
+  const adultes = compte(n, "adulte");
+  const enfants = ages.length ? t(ages.length > 1 ? "enfants : {ages} ans" : "enfant : {ages} ans", {ages: ages.join(", ")}) : "";
   const voyageurs = adultes + (enfants ? " · " + enfants : "");
   const {de, vers, date: aller} = vols[0];
-  const affilie = LIEN_AFFILIE ? [carte("Aviasales", "Lien affilié · copiez votre trajet, puis saisissez-le", LIEN_AFFILIE, "sponsored noopener")] : [];
+  const affilie = LIEN_AFFILIE ? [carte("Aviasales", t("Lien affilié · copiez votre trajet, puis saisissez-le"), LIEN_AFFILIE, "sponsored noopener")] : [];
   $("billet").hidden = md;
   $("parcours").hidden = $("separes").hidden = !md;
 
   if (md) {
-    $("titre").textContent = "Trajet multi-destinations";
+    $("titre").textContent = t("Trajet multi-destinations");
     $("parcours").replaceChildren(...vols.map((v, i) => ligneVol(v, i, n, ages)));
-    $("titreComparer").textContent = "Un seul billet pour tout le trajet ?";
-    $("noteComparer").textContent = "Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.";
-    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", "Billet unique, tous les vols préremplis", lienGoogle(vols, MULTI, n, ages.length)));
-    $("resume").textContent = vols.map((v, i) => `Vol ${i + 1} : ${v.de.nom} (${v.de.iata}) → ${v.vers.nom} (${v.vers.iata}) le ${jour(v.date)}`).join(" · ") + " · " + voyageurs;
+    $("titreComparer").textContent = t("Un seul billet pour tout le trajet ?");
+    $("noteComparer").textContent = t("Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.");
+    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", t("Billet unique, tous les vols préremplis"), lienGoogle(vols, MULTI, n, ages.length)));
+    $("resume").textContent = vols.map((v, i) => t("Vol {n} : {de} {fleche} {vers} le {date}", {n: i + 1, de: `${v.de.nom} (${v.de.iata})`, fleche: FLECHE, vers: `${v.vers.nom} (${v.vers.iata})`, date: jour(v.date)})).join(" · ") + " · " + voyageurs;
   } else {
     const url = adresses(de, vers, aller, ar ? retour : "", n, ages);
     // Google Flights n'accepte que 9 voyageurs.
-    const detailGoogle = n + ages.length > 9 ? "Trajet et dates préremplis · vérifiez les voyageurs" : "Trajet, dates et voyageurs préremplis";
-    $("titre").textContent = `${de.nom} → ${vers.nom}`;
-    $("titreComparer").textContent = "Comparer les prix";
-    $("noteComparer").textContent = "Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.";
+    const detailGoogle = t(n + ages.length > 9 ? "Trajet et dates préremplis · vérifiez les voyageurs" : "Trajet, dates et voyageurs préremplis");
+    $("titre").textContent = `${de.nom} ${FLECHE} ${vers.nom}`;
+    $("titreComparer").textContent = t("Comparer les prix");
+    $("noteComparer").textContent = t("Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.");
     $("comparateurs").replaceChildren(
-      ...(affilie.length ? affilie : [carte("Skyscanner", "Recherche déjà remplie", url.sky)]),
+      ...(affilie.length ? affilie : [carte("Skyscanner", t("Recherche déjà remplie"), url.sky)]),
       carte("Google Flights", detailGoogle, url.google)
     );
     $("codeDe").textContent = de.iata; $("nomDe").textContent = de.nom;
@@ -953,19 +1013,19 @@ $("recherche").addEventListener("submit", e => {
     $("blocJourRetour").hidden = !ar;
     $("jourRetour").textContent = ar ? long(retour) : "";
     $("voyageurs").textContent = voyageurs;
-    $("resume").textContent = `${de.nom} (${de.iata}) → ${vers.nom} (${vers.iata}) · aller ${jour(aller)}${ar ? " · retour " + jour(retour) : ""} · ${voyageurs}`;
+    $("resume").textContent = `${de.nom} (${de.iata}) ${FLECHE} ${vers.nom} (${vers.iata}) · ${t("aller {date}", {date: jour(aller)})}${ar ? " · " + t("retour {date}", {date: jour(retour)}) : ""} · ${voyageurs}`;
   }
   retenir();
-  preparerOffres($("resume").textContent, n + ages.length, ar ? 2 : vols.length);
-  $("copier").textContent = "Copier mon trajet";
+  preparerOffres(JSON.stringify([vols.map(v => v.de.iata + v.vers.iata + v.date), ar ? retour : "", n, ages]), n + ages.length, ar ? 2 : vols.length);
+  $("copier").textContent = t("Copier mon trajet");
   const trajets = md ? vols : ar ? allerRetour(de, vers, aller, retour) : [vols[0]];
   $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => rangee(c, trajets, md ? MULTI : ar ? ALLER_RETOUR : ALLER_SIMPLE, n, ages.length)));
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
   $("resultats").scrollIntoView({behavior: calme ? "auto" : "smooth"});
 });
 $("copier").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText($("resume").textContent); $("copier").textContent = "Trajet copié"; }
-  catch { getSelection().selectAllChildren($("resume")); $("copier").textContent = "Texte sélectionné : copiez-le"; }
+  try { await navigator.clipboard.writeText($("resume").textContent); $("copier").textContent = t("Trajet copié"); }
+  catch { getSelection().selectAllChildren($("resume")); $("copier").textContent = t("Texte sélectionné : copiez-le"); }
 });
 </script>
 </body>

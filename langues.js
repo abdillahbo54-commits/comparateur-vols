@@ -1,0 +1,192 @@
+// Langues du site : français (texte de la page), anglais et arabe.
+// Chaque clé est le texte français ; la valeur donne [anglais, arabe].
+const LANGUES = ["fr", "en", "ar"];
+const LANGUE = (() => {
+  const demandee = new URLSearchParams(location.search).get("lang");
+  if (LANGUES.includes(demandee)) {
+    try { localStorage.setItem("langue", demandee); } catch {}
+    return demandee;
+  }
+  let gardee;
+  try { gardee = localStorage.getItem("langue"); } catch {}
+  return LANGUES.includes(gardee) ? gardee : "fr";
+})();
+const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
+const FLECHE = LANGUE === "ar" ? "←" : "→";
+
+const TRADUCTIONS = {
+  "CapSafar · Préparer et comparer vos vols": ["CapSafar · Plan and compare your flights", "CapSafar · حضّر رحلاتك وقارنها"],
+  "CapSafar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["CapSafar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "CapSafar: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
+  "Préparez votre vol, comparez, réservez": ["Plan your flight, compare, book", "حضّر رحلتك، قارن، ثم احجز"],
+  "Saisissez votre trajet une fois, ouvrez les sites, puis voyez quelle offre coûte vraiment le moins, bagages compris.": ["Enter your trip once, open the sites, then see which offer really costs the least, bags included.", "أدخل رحلتك مرة واحدة، افتح المواقع، ثم اعرف أي عرض هو الأرخص فعلاً مع الأمتعة."],
+  "Départ": ["From", "المغادرة"],
+  "Destination": ["To", "الوجهة"],
+  "Aller-retour": ["Return", "ذهاب وإياب"],
+  "Aller simple": ["One way", "ذهاب فقط"],
+  "Multi-destinations": ["Multi-city", "وجهات متعددة"],
+  "Vol 1": ["Flight 1", "الرحلة 1"],
+  "Casablanca (CMN)": ["Casablanca (CMN)", "الدار البيضاء (CMN)"],
+  "Paris (PAR)": ["Paris (PAR)", "باريس (PAR)"],
+  "Inverser": ["Swap", "تبديل"],
+  "Date aller": ["Departure date", "تاريخ الذهاب"],
+  "Date retour": ["Return date", "تاريخ العودة"],
+  "Proposée 7 jours après l'aller, modifiable.": ["Suggested 7 days after departure; you can change it.", "اقتُرح بعد 7 أيام من الذهاب، ويمكنك تغييره."],
+  "Ajouter un vol": ["Add a flight", "أضف رحلة"],
+  "Adultes": ["Adults", "البالغون"],
+  "Retirer un adulte": ["Remove an adult", "حذف بالغ"],
+  "Ajouter un adulte": ["Add an adult", "إضافة بالغ"],
+  "Enfants (2 à 11 ans)": ["Children (2 to 11)", "الأطفال (من 2 إلى 11 سنة)"],
+  "Retirer un enfant": ["Remove a child", "حذف طفل"],
+  "Ajouter un enfant": ["Add a child", "إضافة طفل"],
+  "Préparer ma recherche": ["Prepare my search", "حضّر بحثي"],
+  "Déjà repéré des billets ? Comparer leur vrai prix": ["Already found tickets? Compare their real price", "وجدت تذاكر؟ قارن سعرها الحقيقي"],
+  "Villes proposées": ["Suggested cities", "المدن المقترحة"],
+  "Aller": ["Outbound", "الذهاب"],
+  "Retour": ["Return", "العودة"],
+  "Voyageurs": ["Travellers", "المسافرون"],
+  "Ouverts un par un, ces vols sont des billets séparés : si un retard vous fait manquer le suivant, la compagnie suivante n'est en général pas tenue de vous replacer. Gardez au moins un jour entre deux vols.": ["Opened one by one, these flights are separate tickets: if a delay makes you miss the next one, the next airline generally does not have to rebook you. Keep at least one day between two flights.", "عند حجز هذه الرحلات واحدة واحدة تكون تذاكر منفصلة: إذا تسبب تأخير في ضياع الرحلة التالية، فالشركة التالية غير ملزمة عموماً بإعادة حجزك. اترك يوماً على الأقل بين رحلتين."],
+  "Copier mon trajet": ["Copy my trip", "انسخ رحلتي"],
+  "Comparer les prix": ["Compare prices", "قارن الأسعار"],
+  "Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.": ["Each button opens a new tab. Prices are shown on the site that opens.", "كل زر يفتح صفحة جديدة، وتظهر الأسعار في الموقع المفتوح."],
+  "Le moins cher, tout compris": ["Cheapest, all included", "الأرخص مع كل الرسوم"],
+  "Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Laissez vide ce que vous ne connaissez pas. Ces montants restent sur votre appareil.": ["Note the offers you saw on the sites. Say whether bags and seats are counted in total or per person and per journey. Other fees are counted in total. Leave blank what you do not know. These amounts stay on your device.", "سجّل هنا العروض التي رأيتها. حدّد هل ثمن الأمتعة والمقاعد إجمالي أم لكل شخص ولكل رحلة. باقي الرسوم تُحسب إجمالاً. اترك فارغاً ما لا تعرفه. هذه المبالغ تبقى على جهازك."],
+  "Comparer en": ["Compare in", "المقارنة بعملة"],
+  "Taux de change": ["Exchange rate", "سعر الصرف"],
+  "Indiquez celui de votre banque ou de votre carte : aucun taux n'est prérempli.": ["Enter your bank's or card's rate: no rate is filled in for you.", "أدخل سعر بنكك أو بطاقتك: لا يوجد سعر مُعبّأ مسبقاً."],
+  "Ajouter une offre": ["Add an offer", "أضف عرضاً"],
+  "Offres, de la moins chère à la plus chère": ["Offers, from cheapest to most expensive", "العروض من الأرخص إلى الأغلى"],
+  "Réserver chez la compagnie": ["Book with the airline", "احجز لدى شركة الطيران"],
+  "« Vols préremplis » ouvre Google Flights sur votre trajet, limité à la compagnie : choisissez un vol, puis suivez le lien de réservation. Si rien ne s'affiche, la compagnie n'y propose pas ce trajet à ces dates. « Site officiel » ouvre l'accueil, où le trajet est à saisir.": ["“Prefilled flights” opens Google Flights on your trip, limited to that airline: pick a flight, then follow the booking link. If nothing shows, the airline does not offer this trip there on these dates. “Official site” opens the home page, where you type your trip.", "«رحلات معبأة مسبقاً» يفتح Google Flights على رحلتك لدى هذه الشركة فقط: اختر رحلة ثم اتبع رابط الحجز. إذا لم يظهر شيء، فالشركة لا تعرض هناك هذه الرحلة في هذه التواريخ. «الموقع الرسمي» يفتح الصفحة الرئيسية حيث تكتب رحلتك."],
+  "Avant de payer": ["Before you pay", "قبل الدفع"],
+  "Vérifiez ces quatre points.": ["Check these four points.", "تأكد من هذه النقاط الأربع."],
+  "Le prix total avec les bagages": ["The total price with bags", "السعر الإجمالي مع الأمتعة"],
+  "Le vendeur (compagnie ou agence)": ["The seller (airline or agency)", "البائع (شركة الطيران أو وكالة)"],
+  "Les escales": ["The stopovers", "التوقفات"],
+  "Les conditions de remboursement": ["The refund conditions", "شروط استرداد المبلغ"],
+  "Guides par trajet": ["Route guides", "أدلة الرحلات"],
+  "Vol Casablanca – Paris : bagages et vrai prix": ["Casablanca – Paris flights: bags and real price", "رحلة الدار البيضاء – باريس: الأمتعة والسعر الحقيقي"],
+  "CapSafar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.": ["CapSafar sells no tickets and is not affiliated with any brand mentioned. Booking and payment take place on the site you choose.", "لا يبيع CapSafar أي تذاكر وليس تابعاً لأي من العلامات المذكورة. الحجز والدفع يتمان في الموقع الذي تختاره."],
+  "CapSafar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.": ["CapSafar sells no tickets. The link marked “Affiliate link” may earn it a commission. Booking and payment take place on the site you choose.", "لا يبيع CapSafar أي تذاكر. الرابط المشار إليه بـ«رابط تابع» قد يمنحه عمولة. الحجز والدفع يتمان في الموقع الذي تختاره."],
+  "Retirer ce vol": ["Remove this flight", "احذف هذه الرحلة"],
+  "Date": ["Date", "التاريخ"],
+  "Retirer cette offre": ["Remove this offer", "احذف هذا العرض"],
+  "Vu sur": ["Seen on", "رأيته في"],
+  "site ou compagnie": ["site or airline", "موقع أو شركة"],
+  "Montants en": ["Amounts in", "المبالغ بعملة"],
+  "Prix affiché": ["Shown price", "السعر المعروض"],
+  "Ce prix est": ["This price is", "هذا السعر"],
+  "pour tous": ["for everyone", "للجميع"],
+  "par personne": ["per person", "للشخص الواحد"],
+  "Bagages": ["Bags", "الأمتعة"],
+  "Sièges": ["Seats", "المقاعد"],
+  "Bagages et sièges": ["Bags and seats", "الأمتعة والمقاعد"],
+  "au total": ["in total", "إجمالاً"],
+  "par pers. et trajet": ["per person, per journey", "لكل شخص ولكل رحلة"],
+  "Autres frais": ["Other fees", "رسوم أخرى"],
+  "paiement, navette": ["payment, shuttle", "الدفع، النقل"],
+  "Vol {n}": ["Flight {n}", "الرحلة {n}"],
+  "Choisir": ["Choose", "اختر"],
+  "{n} ans": ["{n} years", "{n} سنوات"],
+  "Âge de l'enfant {n}": ["Age of child {n}", "عمر الطفل {n}"],
+  "Lien affilié · copiez votre trajet, puis saisissez-le": ["Affiliate link · copy your trip, then type it in", "رابط تابع · انسخ رحلتك ثم أدخلها"],
+  "Vols préremplis": ["Prefilled flights", "رحلات معبأة مسبقاً"],
+  "{nom} : vols préremplis sur Google Flights": ["{nom}: prefilled flights on Google Flights", "{nom}: رحلات معبأة مسبقاً في Google Flights"],
+  "Site officiel": ["Official site", "الموقع الرسمي"],
+  "Site officiel de {nom}, trajet à saisir": ["Official {nom} site, trip to be typed in", "الموقع الرسمي لـ{nom}، أدخل رحلتك"],
+  "Vol {n} · {de} – {vers} · {date}": ["Flight {n} · {de} – {vers} · {date}", "الرحلة {n} · {de} – {vers} · {date}"],
+  "{site}, vol {n}": ["{site}, flight {n}", "{site}، الرحلة {n}"],
+  "Offre {n}": ["Offer {n}", "العرض {n}"],
+  "Affiché {m}": ["Shown {m}", "المعروض {m}"],
+  "frais ajoutés {m}": ["added fees {m}", "الرسوم المضافة {m}"],
+  "(bagages et sièges comptés {n} fois)": ["(bags and seats counted {n} times)", "(الأمتعة والمقاعد محسوبة {n} مرات)"],
+  "converti à 1 {de} = {taux} {vers}": ["converted at 1 {de} = {taux} {vers}", "محوّل بسعر 1 {de} = {taux} {vers}"],
+  "bagages non renseignés": ["bags not filled in", "الأمتعة غير محددة"],
+  "Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50.": ["One amount cannot be read, so its offer is not ranked: write for example 1250 or 1250.50.", "أحد المبالغ غير مقروء، فلم يُرتَّب عرضه: اكتب مثلاً 1250 أو 1250,50."],
+  "Indiquez le taux de change ({liste}) pour classer toutes les offres.": ["Enter the exchange rate ({liste}) to rank all offers.", "أدخل سعر الصرف ({liste}) لترتيب كل العروض."],
+  "1 {de} en {vers}": ["1 {de} in {vers}", "1 {de} بـ{vers}"],
+  "{nom} revient le moins cher : {m} de moins que {autre}.": ["{nom} is the cheapest: {m} less than {autre}.", "{nom} هو الأرخص: أقل بـ{m} من {autre}."],
+  "{a} et {b} reviennent au même prix.": ["{a} and {b} cost the same.", "{a} و{b} لهما نفس السعر."],
+  "{nom} affichait un prix plus bas, mais coûte plus cher avec les frais.": ["{nom} showed a lower price but costs more with fees.", "{nom} كان يعرض سعراً أقل، لكنه أغلى مع الرسوم."],
+  "Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir.": ["Bags are not filled in everywhere: check them before choosing.", "الأمتعة غير محددة في كل العروض: تأكد منها قبل الاختيار."],
+  "Calcul pour {voyageurs} et {trajets}, d'après votre saisie.": ["Calculated for {voyageurs} and {trajets}, from what you entered.", "حسب ما أدخلته · {voyageurs} · {trajets}"],
+  "Choisissez une ville dans la liste ou tapez son code à 3 lettres.": ["Choose a city from the list or type its 3-letter code.", "اختر مدينة من القائمة أو اكتب رمزها المكوّن من 3 أحرف."],
+  "Le départ et la destination sont identiques.": ["Departure and destination are the same.", "المغادرة والوجهة متطابقتان."],
+  "Choisissez une date à venir.": ["Choose a future date.", "اختر تاريخاً قادماً."],
+  "Choisissez une date aller à venir.": ["Choose a future departure date.", "اختر تاريخ ذهاب قادماً."],
+  "La date doit suivre celle du vol précédent.": ["The date must come after the previous flight.", "يجب أن يكون التاريخ بعد الرحلة السابقة."],
+  "La date retour doit suivre la date aller.": ["The return date must come after the departure date.", "يجب أن يكون تاريخ العودة بعد تاريخ الذهاب."],
+  "Choisissez l'âge de chaque enfant.": ["Choose the age of each child.", "حدّد عمر كل طفل."],
+  "Vol {n} : {message}": ["Flight {n}: {message}", "الرحلة {n}: {message}"],
+  "Trajet multi-destinations": ["Multi-city trip", "رحلة متعددة الوجهات"],
+  "Un seul billet pour tout le trajet ?": ["One ticket for the whole trip?", "تذكرة واحدة للرحلة كلها؟"],
+  "Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.": ["Google Flights opens with all your flights already filled in. Prices are shown there.", "يفتح Google Flights وكل رحلاتك معبأة، وتظهر الأسعار هناك."],
+  "Billet unique, tous les vols préremplis": ["Single ticket, all flights prefilled", "تذكرة واحدة، كل الرحلات معبأة"],
+  "Vol {n} : {de} {fleche} {vers} le {date}": ["Flight {n}: {de} {fleche} {vers} on {date}", "الرحلة {n}: {de} {fleche} {vers} يوم {date}"],
+  "Trajet et dates préremplis · vérifiez les voyageurs": ["Route and dates prefilled · check the travellers", "المسار والتواريخ معبأة · تأكد من المسافرين"],
+  "Trajet, dates et voyageurs préremplis": ["Route, dates and travellers prefilled", "المسار والتواريخ والمسافرون معبؤون"],
+  "Recherche déjà remplie": ["Search already filled in", "البحث معبأ مسبقاً"],
+  "aller {date}": ["out {date}", "الذهاب {date}"],
+  "retour {date}": ["back {date}", "العودة {date}"],
+  "Trajet copié": ["Trip copied", "تم نسخ الرحلة"],
+  "Texte sélectionné : copiez-le": ["Text selected: copy it", "النص محدد: انسخه"],
+  "Maroc": ["Morocco", "المغرب"],
+  "Langue": ["Language", "اللغة"],
+  " ({n} voyageurs)": [" ({n} travellers)", " ({n} مسافرين)"],
+  "enfant : {ages} ans": ["child aged {ages}", "عمر الطفل: {ages}"],
+  "enfants : {ages} ans": ["children aged {ages}", "أعمار الأطفال: {ages}"]
+};
+
+const cleTexte = s => s.replace(/\s+/g, " ").trim();
+const PAR_CLE = new Map(Object.entries(TRADUCTIONS).map(([fr, autres]) => [cleTexte(fr), autres]));
+function traduction(texte){
+  return LANGUE === "fr" ? null : PAR_CLE.get(cleTexte(texte))?.[LANGUE === "en" ? 0 : 1] ?? null;
+}
+// t("Vol {n}", {n: 2}) : texte dans la langue choisie, valeurs insérées.
+function t(texte, valeurs = {}){
+  const autre = traduction(texte);
+  const modele = autre === null ? texte : texte.match(/^\s*/)[0] + autre.trim() + texte.match(/\s*$/)[0];
+  return modele.replace(/\{(\w+)\}/g, (m, c) => valeurs[c] ?? m);
+}
+// « 2 voyageurs ». En arabe, la forme « المسافرون: 2 » évite les accords du pluriel.
+const MOTS = {
+  voyageur: {fr: ["voyageur", "voyageurs"], en: ["traveller", "travellers"], ar: "المسافرون: "},
+  trajet: {fr: ["trajet", "trajets"], en: ["journey", "journeys"], ar: "الرحلات: "},
+  adulte: {fr: ["adulte", "adultes"], en: ["adult", "adults"], ar: "البالغون: "}
+};
+function compte(n, mot){
+  const formes = MOTS[mot][LANGUE];
+  return typeof formes === "string" ? formes + n : `${n} ${formes[n > 1 ? 1 : 0]}`;
+}
+
+// Noms de villes en anglais (quand ils diffèrent du français) et en arabe, par code.
+const lireNoms = s => Object.fromEntries(s.split(",").map(x => x.split(":").reverse()));
+const NOMS_EN = lireNoms("Marrakesh:RAK,Tangier:TNG,Fez:FEZ,Laayoune:EUN,Al Hoceima:AHU,Tetouan:TTU,Basel-Mulhouse:BSL,Reunion:RUN,Noumea:NOU,Brussels:BRU,Brussels Charleroi:CRL,Barcelona:BCN,Valencia:VLC,Seville:SVQ,Palma de Mallorca:PMI,Tenerife South:TFS,Gran Canaria:LPA,Lisbon:LIS,Madeira:FNC,Rome:FCO,Milan:MIL,Venice:VCE,Naples:NAP,Bologna:BLQ,Turin:TRN,Florence:FLR,Pisa:PSA,Catania:CTA,Palermo:PMO,London:LON,Edinburgh:EDI,Frankfurt:FRA,Munich:MUC,Cologne:CGN,Hamburg:HAM,Hanover:HAJ,Geneva:GVA,Vienna:VIE,Copenhagen:CPH,Warsaw:WAW,Krakow:KRK,Bucharest:OTP,Athens:ATH,Thessaloniki:SKG,Heraklion:HER,Malta:MLA,Moscow Sheremetyevo:SVO,Dubai:DXB,Sharjah:SHJ,Ras al Khaimah:RKT,Jeddah:JED,Medina:MED,Riyadh:RUH,Taif:TIF,Tabuk:TUU,Muscat:MCT,Kuwait City:KWI,Beirut:BEY,Baghdad:BGW,Basra:BSR,Damascus:DAM,Tehran:IKA,Cairo:CAI,Alexandria:HBE,Luxor:LXR,Aswan:ASW,Sharm el-Sheikh:SSH,Algiers:ALG,Cape Town:CPT,Mauritius:MRU,Addis Ababa:ADD,Dar es Salaam:DAR,Montreal:YUL,Quebec City:YQB,Havana:HAV,Mexico City:MEX,Singapore:SIN,Manila:MNL,Ho Chi Minh City:SGN,Hanoi:HAN,Beijing:PEK,Guangzhou:CAN,Seoul:ICN,Mumbai:BOM,Chennai:MAA,Kolkata:CCU,Kathmandu:KTM,Dhaka:DAC,Tbilisi:TBS,Yerevan:EVN,Baku:GYD,Tashkent:TAS,Samarkand:SKD");
+const NOMS_AR = lireNoms("الدار البيضاء:CMN,مراكش:RAK,أكادير:AGA,طنجة:TNG,الرباط:RBA,فاس:FEZ,الناظور:NDR,وجدة:OUD,الصويرة:ESU,ورزازات:OZZ,الداخلة:VIL,العيون:EUN,الحسيمة:AHU,الرشيدية:ERH,بني ملال:BEM,تطوان:TTU,كلميم:GLN,زاكورة:OZG,باريس:PAR,باريس شارل ديغول:CDG,باريس أورلي:ORY,ليون:LYS,مرسيليا:MRS,تولوز:TLS,بوردو:BOD,نيس:NCE,نانت:NTE,ليل:LIL,باريس بوفيه:BVA,مونبلييه:MPL,ستراسبورغ:SXB,بروكسل:BRU,بروكسل شارلروا:CRL,أمستردام:AMS,مدريد:MAD,برشلونة:BCN,مالقة:AGP,فالنسيا:VLC,إشبيلية:SVQ,لشبونة:LIS,بورتو:OPO,روما:FCO,ميلانو:MIL,البندقية:VCE,نابولي:NAP,بولونيا:BLQ,تورينو:TRN,لندن:LON,مانشستر:MAN,دبلن:DUB,فرانكفورت:FRA,برلين:BER,ميونخ:MUC,دوسلدورف:DUS,جنيف:GVA,زيورخ:ZRH,فيينا:VIE,أثينا:ATH,موسكو:SVO,إسطنبول:IST,إسطنبول صبيحة كوكجن:SAW,أنطاليا:AYT,أنقرة:ESB,دبي:DXB,أبوظبي:AUH,الشارقة:SHJ,رأس الخيمة:RKT,الدوحة:DOH,جدة:JED,المدينة المنورة:MED,الرياض:RUH,الدمام:DMM,الطائف:TIF,تبوك:TUU,أبها:AHB,ينبع:YNB,مسقط:MCT,صلالة:SLL,صحار:OHS,الكويت:KWI,المنامة:BAH,بيروت:BEY,عمّان:AMM,العقبة:AQJ,بغداد:BGW,أربيل:EBL,البصرة:BSR,دمشق:DAM,طهران:IKA,القاهرة:CAI,الإسكندرية:HBE,الأقصر:LXR,أسوان:ASW,الغردقة:HRG,شرم الشيخ:SSH,مرسى علم:RMF,تونس:TUN,جربة:DJE,الجزائر:ALG,وهران:ORN,قسنطينة:CZL,طرابلس:MJI,بنغازي:BEN,نواكشوط:NKC,داكار:DSS,أبيدجان:ABJ,جيبوتي:JIB,مونتريال:YUL,تورنتو:YYZ,نيويورك:JFK,واشنطن:IAD,كوالالمبور:KUL,بانكوك:BKK,سنغافورة:SIN,جاكرتا:CGK,بكين:PEK,طوكيو ناريتا:NRT,دلهي:DEL,مومباي:BOM,إسلام آباد:ISB");
+
+// Traduit le texte déjà dans la page, modèles compris, et règle le sens de lecture.
+function traduirePage(){
+  document.documentElement.lang = LANGUE;
+  document.documentElement.dir = LANGUE === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-langue]").forEach(a => {
+    const adresse = new URL(location.href);
+    adresse.searchParams.set("lang", a.dataset.langue);
+    a.href = adresse.search;
+    if (a.dataset.langue === LANGUE) a.setAttribute("aria-current", "true");
+  });
+  if (LANGUE === "fr") return;
+  document.querySelectorAll("a[data-guide]").forEach(a => a.href = a.dataset.guide + "-" + LANGUE + ".html");
+  document.title = t(document.title);
+  const description = document.querySelector("meta[name=description]");
+  description.content = t(description.content);
+  [document.body, ...[...document.querySelectorAll("template")].map(m => m.content)].forEach(racine => {
+    const textes = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
+    for (let n = textes.nextNode(); n; n = textes.nextNode()) {
+      const autre = traduction(n.nodeValue);
+      if (autre !== null) n.nodeValue = n.nodeValue.match(/^\s*/)[0] + autre + n.nodeValue.match(/\s*$/)[0];
+    }
+    racine.querySelectorAll("[placeholder],[aria-label]").forEach(el => ["placeholder", "aria-label"].forEach(attribut => {
+      const autre = el.hasAttribute(attribut) ? traduction(el.getAttribute(attribut)) : null;
+      if (autre !== null) el.setAttribute(attribut, autre);
+    }));
+  });
+}
