@@ -232,6 +232,16 @@
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<!-- Travelpayouts Drive (script externe). Les fonctions se règlent dans le compte Travelpayouts. -->
+<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tp-em.com/NjEwOTMz.js?t=610933';
+      document.head.appendChild(script);
+  })();
+</script>
 </head>
 <body>
 <header>
@@ -313,7 +323,7 @@
 
   <section class="carte" id="vraiPrix" hidden>
     <h2>Le moins cher, tout compris</h2>
-    <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Laissez vide ce que vous ne connaissez pas. Ces montants restent sur votre appareil.</p>
+    <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Laissez vide ce que vous ne connaissez pas. Ces montants sont enregistrés sur votre appareil.</p>
     <label class="monnaie">Comparer en <select id="monnaie"></select></label>
     <p class="pour" id="pour"></p>
     <div id="offres"></div>
@@ -343,7 +353,7 @@
 </nav>
 
 <footer id="mention">
-  CapAsfar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
+  CapAsfar ne vend aucun billet. Le site charge un script de Travelpayouts : certains liens et offres peuvent être affiliés et rapporter une commission à CapAsfar. La réservation et le paiement se font sur le site choisi.
 </footer>
 
 <template id="modeleEtape"><div class="etape" role="group">
@@ -438,10 +448,9 @@ const COMPAGNIES = [
   ["Emirates",["EK"],"https://www.emirates.com/"],["Qatar Airways",["QR"],"https://www.qatarairways.com/"]
 ];
 // Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
-// Vide : aucun lien affilié. Rempli : la carte Aviasales remplace Skyscanner et la mention change.
+// Vide : pas de carte Aviasales. Rempli : la carte Aviasales remplace Skyscanner.
 const LIEN_AFFILIE = "";
 const $ = id => document.getElementById(id);
-if (LIEN_AFFILIE) $("mention").textContent = t("CapAsfar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.");
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
 const plusJours = (date, n) => { const d = new Date(date + "T12:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
