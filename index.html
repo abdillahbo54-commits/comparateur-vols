@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061c47">
-<title>CapSafar · Préparer et comparer vos vols</title>
-<meta name="description" content="CapSafar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
+<title>CapAsfar · Préparer et comparer vos vols</title>
+<meta name="description" content="CapAsfar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
 <!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, X). Ces adresses changent avec le nom de domaine. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="CapSafar">
-<meta property="og:title" content="CapSafar · Quel vol coûte vraiment le moins cher ?">
+<meta property="og:site_name" content="CapAsfar">
+<meta property="og:title" content="CapAsfar · Quel vol coûte vraiment le moins cher ?">
 <meta property="og:description" content="Préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.">
 <meta property="og:url" content="https://abdillahbo54-commits.github.io/comparateur-vols/">
 <meta property="og:image" content="https://abdillahbo54-commits.github.io/comparateur-vols/apercu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CapSafar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.">
+<meta property="og:image:alt" content="CapAsfar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="fr" href="https://abdillahbo54-commits.github.io/comparateur-vols/?lang=fr">
 <link rel="alternate" hreflang="en" href="https://abdillahbo54-commits.github.io/comparateur-vols/?lang=en">
@@ -236,7 +236,7 @@
 <body>
 <header>
   <nav class="langues" aria-label="Langue"><a data-langue="fr" lang="fr" href="?lang=fr">Français</a><a data-langue="en" lang="en" href="?lang=en">English</a><a data-langue="ar" lang="ar" href="?lang=ar">العربية</a></nav>
-  <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Safar</b></span></div>
+  <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></div>
   <h1>Préparez votre vol, comparez, réservez</h1>
   <p>Saisissez votre trajet une fois, ouvrez les sites, puis voyez quelle offre coûte vraiment le moins, bagages compris.</p>
   <div class="trajet" aria-hidden="true">
@@ -343,7 +343,7 @@
 </nav>
 
 <footer id="mention">
-  CapSafar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
+  CapAsfar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.
 </footer>
 
 <template id="modeleEtape"><div class="etape" role="group">
@@ -441,7 +441,7 @@ const COMPAGNIES = [
 // Vide : aucun lien affilié. Rempli : la carte Aviasales remplace Skyscanner et la mention change.
 const LIEN_AFFILIE = "";
 const $ = id => document.getElementById(id);
-if (LIEN_AFFILIE) $("mention").textContent = t("CapSafar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.");
+if (LIEN_AFFILIE) $("mention").textContent = t("CapAsfar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.");
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
 const plusJours = (date, n) => { const d = new Date(date + "T12:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };

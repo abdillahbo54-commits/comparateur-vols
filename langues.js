@@ -15,8 +15,8 @@ const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
 const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
-  "CapSafar · Préparer et comparer vos vols": ["CapSafar · Plan and compare your flights", "CapSafar · حضّر رحلاتك وقارنها"],
-  "CapSafar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["CapSafar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "CapSafar: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
+  "CapAsfar · Préparer et comparer vos vols": ["CapAsfar · Plan and compare your flights", "CapAsfar · حضّر رحلاتك وقارنها"],
+  "CapAsfar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["CapAsfar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "CapAsfar: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
   "Préparez votre vol, comparez, réservez": ["Plan your flight, compare, book", "حضّر رحلتك، قارن، ثم احجز"],
   "Saisissez votre trajet une fois, ouvrez les sites, puis voyez quelle offre coûte vraiment le moins, bagages compris.": ["Enter your trip once, open the sites, then see which offer really costs the least, bags included.", "أدخل رحلتك مرة واحدة، افتح المواقع، ثم اعرف أي عرض هو الأرخص فعلاً مع الأمتعة."],
   "Départ": ["From", "المغادرة"],
@@ -65,8 +65,8 @@ const TRADUCTIONS = {
   "Les conditions de remboursement": ["The refund conditions", "شروط استرداد المبلغ"],
   "Guides par trajet": ["Route guides", "أدلة الرحلات"],
   "Vol Casablanca – Paris : bagages et vrai prix": ["Casablanca – Paris flights: bags and real price", "رحلة الدار البيضاء – باريس: الأمتعة والسعر الحقيقي"],
-  "CapSafar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.": ["CapSafar sells no tickets and is not affiliated with any brand mentioned. Booking and payment take place on the site you choose.", "لا يبيع CapSafar أي تذاكر وليس تابعاً لأي من العلامات المذكورة. الحجز والدفع يتمان في الموقع الذي تختاره."],
-  "CapSafar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.": ["CapSafar sells no tickets. The link marked “Affiliate link” may earn it a commission. Booking and payment take place on the site you choose.", "لا يبيع CapSafar أي تذاكر. الرابط المشار إليه بـ«رابط تابع» قد يمنحه عمولة. الحجز والدفع يتمان في الموقع الذي تختاره."],
+  "CapAsfar ne vend aucun billet et n'est affilié à aucune des marques citées. La réservation et le paiement se font sur le site choisi.": ["CapAsfar sells no tickets and is not affiliated with any brand mentioned. Booking and payment take place on the site you choose.", "لا يبيع CapAsfar أي تذاكر وليس تابعاً لأي من العلامات المذكورة. الحجز والدفع يتمان في الموقع الذي تختاره."],
+  "CapAsfar ne vend aucun billet. Le lien marqué « Lien affilié » peut lui rapporter une commission. La réservation et le paiement se font sur le site choisi.": ["CapAsfar sells no tickets. The link marked “Affiliate link” may earn it a commission. Booking and payment take place on the site you choose.", "لا يبيع CapAsfar أي تذاكر. الرابط المشار إليه بـ«رابط تابع» قد يمنحه عمولة. الحجز والدفع يتمان في الموقع الذي تختاره."],
   "Retirer ce vol": ["Remove this flight", "احذف هذه الرحلة"],
   "Date": ["Date", "التاريخ"],
   "Retirer cette offre": ["Remove this offer", "احذف هذا العرض"],
