@@ -84,7 +84,8 @@
   .raccourci{display:block;margin:12px auto 0;padding:8px 10px;border:0;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
   .suggestions{position:absolute;z-index:5;margin:4px 0 0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:#fff;border:1.5px solid var(--bord);border-radius:13px;box-shadow:var(--ombre)}
   .suggestions li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 10px;border-radius:9px;cursor:pointer;font-weight:600}
-  .suggestions li small{color:var(--gris);font-weight:400}
+  .suggestions li span{min-width:0;overflow-wrap:anywhere}
+  .suggestions li small{color:var(--gris);font-weight:400;text-align:right;max-width:42%}
   .suggestions li:hover,.suggestions li[aria-selected=true]{background:var(--ciel)}
   .etapes{grid-column:1/-1;display:grid;gap:16px}
   .vol1{grid-column:1/-1;margin:0 0 -8px;font-weight:800;color:var(--nuit)}
@@ -170,12 +171,12 @@
   .liens svg{grid-column:2;grid-row:1/span 2;width:28px;height:28px}
 
   .rangees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}
-  .rangees a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:14px 6px;border-bottom:1px solid var(--bord);text-decoration:none;color:var(--texte);transition:color .2s,background .2s}
-  .rangees a:hover{color:var(--bleu);background:#f4f8ff}
+  .rangees>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:14px 0;border-bottom:1px solid var(--bord)}
   .rangees strong{font-size:1.08rem}
-  .rangees span{grid-row:2;font-size:.82rem;color:var(--gris)}
-  .rangees svg{grid-column:2;grid-row:1/span 2;width:20px;height:20px;color:var(--bleu);transition:transform .25s cubic-bezier(.16,1,.3,1)}
-  .rangees a:hover svg{transform:translate(3px,-3px)}
+  .rangees span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+  .rangees a{color:var(--bleu);font-weight:700;font-size:.88rem;text-decoration:none}
+  .rangees a:hover{text-decoration:underline;text-underline-offset:3px}
+  .rangees a.rempli{padding:8px 14px;border-radius:999px;background:var(--bleu);color:#fff}
 
   .verifier{background:linear-gradient(150deg,var(--encre),var(--nuit));color:#fff}
   .verifier h2{color:#fff}
@@ -308,7 +309,7 @@
 
   <section class="carte" id="compagnies" hidden>
     <h2>Réserver chez la compagnie</h2>
-    <p class="note">Ces liens ouvrent l'accueil de la compagnie : saisissez-y votre trajet. Toutes ne desservent pas toutes les lignes.</p>
+    <p class="note">«&nbsp;Vols préremplis&nbsp;» ouvre Google Flights sur votre trajet, limité à la compagnie&nbsp;: choisissez un vol, puis suivez le lien de réservation. Si rien ne s'affiche, la compagnie n'y propose pas ce trajet à ces dates. «&nbsp;Site officiel&nbsp;» ouvre l'accueil, où le trajet est à saisir.</p>
     <div class="rangees" id="listeCompagnies"></div>
   </section>
 
@@ -351,42 +352,64 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
+<script src="aeroports.js"></script>
 <script>
-// Par pays : "Nom:CODE", ou "Nom:CODE:code Skyscanner" quand ce dernier diffère.
+// Villes proposées en premier : "Nom|autre nom:CODE", puis ":code Skyscanner" quand ce dernier diffère.
+// Les autres aéroports viennent d'aeroports.js.
 const PAYS = {
   "Maroc": "Casablanca:CMN,Marrakech:RAK,Agadir:AGA,Tanger:TNG,Rabat:RBA,Fès:FEZ,Nador:NDR,Oujda:OUD,Essaouira:ESU,Ouarzazate:OZZ,Dakhla:VIL,Laâyoune:EUN,Al Hoceïma:AHU,Errachidia:ERH,Béni Mellal:BEM,Tétouan:TTU,Guelmim:GLN,Zagora:OZG",
-  "France": "Paris:PAR:pari,Lyon:LYS,Marseille:MRS,Toulouse:TLS,Bordeaux:BOD,Nice:NCE,Nantes:NTE,Lille:LIL,Paris Beauvais:BVA,Montpellier:MPL,Strasbourg:SXB,Bâle-Mulhouse:BSL,Rennes:RNS,Brest:BES,Clermont-Ferrand:CFE,Perpignan:PGF,Toulon:TLN,Pau:PUF,Biarritz:BIQ,Grenoble:GNB,Nîmes:FNI,Ajaccio:AJA,Bastia:BIA,La Réunion:RUN,Pointe-à-Pitre:PTP,Fort-de-France:FDF,Cayenne:CAY",
-  "Belgique": "Bruxelles:BRU,Bruxelles Charleroi:CRL",
+  "France": "Paris:PAR:pari,Paris Charles de Gaulle|Roissy:CDG,Paris Orly|Orly:ORY,Lyon:LYS,Marseille:MRS,Toulouse:TLS,Bordeaux:BOD,Nice:NCE,Nantes:NTE,Lille:LIL,Paris Beauvais|Beauvais:BVA,Montpellier:MPL,Strasbourg:SXB,Bâle-Mulhouse|Mulhouse|Basel:BSL,Rennes:RNS,Brest:BES,Clermont-Ferrand:CFE,Perpignan:PGF,Toulon:TLN,Pau:PUF,Biarritz:BIQ,Grenoble:GNB,Nîmes:FNI,Ajaccio:AJA,Bastia:BIA,La Réunion:RUN,Pointe-à-Pitre|Guadeloupe:PTP,Fort-de-France|Martinique:FDF,Cayenne:CAY,Mayotte|Dzaoudzi:DZA,Nouméa:NOU,Papeete|Tahiti:PPT",
+  "Belgique": "Bruxelles|Brussels:BRU,Bruxelles Charleroi|Charleroi:CRL",
   "Pays-Bas": "Amsterdam:AMS,Rotterdam:RTM,Eindhoven:EIN",
   "Luxembourg": "Luxembourg:LUX",
-  "Espagne": "Madrid:MAD,Barcelone:BCN,Malaga:AGP,Valence:VLC,Séville:SVQ,Bilbao:BIO,Alicante:ALC,Palma de Majorque:PMI,Tenerife Sud:TFS,Grande Canarie:LPA",
-  "Portugal": "Lisbonne:LIS,Porto:OPO,Faro:FAO,Madère:FNC",
-  "Italie": "Rome:FCO,Milan:MIL:mila,Venise:VCE,Naples:NAP,Bologne:BLQ,Turin:TRN,Florence:FLR,Pise:PSA,Catane:CTA,Palerme:PMO",
-  "Royaume-Uni": "Londres:LON:lond,Manchester:MAN,Birmingham:BHX,Édimbourg:EDI",
+  "Espagne": "Madrid:MAD,Barcelone:BCN,Malaga:AGP,Valence:VLC,Séville|Sevilla:SVQ,Bilbao:BIO,Alicante:ALC,Palma de Majorque|Majorque:PMI,Tenerife Sud:TFS,Grande Canarie|Las Palmas:LPA",
+  "Portugal": "Lisbonne|Lisbon:LIS,Porto:OPO,Faro:FAO,Madère|Funchal:FNC",
+  "Italie": "Rome|Roma:FCO,Milan|Milano:MIL:mila,Venise|Venezia:VCE,Naples|Napoli:NAP,Bologne|Bologna:BLQ,Turin|Torino:TRN,Florence|Firenze:FLR,Pise|Pisa:PSA,Catane|Catania:CTA,Palerme|Palermo:PMO",
+  "Royaume-Uni": "Londres|London:LON:lond,Manchester:MAN,Birmingham:BHX,Édimbourg|Edinburgh:EDI",
   "Irlande": "Dublin:DUB",
-  "Allemagne": "Francfort:FRA,Berlin:BER,Munich:MUC,Düsseldorf:DUS,Cologne:CGN,Hambourg:HAM,Stuttgart:STR",
-  "Suisse": "Genève:GVA,Zurich:ZRH",
-  "Autriche": "Vienne:VIE",
-  "Europe": "Copenhague:CPH,Oslo:OSL,Stockholm:ARN,Helsinki:HEL,Reykjavik:KEF,Prague:PRG,Budapest:BUD,Varsovie:WAW,Bucarest:OTP,Sofia:SOF,Athènes:ATH,Malte:MLA",
-  "Turquie": "Istanbul:IST,Antalya:AYT,Ankara:ESB,Izmir:ADB",
-  "Moyen-Orient": "Dubaï:DXB,Abu Dhabi:AUH,Doha:DOH,Djeddah:JED,Médine:MED,Riyad:RUH,Mascate:MCT,Koweït:KWI,Manama:BAH,Beyrouth:BEY,Amman:AMM",
-  "Égypte": "Le Caire:CAI,Hurghada:HRG,Charm el-Cheikh:SSH",
-  "Maghreb": "Tunis:TUN,Djerba:DJE,Alger:ALG,Oran:ORN,Constantine:CZL,Nouakchott:NKC",
-  "Afrique": "Dakar:DSS,Abidjan:ABJ,Bamako:BKO,Conakry:CKY,Ouagadougou:OUA,Niamey:NIM,Lomé:LFW,Cotonou:COO,Lagos:LOS,Accra:ACC,Douala:DLA,Yaoundé:NSI,Libreville:LBV,Brazzaville:BZV,Kinshasa:FIH,N'Djamena:NDJ,Banjul:BJL,Bissau:OXB,Freetown:FNA,Monrovia:ROB,Praia:RAI,Nairobi:NBO,Addis-Abeba:ADD,Johannesburg:JNB,Le Cap:CPT,Maurice:MRU,Antananarivo:TNR,Zanzibar:ZNZ",
+  "Allemagne": "Francfort|Frankfurt:FRA,Berlin:BER,Munich|München:MUC,Düsseldorf:DUS,Cologne|Köln:CGN,Hambourg|Hamburg:HAM,Stuttgart:STR,Hanovre|Hannover:HAJ,Nuremberg:NUE",
+  "Suisse": "Genève|Geneva:GVA,Zurich:ZRH",
+  "Autriche": "Vienne|Vienna:VIE",
+  "Europe": "Copenhague|Copenhagen:CPH,Oslo:OSL,Stockholm:ARN,Helsinki:HEL,Reykjavik:KEF,Prague:PRG,Budapest:BUD,Varsovie|Warsaw:WAW,Cracovie|Krakow:KRK,Bucarest|Bucharest:OTP,Sofia:SOF,Belgrade:BEG,Zagreb:ZAG,Dubrovnik:DBV,Tirana:TIA,Sarajevo:SJJ,Athènes|Athens:ATH,Thessalonique|Salonique:SKG,Héraklion|Crète:HER,Rhodes:RHO,Larnaca|Chypre:LCA,Malte:MLA,Riga:RIX,Vilnius:VNO,Tallinn:TLL,Moscou Cheremetievo|Moscou:SVO",
+  "Turquie": "Istanbul:IST,Istanbul Sabiha Gökçen|Sabiha:SAW,Antalya:AYT,Ankara:ESB,Izmir:ADB",
+  "Moyen-Orient": "Dubaï:DXB,Abu Dhabi|Abou Dabi|Abou Dhabi:AUH,Charjah|Sharjah:SHJ,Ras el Khaïmah|Ras al Khaimah:RKT,Doha:DOH,Djeddah|Jeddah|La Mecque|Makkah:JED,Médine|Medina|Madinah:MED,Riyad|Riyadh:RUH,Dammam:DMM,Taïf|Taif:TIF,Tabouk|Tabuk:TUU,Abha:AHB,Yanbu:YNB,Mascate|Muscat:MCT,Salalah:SLL,Sohar|Suhar:OHS,Koweït|Kuwait:KWI,Manama|Bahreïn:BAH,Beyrouth|Beirut:BEY,Amman:AMM,Aqaba:AQJ,Bagdad|Baghdad:BGW,Erbil:EBL,Bassorah|Basra:BSR,Damas|Damascus:DAM,Téhéran|Tehran:IKA",
+  "Égypte": "Le Caire|Caire|Cairo:CAI,Alexandrie|Alexandria:HBE,Louxor|Luxor:LXR,Assouan|Aswan:ASW,Hurghada:HRG,Charm el-Cheikh|Sharm el Sheikh:SSH,Marsa Alam:RMF",
+  "Maghreb": "Tunis:TUN,Djerba:DJE,Alger:ALG,Oran:ORN,Constantine:CZL,Tripoli:MJI,Benghazi:BEN,Nouakchott:NKC",
+  "Afrique": "Dakar:DSS,Abidjan:ABJ,Bamako:BKO,Conakry:CKY,Ouagadougou:OUA,Niamey:NIM,Lomé:LFW,Cotonou:COO,Lagos:LOS,Accra:ACC,Douala:DLA,Yaoundé:NSI,Libreville:LBV,Brazzaville:BZV,Kinshasa:FIH,N'Djamena|Ndjamena:NDJ,Banjul:BJL,Bissau:OXB,Freetown:FNA,Monrovia:ROB,Praia:RAI,Djibouti:JIB,Moroni|Comores:HAH,Nairobi:NBO,Addis-Abeba|Addis Ababa:ADD,Kigali:KGL,Entebbe|Kampala:EBB,Dar es Salam|Dar es Salaam:DAR,Johannesburg:JNB,Le Cap|Cape Town:CPT,Maurice|Mauritius:MRU,Antananarivo|Tananarive:TNR,Zanzibar:ZNZ",
   "Canada": "Montréal:YUL,Québec:YQB,Toronto:YYZ",
-  "Amériques": "New York JFK:JFK,Washington:IAD,Boston:BOS,Chicago:ORD,Miami:MIA,Los Angeles:LAX,Cancún:CUN,Mexico:MEX,La Havane:HAV,Punta Cana:PUJ,São Paulo:GRU,Rio de Janeiro:GIG,Buenos Aires:EZE",
-  "Asie": "Bangkok:BKK,Phuket:HKT,Kuala Lumpur:KUL,Singapour:SIN,Bali:DPS,Jakarta:CGK,Manille:MNL,Hô Chi Minh-Ville:SGN,Hanoï:HAN,Hong Kong:HKG,Pékin:PEK,Shanghai:PVG,Séoul:ICN,Tokyo Narita:NRT,Tokyo Haneda:HND,Delhi:DEL,Bombay:BOM,Malé:MLE,Colombo:CMB,Karachi:KHI,Tbilissi:TBS,Bakou:GYD,Tachkent:TAS",
+  "Amériques": "New York JFK:JFK,Washington:IAD,Boston:BOS,Chicago:ORD,Miami:MIA,Los Angeles:LAX,Cancún:CUN,Mexico|Mexico City:MEX,La Havane|Havana:HAV,Punta Cana:PUJ,São Paulo:GRU,Rio de Janeiro:GIG,Buenos Aires:EZE",
+  "Asie": "Bangkok:BKK,Phuket:HKT,Kuala Lumpur:KUL,Singapour|Singapore:SIN,Bali|Denpasar:DPS,Jakarta:CGK,Manille|Manila:MNL,Hô Chi Minh-Ville|Saigon:SGN,Hanoï:HAN,Hong Kong:HKG,Pékin|Beijing:PEK,Shanghai:PVG,Canton|Guangzhou:CAN,Taipei:TPE,Séoul|Seoul:ICN,Tokyo Narita:NRT,Tokyo Haneda:HND,Osaka:KIX,Delhi|New Delhi:DEL,Bombay|Mumbai:BOM,Madras|Chennai:MAA,Calcutta|Kolkata:CCU,Katmandou|Kathmandu:KTM,Dacca|Dhaka:DAC,Islamabad:ISB,Lahore:LHE,Karachi:KHI,Malé|Maldives:MLE,Colombo:CMB,Tbilissi|Tbilisi:TBS,Erevan|Yerevan:EVN,Bakou|Baku:GYD,Tachkent|Tashkent:TAS,Samarcande|Samarkand:SKD,Almaty:ALA",
   "Australie": "Sydney:SYD"
 };
-// [nom, code IATA, code Skyscanner, pays]
-const VILLES = Object.entries(PAYS).flatMap(([pays, liste]) => liste.split(",").map(v => {
-  const [nom, code, sky] = v.split(":");
-  return [nom, code, sky || code.toLowerCase(), pays];
+// Nom français d'un pays d'après son code à 2 lettres.
+const nomPays = (() => {
+  try {
+    const noms = new Intl.DisplayNames(["fr"], {type: "region"});
+    return cc => cc === "EH" ? "Maroc" : noms.of(cc);
+  } catch { return cc => cc; }
+})();
+// Une ligne par aéroport : "CODE|nom|pays", des plus grands aux plus petits.
+const AEROPORTS = new Map((window.AEROPORTS || "").split("\n").filter(Boolean).map(l => {
+  const [code, nom, cc] = l.split("|");
+  return [code, {nom, cc}];
 }));
+// [nom, code IATA, code Skyscanner, pays, autres noms]
+const VILLES = Object.entries(PAYS).flatMap(([groupe, liste]) => liste.split(",").map(v => {
+  const [noms, code, sky] = v.split(":");
+  const [nom, ...autres] = noms.split("|");
+  const a = AEROPORTS.get(code);
+  AEROPORTS.delete(code);
+  return [nom, code, sky || code.toLowerCase(), a ? nomPays(a.cc) : groupe, a ? [...autres, a.nom] : autres];
+}));
+const NB_CONNUES = VILLES.length;
+AEROPORTS.forEach((a, code) => VILLES.push([a.nom, code, code.toLowerCase(), nomPays(a.cc), []]));
+// [nom, codes de la compagnie, accueil du site officiel quand on y renvoie]
 const COMPAGNIES = [
-  ["Royal Air Maroc","https://www.royalairmaroc.com/"],["Air Arabia","https://www.airarabia.com/"],["Transavia","https://www.transavia.com/"],
-  ["easyJet","https://www.easyjet.com/"],["Vueling","https://www.vueling.com/"],["Air France","https://www.airfrance.com/"],
-  ["Turkish Airlines","https://www.turkishairlines.com/"],["Emirates","https://www.emirates.com/"],["Qatar Airways","https://www.qatarairways.com/"]
+  ["Royal Air Maroc",["AT"],"https://www.royalairmaroc.com/"],["Air Arabia",["3O","G9"],"https://www.airarabia.com/"],
+  ["Transavia",["TO","HV"],"https://www.transavia.com/"],["easyJet",["U2","EC","DS"],"https://www.easyjet.com/"],
+  ["Ryanair",["FR"]],["Vueling",["VY"],"https://www.vueling.com/"],["Air France",["AF"],"https://www.airfrance.com/"],
+  ["Saudia",["SV"]],["Oman Air",["WY"]],["Turkish Airlines",["TK"],"https://www.turkishairlines.com/"],
+  ["Emirates",["EK"],"https://www.emirates.com/"],["Qatar Airways",["QR"],"https://www.qatarairways.com/"]
 ];
 // Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
 // Vide : aucun lien affilié. Rempli : la carte Aviasales remplace Skyscanner et la mention change.
@@ -452,11 +475,17 @@ const saisieVols = () => [...$("etapes").children].map(el => ({de: el.querySelec
 // Sans accents, tirets ni majuscules, pour que « fes » trouve « Fès ».
 const plat = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[-'’\s]+/g, " ").trim();
 
+// Noms et pays mis à plat une seule fois par ville.
+const cles = v => v.cles ??= [v[0], ...v[4]].map(plat);
+const paysPlats = new Map();
+const paysPlat = p => paysPlats.get(p) ?? paysPlats.set(p, plat(p)).get(p);
+const villeNommee = s => { const q = plat(s); return VILLES.find(v => cles(v).includes(q)); };
+
 function ville(saisie){
   const s = saisie.trim();
   const entre = (s.match(/\(([a-z]{3})\)/i) || [])[1]?.toUpperCase();
   const code = entre || (/^[a-z]{3}$/i.test(s) ? s.toUpperCase() : "");
-  const connue = (!entre && VILLES.find(v => plat(v[0]) === plat(s))) || VILLES.find(v => v[1] === code);
+  const connue = (!entre && villeNommee(s)) || VILLES.find(v => v[1] === code);
   if (connue) return {nom: connue[0], iata: connue[1], sky: connue[2]};
   if (code) return {nom: code, iata: code, sky: code.toLowerCase()};
   return null;
@@ -476,13 +505,16 @@ function proposer(saisie){
   const q = plat(saisie.replace(/\(.*$/, ""));
   if (!q) return [];
   const fautes = q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0;
-  return VILLES.map(v => {
-    const nom = plat(v[0]);
-    const rang = nom === q ? 0 : nom.startsWith(q) ? 1 : v[1].toLowerCase() === q ? 2
-      : nom.split(" ").some(m => m.startsWith(q)) ? 3 : q.length >= 3 && plat(v[3]).startsWith(q) ? 4
-      : fautes && [-1, 0, 1].some(e => distance(q, nom.slice(0, q.length + e)) <= fautes) ? 5 : -1;
+  const proche = n => [-1, 0, 1].some(e => distance(q, n.slice(0, q.length + e)) <= fautes);
+  const trouves = VILLES.map(v => {
+    const noms = cles(v);
+    const rang = noms.includes(q) ? 0 : noms.some(n => n.startsWith(q)) ? 1 : v[1].toLowerCase() === q ? 2
+      : noms.some(n => n.split(" ").some(m => m.startsWith(q))) ? 3 : q.length >= 3 && paysPlat(v[3]).startsWith(q) ? 4 : -1;
     return {v, rang};
-  }).filter(x => x.rang >= 0).sort((a, b) => a.rang - b.rang).slice(0, 7).map(x => x.v);
+  }).filter(x => x.rang >= 0).sort((a, b) => a.rang - b.rang).map(x => x.v);
+  // Fautes de frappe, seulement quand rien ne correspond : sur toutes les villes principales, ailleurs si la première lettre est juste.
+  if (!trouves.length && fautes) trouves.push(...VILLES.filter((v, i) => cles(v).some(n => (i < NB_CONNUES || n[0] === q[0]) && proche(n))));
+  return trouves.slice(0, 8);
 }
 
 // Liste de villes proposée sous le champ, au clavier comme au doigt.
@@ -541,7 +573,7 @@ $("recherche").addEventListener("keydown", e => {
 });
 $("recherche").addEventListener("focusout", e => {
   if (!e.target.matches("[data-ville]")) return;
-  const exacte = VILLES.find(v => plat(v[0]) === plat(e.target.value));
+  const exacte = villeNommee(e.target.value);
   if (exacte) e.target.value = `${exacte[0]} (${exacte[1]})`;
   fermer();
 });
@@ -659,12 +691,46 @@ function carte(nom, detail, url, rel = "noopener noreferrer"){
 const jour = d => d.split("-").reverse().join("/");
 const long = d => new Date(d + "T12:00").toLocaleDateString("fr-FR", {weekday: "short", day: "numeric", month: "short", year: "numeric"});
 
+// Lien Google Flights prérempli par son paramètre « tfs » (format protobuf), non documenté par Google :
+// trajet, dates, voyageurs, multi-destinations et filtre compagnie vérifiés dans le navigateur le 2026-12-03.
+const varint = n => { const o = []; do { const b = n & 127; n >>>= 7; o.push(n ? b | 128 : b); } while (n); return o; };
+const entier = (num, n) => [...varint(num << 3), ...varint(n)];
+const paquet = (num, octets) => [...varint(num << 3 | 2), ...varint(octets.length), ...octets];
+const lettres = s => [...new TextEncoder().encode(s)];
+const ALLER_RETOUR = 1, ALLER_SIMPLE = 2, MULTI = 3;
+function lienGoogle(vols, type, adultes, enfants, compagnies = []){
+  const trajets = vols.flatMap(v => paquet(3, [...paquet(2, lettres(v.date)), ...compagnies.flatMap(c => paquet(6, lettres(c))),
+    ...paquet(13, paquet(2, lettres(v.de.iata))), ...paquet(14, paquet(2, lettres(v.vers.iata)))]));
+  const octets = [...trajets, ...paquet(8, [...Array(adultes).fill(1), ...Array(enfants).fill(2)]), ...entier(9, 1), ...entier(19, type)];
+  const tfs = btoa(String.fromCharCode(...octets)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return "https://www.google.com/travel/flights/search?hl=fr&tfs=" + tfs;
+}
+const allerRetour = (de, vers, aller, retour) => [{de, vers, date: aller}, {de: vers, vers: de, date: retour}];
+
 // Adresses préremplies pour un aller simple (retour vide) ou un aller-retour.
 function adresses(de, vers, aller, retour, adultes, ages){
   const court = d => d.slice(2).replaceAll("-", "");
   const sky = `https://www.skyscanner.fr/transport/vols/${de.sky}/${vers.sky}/${court(aller)}/${retour ? court(retour) + "/" : ""}?adultsv2=${adultes}${ages.length ? "&childrenv2=" + ages.join("%7C") : ""}&cabinclass=economy&rtn=${retour ? 1 : 0}`;
-  const demande = `Flights to ${vers.iata} from ${de.iata} on ${aller}${retour ? " through " + retour : " oneway"}`;
-  return {sky, google: "https://www.google.com/travel/flights?hl=fr&q=" + encodeURIComponent(demande)};
+  const google = retour ? lienGoogle(allerRetour(de, vers, aller, retour), ALLER_RETOUR, adultes, ages.length)
+    : lienGoogle([{de, vers, date: aller}], ALLER_SIMPLE, adultes, ages.length);
+  return {sky, google};
+}
+
+function lienSimple(texte, url, nomComplet){
+  const a = document.createElement("a");
+  a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+  a.textContent = texte; a.setAttribute("aria-label", nomComplet);
+  return a;
+}
+// Une compagnie : le trajet prérempli et limité à elle, puis son site officiel.
+function rangee([nom, codes, site], vols, type, adultes, enfants){
+  const div = document.createElement("div"), titre = document.createElement("strong"), liens = document.createElement("span");
+  titre.textContent = nom;
+  const rempli = lienSimple("Vols préremplis", lienGoogle(vols, type, adultes, enfants, codes), `${nom} : vols préremplis sur Google Flights`);
+  rempli.className = "rempli";
+  liens.append(rempli, ...(site ? [lienSimple("Site officiel", site, `Site officiel de ${nom}, trajet à saisir`)] : []));
+  div.append(titre, liens);
+  return div;
 }
 
 function ligneVol(v, i, n, ages){
@@ -867,18 +933,19 @@ $("recherche").addEventListener("submit", e => {
     $("titre").textContent = "Trajet multi-destinations";
     $("parcours").replaceChildren(...vols.map((v, i) => ligneVol(v, i, n, ages)));
     $("titreComparer").textContent = "Un seul billet pour tout le trajet ?";
-    $("noteComparer").textContent = "Ouvrez Google Flights, choisissez « multidestination » et recopiez le trajet.";
-    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", "Billet unique, à saisir sur place", "https://www.google.com/travel/flights?hl=fr"));
+    $("noteComparer").textContent = "Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.";
+    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", "Billet unique, tous les vols préremplis", lienGoogle(vols, MULTI, n, ages.length)));
     $("resume").textContent = vols.map((v, i) => `Vol ${i + 1} : ${v.de.nom} (${v.de.iata}) → ${v.vers.nom} (${v.vers.iata}) le ${jour(v.date)}`).join(" · ") + " · " + voyageurs;
   } else {
     const url = adresses(de, vers, aller, ar ? retour : "", n, ages);
-    const seul = n === 1 && !ages.length;
+    // Google Flights n'accepte que 9 voyageurs.
+    const detailGoogle = n + ages.length > 9 ? "Trajet et dates préremplis · vérifiez les voyageurs" : "Trajet, dates et voyageurs préremplis";
     $("titre").textContent = `${de.nom} → ${vers.nom}`;
     $("titreComparer").textContent = "Comparer les prix";
     $("noteComparer").textContent = "Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.";
     $("comparateurs").replaceChildren(
       ...(affilie.length ? affilie : [carte("Skyscanner", "Recherche déjà remplie", url.sky)]),
-      carte("Google Flights", "Trajet et dates préremplis" + (seul ? "" : " · vérifiez les voyageurs"), url.google)
+      carte("Google Flights", detailGoogle, url.google)
     );
     $("codeDe").textContent = de.iata; $("nomDe").textContent = de.nom;
     $("codeVers").textContent = vers.iata; $("nomVers").textContent = vers.nom;
@@ -891,7 +958,8 @@ $("recherche").addEventListener("submit", e => {
   retenir();
   preparerOffres($("resume").textContent, n + ages.length, ar ? 2 : vols.length);
   $("copier").textContent = "Copier mon trajet";
-  $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => carte(c[0], "Site officiel", c[1])));
+  const trajets = md ? vols : ar ? allerRetour(de, vers, aller, retour) : [vols[0]];
+  $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => rangee(c, trajets, md ? MULTI : ar ? ALLER_RETOUR : ALLER_SIMPLE, n, ages.length)));
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
   $("resultats").scrollIntoView({behavior: calme ? "auto" : "smooth"});
 });
