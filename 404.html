@@ -10,23 +10,36 @@
 <!-- Les adresses sont complètes : cette page s'affiche à n'importe quelle profondeur et sur plusieurs hébergements. -->
 <style>
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px;
+  body{position:relative;isolation:isolate;margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:28px 16px clamp(130px,24vw,230px);
     font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5;text-align:center;color:#fff;
-    background:linear-gradient(180deg,#061c47 0%,#0b2e6f 55%,#1668d6 100%)}
-  p.marque{margin:0;color:#fff;font-size:1.55rem;font-weight:800;letter-spacing:-.015em}
+    background:radial-gradient(80% 38% at 50% 104%,rgba(255,200,87,.8),rgba(255,200,87,.2) 48%,transparent 72%),linear-gradient(180deg,#061c47 0%,#0b2e6f 52%,#1668d6 100%)}
+  body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l5.9 5.9h8.3v8.3L48 28l-5.8 5.9v8.3h-8.3L28 48l-5.9-5.8h-8.3v-8.3L8 28l5.8-5.9v-8.3h8.3zM0 28h8M48 28h8M28 0v8M28 48v8' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000,transparent 75%);mask-image:linear-gradient(#000,transparent 75%)}
+  .marque{display:flex;align-items:center;gap:11px;margin:0;color:#fff;font-size:1.55rem;font-weight:800;letter-spacing:-.015em}
+  .marque svg{width:38px;height:38px}
+  .marque rect{fill:#ffc857}
+  .marque path{fill:#061c47}
   .marque b{color:#ffc857}
-  section{max-width:34rem}
+  main{width:100%;max-width:34rem}
+  section{width:100%;max-width:34rem}
+  main section{padding:26px 20px 28px;border-radius:22px;background:#fff;color:#15233b;box-shadow:0 24px 48px -20px rgba(6,28,71,.55)}
   h1,h2{margin:0;line-height:1.15;text-wrap:balance}
-  h1{font-size:clamp(2rem,7vw,3.2rem);letter-spacing:-.03em}
-  h2{font-size:1.25rem}
-  p{margin:8px 0 14px;color:#cfe0ff}
-  a{display:inline-block;padding:11px 22px;border-radius:999px;background:#ffc857;color:#061c47;font-weight:700;text-decoration:none}
-  body>section a{padding:7px 16px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
-  :focus-visible{outline:3px solid #fff;outline-offset:2px}
+  h1{font-size:clamp(1.8rem,6vw,2.6rem);letter-spacing:-.03em;color:#0b2e6f}
+  h2{font-size:1.2rem}
+  p{margin:8px 0 16px;color:#cfe0ff}
+  main p{color:#52617c}
+  a{display:inline-block;padding:12px 24px;border-radius:15px;background:#ffc857;color:#061c47;font-weight:800;text-decoration:none}
+  a:hover{background:#ffd77f}
+  body>section p{margin:4px 0 10px}
+  body>section a{padding:7px 16px;border-radius:999px;background:rgba(6,28,71,.35);color:#fff;border:1.5px solid rgba(207,224,255,.55);font-weight:700}
+  body>section a:hover{background:rgba(6,28,71,.6)}
+  :focus-visible{outline:3px solid #ffc857;outline-offset:2px}
+  .decor{position:absolute;z-index:-1;bottom:0;width:clamp(160px,34vw,360px);height:auto;pointer-events:none}
+  .decor.gauche{left:0}
+  .decor.droite{right:0}
 </style>
 </head>
 <body>
-<p class="marque">Cap<b>Asfar</b></p>
+<p class="marque" dir="ltr"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></p>
 <main>
   <section>
     <h1>Page introuvable</h1>
@@ -44,5 +57,7 @@
   <p>هذا العنوان غير موجود أو تم تغييره.</p>
   <a href="https://capasfar.com/?lang=ar">العودة إلى الصفحة الرئيسية</a>
 </section>
+<svg class="decor gauche" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V98L52 58L92 92L142 46L206 108L242 88L300 140V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M0 170V128H150V170Z"/><rect x="0" y="121" width="8" height="8"/><rect x="14" y="121" width="8" height="8"/><rect x="28" y="121" width="8" height="8"/><rect x="42" y="121" width="8" height="8"/><rect x="56" y="121" width="8" height="8"/><rect x="70" y="121" width="8" height="8"/><rect x="84" y="121" width="8" height="8"/><rect x="98" y="121" width="8" height="8"/><rect x="112" y="121" width="8" height="8"/><rect x="126" y="121" width="8" height="8"/><rect x="140" y="121" width="8" height="8"/><path d="M94 170V46H126V170ZM99 46V32H121V46ZM106 32V20H114V32Z"/><path d="M94 46v-6h6v6zM107 46v-6h6v6zM120 46v-6h6v6z"/><path d="M109.200 20V6h1.600v14z"/><circle cx="110" cy="13" r="2.800"/><circle cx="110" cy="7" r="1.900"/><g transform="translate(180 100)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g><g transform="translate(232 122) scale(.72)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g></g><g fill="#ffc857"><path d="M48 170V150Q48 138 62 130Q76 138 76 150V170Z" opacity=".9"/><path d="M104 74V64Q104 59 110 56Q116 59 116 64V74Z"/><rect x="105" y="94" width="3" height="5" rx="1"/><rect x="112" y="94" width="3" height="5" rx="1"/><rect x="16" y="140" width="3" height="5" rx="1"/><rect x="28" y="140" width="3" height="5" rx="1"/><rect x="130" y="140" width="3" height="5" rx="1"/></g></svg>
+<svg class="decor droite" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V138H34V122H62V134H88V112H104V128H140V150H236V118H258V104H272V126H300V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M159 2H161L162.500 36C166 80 176 122 202 170H184C178 150 171 142 160 142S142 150 136 170H118C144 122 154 80 157.500 36Z"/><path d="M141 108H179V114H141ZM149 66H171V71H149Z"/><path d="M210 170V130L219 114H284L293 130V170ZM28 170V142L36 128H92L100 142V170Z"/><path d="M228 114v-11h7v11zM262 114v-9h6v9zM48 128v-10h7v10z"/></g><g fill="#ffc857"><rect x="222" y="136" width="4" height="7" rx="1"/><rect x="236" y="136" width="4" height="7" rx="1"/><rect x="250" y="136" width="4" height="7" rx="1"/><rect x="264" y="136" width="4" height="7" rx="1"/><rect x="278" y="136" width="4" height="7" rx="1"/><rect x="42" y="146" width="4" height="7" rx="1"/><rect x="56" y="146" width="4" height="7" rx="1"/><rect x="70" y="146" width="4" height="7" rx="1"/><rect x="84" y="146" width="4" height="7" rx="1"/><circle cx="160" cy="3" r="2.500"/></g></svg>
 </body>
 </html>

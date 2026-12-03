@@ -9,25 +9,44 @@ body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:var(--texte);bac
 h1,h2,h3{text-wrap:balance}
 a{color:var(--bleu);text-underline-offset:3px}
 
-.langues{display:flex;justify-content:center;gap:6px;margin:0 0 16px}
+.langues{display:flex;gap:6px;margin:0}
 .langues a{padding:6px 14px;border:1.5px solid rgba(207,224,255,.45);border-radius:999px;color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
 .langues a:hover{background:rgba(255,255,255,.14)}
 .langues a[aria-current]{background:var(--soleil);border-color:var(--soleil);color:var(--encre)}
 [lang=ar] *{letter-spacing:normal!important}
 
-header{color:#fff;text-align:center;padding:clamp(18px,3vw,28px) 16px 120px;
-  background:radial-gradient(90% 55% at 50% 104%,rgba(255,200,87,.75),rgba(255,200,87,.18) 45%,transparent 70%),linear-gradient(180deg,var(--encre) 0%,var(--nuit) 48%,var(--bleu) 100%)}
-.marque{display:inline-flex;align-items:center;gap:11px;margin-bottom:clamp(22px,4vw,38px);color:#fff;text-decoration:none;font-size:clamp(1.3rem,3vw,1.55rem);font-weight:800;letter-spacing:-.015em}
-.marque svg{width:38px;height:38px}
+header{position:relative;isolation:isolate;color:#fff;text-align:center;padding:14px 16px 112px;
+  background:linear-gradient(var(--ciel),var(--ciel)) bottom/100% 3px no-repeat,radial-gradient(90% 55% at 50% 104%,rgba(255,200,87,.75),rgba(255,200,87,.18) 45%,transparent 70%),linear-gradient(180deg,var(--encre) 0%,var(--nuit) 48%,var(--bleu) 100%)}
+/* Décor : motif zellige dans le ciel, Maroc et Paris dessinés à l'horizon. */
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 8l5.9 5.9h8.3v8.3L48 28l-5.8 5.9v8.3h-8.3L28 48l-5.9-5.8h-8.3v-8.3L8 28l5.8-5.9v-8.3h8.3zM0 28h8M48 28h8M28 0v8M28 48v8' fill='none' stroke='%23fff' stroke-opacity='.11'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(#000,transparent 72%);mask-image:linear-gradient(#000,transparent 72%)}
+.barre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;max-width:848px;margin:0 auto clamp(16px,3vw,26px)}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:1.35rem;font-weight:800;letter-spacing:-.015em}
+.marque svg{display:block;width:34px;height:34px}
 .marque rect{fill:var(--soleil)}
 .marque path{fill:var(--encre)}
 .marque b{color:var(--soleil)}
-header h1{margin:0 auto;max-width:19ch;font-size:clamp(2rem,5.6vw,3.4rem);line-height:1.08;letter-spacing:-.028em;font-weight:800}
-header p{margin:16px auto 0;max-width:52ch;color:var(--brume);font-size:clamp(1rem,2vw,1.12rem)}
+header h1{margin:0 auto;max-width:24ch;font-size:clamp(1.85rem,3.6vw,2.6rem);line-height:1.12;letter-spacing:-.028em;font-weight:800}
+header p{margin:10px auto 0;max-width:62ch;font-size:1rem;color:var(--brume);text-wrap:balance}
+.horizon{position:absolute;left:0;bottom:-1px;width:100%;height:60px;fill:var(--ciel)}
+.trajet{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:clamp(8px,2vw,20px);max-width:440px;margin:14px auto 0}
+.borne{min-width:3.3em;font-size:clamp(1.6rem,5vw,2rem);line-height:1}
+.borne b{display:block;font-weight:800;letter-spacing:.01em}
+.borne span{display:block;margin-top:2px;line-height:1.3;font-size:.82rem;white-space:nowrap}
+.arc{width:100%;height:auto;overflow:visible;margin-bottom:15px}
+.arc .route{fill:none;stroke:var(--soleil);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1 8;vector-effect:non-scaling-stroke}
+.arc circle{fill:var(--soleil)}
+#avion{fill:#fff;filter:drop-shadow(0 4px 6px rgba(6,28,71,.5))}
+[dir=rtl] .arc{transform:scaleX(-1)}
+.decor{display:none;position:absolute;z-index:-1;bottom:8px;width:clamp(220px,calc(50vw - 424px),340px);height:auto;pointer-events:none}
+.decor.gauche{left:0}
+.decor.droite{right:0}
+[dir=rtl] .decor.gauche{left:auto;right:0}
+[dir=rtl] .decor.droite{right:auto;left:0}
+@media(min-width:1000px){.decor{display:block}}
 
 main{max-width:880px;margin:0 auto;padding:0 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .carte{background:#fff;border-radius:22px;padding:clamp(18px,3.5vw,32px);box-shadow:var(--ombre);min-width:0}
-.depart{margin-top:-76px;position:relative}
+.depart{margin-top:-84px;position:relative}
 h2{margin:0 0 10px;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2;letter-spacing:-.015em;color:var(--nuit)}
 p{max-width:68ch}
 .carte p:last-child{margin-bottom:0}
@@ -50,12 +69,20 @@ dl{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 18px;margin:10
 dt{font-weight:700;color:var(--nuit)}
 dd{margin:0}
 .source{font-size:.86rem;color:var(--gris)}
-ol{padding-inline-start:1.3em;max-width:68ch}
-li{margin-bottom:8px}
+.pas{list-style:none;counter-reset:pas;max-width:68ch;margin:18px 0;padding:0;display:grid;gap:20px}
+.pas li{counter-increment:pas;position:relative;display:flex;align-items:center;min-height:38px;padding-inline-start:54px}
+.pas li::before{content:counter(pas);position:absolute;inset-inline-start:0;top:calc(50% - 19px);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--soleil);color:var(--encre);font-weight:800}
+.pas li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:18px;top:calc(50% + 22px);bottom:calc(-1 * (50% - 3px));border-inline-start:2px dashed #9dbbe6}
 .alerte{padding:14px 16px;border-radius:12px;background:#fff1cc;font-weight:600}
 
-footer{max-width:68ch;margin:0 auto;padding:0 16px 44px;text-align:center;color:var(--gris);font-size:.87rem}
+.pied{margin-top:14px;padding-top:30px;background:var(--encre)}
+footer{max-width:68ch;margin:0 auto;padding:0 16px 44px;text-align:center;color:var(--brume);font-size:.87rem}
 @media(max-width:600px){
+  .marque{font-size:1.15rem;gap:8px}
+  .marque svg{width:30px;height:30px}
+  .langues{gap:4px}
+  .langues a{padding:5px 9px;font-size:.78rem}
+  .arc circle{r:12px}
   dl{grid-template-columns:minmax(0,1fr);gap:2px}
   dd{margin-bottom:10px}
   .actions a{flex:1 1 100%;text-align:center}
