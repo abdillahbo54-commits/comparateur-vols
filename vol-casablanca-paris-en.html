@@ -27,8 +27,17 @@
 {"@type":"ListItem","position":2,"name":"Casablanca – Paris flights","item":"https://capasfar.com/vol-casablanca-paris-en"}]}
 </script>
 <link rel="stylesheet" href="guide.css?v=b0eac365">
-<!-- Aucun script tiers ici : consent.js charge Travelpayouts seulement après un accord. -->
-<script src="consent.js?v=205c34e7" defer></script>
+<!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
+<script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://tp-em.com/NjEwOTMz.js?t=610933';
+      document.head.appendChild(script);
+  })();
+</script>
+<script src="consent.js?v=1d736add" defer></script>
 </head>
 <body>
 <header>

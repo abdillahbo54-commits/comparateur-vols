@@ -6,16 +6,15 @@
   // Les seules données que le site enregistre lui-même. Tout nouvel enregistrement du site doit être ajouté ici,
   // sinon il sera effacé tant que le visiteur n'a pas accepté.
   const GARDES = ["langue", "trajet", "offres", "offresLibres", CLE];
-  const SCRIPT = "https://tp-em.com/NjEwOTMz.js?t=610933";
   const TEXTES = {
     fr: {titre: "Cookies et partenaire",
-      texte: "Avec votre accord, CapAsfar charge un script de son partenaire Travelpayouts. Il dépose un cookie, envoie des informations sur votre visite et peut rendre certains liens affiliés. Sans accord, la recherche et le calcul fonctionnent quand même.",
+      texte: "Avec votre accord, CapAsfar charge un script de son partenaire Travelpayouts. Il dépose un cookie, analyse votre navigation sur le site, peut ajouter des liens affiliés ou en transformer d'existants, et afficher des offres. Sans accord, la recherche et le calcul fonctionnent quand même.",
       refuser: "Refuser", accepter: "Accepter", changer: "Changer mon choix sur les cookies", oui: "Votre choix actuel : accepté.", non: "Votre choix actuel : refusé."},
     en: {titre: "Cookies and partner",
-      texte: "With your agreement, CapAsfar loads a script from its partner Travelpayouts. It sets a cookie, sends information about your visit and may turn some links into affiliate links. Without it, search and price comparison still work.",
+      texte: "With your agreement, CapAsfar loads a script from its partner Travelpayouts. It sets a cookie, analyses your browsing on the site, may add affiliate links or turn existing links into affiliate ones, and may show offers. Without it, search and price comparison still work.",
       refuser: "Refuse", accepter: "Accept", changer: "Change my cookie choice", oui: "Your current choice: accepted.", non: "Your current choice: refused."},
     ar: {titre: "ملفات الارتباط والشريك",
-      texte: "بموافقتك، يحمّل CapAsfar برنامجاً نصياً من شريكه Travelpayouts. يضع ملف ارتباط، ويرسل معلومات عن زيارتك، وقد يحوّل بعض الروابط إلى روابط تابعة. دون موافقتك، يبقى البحث وحساب السعر متاحين.",
+      texte: "بموافقتك، يحمّل CapAsfar برنامجاً نصياً من شريكه Travelpayouts. يضع ملف ارتباط، ويحلل تصفحك للموقع، وقد يضيف روابط تابعة أو يحوّل روابط موجودة إلى روابط تابعة، وقد يعرض عروضاً. دون موافقتك، يبقى البحث وحساب السعر متاحين.",
       refuser: "رفض", accepter: "قبول", changer: "تغيير اختياري بشأن ملفات الارتباط", oui: "اختيارك الحالي: مقبول.", non: "اختيارك الحالي: مرفوض."}
   };
   const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -48,14 +47,14 @@
   }
 
   let charge = false;
+  // Le code Travelpayouts reste inerte dans la page ; après accord, il est exécuté tel quel, sans réécriture.
   function charger() {
-    if (charge) return;
+    const inerte = document.getElementById("code-partenaire");
+    if (charge || !inerte) return;
     charge = true;
     const s = document.createElement("script");
-    s.async = true;
-    s.setAttribute("data-cfasync", "false");
-    s.setAttribute("data-cmp-ab", "2");
-    s.src = SCRIPT;
+    [...inerte.attributes].filter(a => a.name !== "type" && a.name !== "id").forEach(a => s.setAttribute(a.name, a.value));
+    s.textContent = inerte.textContent;
     document.head.appendChild(s);
   }
 
