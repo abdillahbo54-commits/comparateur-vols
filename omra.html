@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/"},
 {"@type":"ListItem","position":2,"name":"Préparer sa Omra","item":"https://capasfar.com/omra"}]}
 </script>
-<link rel="stylesheet" href="guide.css?v=5da3aa27">
+<link rel="stylesheet" href="guide.css?v=6f35a976f8">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,22 +38,24 @@
   })();
 </script>
 <script src="omra-liste.js" defer></script>
-<script src="omra-hotels.js" defer></script>
-<script src="omra-budget.js" defer></script>
+<script src="omra-hotels.js?v=d354538099" defer></script>
+<script src="omra-budget.js?v=99b861126e" defer></script>
 <script src="consent.js?v=8b1a0f19" defer></script>
 </head>
 <body>
+<a class="acces-contenu" href="#contenu">Aller au contenu</a>
 <header class="simple">
   <div class="barre">
     <a class="marque" href="./?lang=fr"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></a>
     <nav class="langues" aria-label="Langue"><a lang="fr" href="omra" aria-current="page">Français</a><a lang="en" href="en/omra">English</a><a lang="ar" href="ar/omra">العربية</a></nav>
   </div>
+  <nav class="navigation-outils" aria-label="Navigation principale"><a href="./?lang=fr">Vols</a><a href="./?lang=fr&amp;calcul=1">Comparer mes offres</a><a href="omra" aria-current="page">Omra</a><a href="guides">Guides</a></nav>
   <h1>Préparer sa Omra, étape par étape</h1>
   <p>Depuis la France, la Belgique ou le Maghreb : le visa, le vol, le logement, les trajets sur place et le retour, avec les sources officielles et leur date.</p>
   <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
   <section class="carte depart">
     <h2>Le parcours en 6 étapes</h2>
     <p>CapAsfar ne vend ni billet, ni hôtel, ni visa, ni forfait. Il vous aide à comparer et vous renvoie vers les sites officiels. Pour les rites, référez-vous à des sources religieuses reconnues.</p>
@@ -65,6 +67,7 @@
       <li><a href="#sur-place">Sur place</a></li>
       <li><a href="#retour">Le retour</a></li>
     </ol>
+    <nav class="raccourcis-outils" aria-label="Accès rapide aux outils"><a href="#hotels">Comparer les hôtels</a><a href="#budget">Préparer mon budget</a></nav>
     <div class="actions">
       <a href="./?lang=fr&amp;de=PAR&amp;vers=JED">Comparer les vols vers Djeddah</a>
       <a href="#liste">Ma liste à cocher</a>
@@ -194,8 +197,10 @@
       <li>les repas sur place ou à proximité, et l'existence d'une navette.</li>
     </ul>
     <h3>Comparer les hôtels</h3>
-    <p>Choisissez la ville, vos dates et le nombre de personnes : chaque site s'ouvre déjà rempli. Comparez le prix total, taxes comprises, et la distance à pied avant de réserver.</p>
-    <form class="omra-hotel" id="hotels">
+    <p>Choisissez votre ville et vos critères, puis consultez les sites proposés. Vous pouvez aussi explorer les hôtels sans dates. Chaque site s’ouvre dans un nouvel onglet.</p>
+    <p class="aide-hotels" id="aideHotels">Ce formulaire concerne les adultes. Si vous voyagez avec des enfants, ajoutez-les avec leur âge sur le site choisi. Les sites peuvent modifier les critères transmis : vérifiez la ville, les dates, les voyageurs et le prix total avant de réserver.</p>
+    <form class="omra-hotel" id="hotels" aria-describedby="aideHotels">
+      <p class="etat-hotels" id="etatHotels" role="status" aria-live="polite"></p>
       <label class="omra-depart"><span>Ville</span>
         <select name="ville"><option value="mecque">La Mecque</option><option value="medine">Médine</option></select>
       </label>
@@ -203,7 +208,7 @@
       <label class="omra-depart"><span>Départ</span><input type="date" name="depart"></label>
       <label class="omra-depart petit"><span>Adultes</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
       <label class="omra-depart petit"><span>Chambres</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
-      <p class="alerte-dates" role="alert" hidden>La date de départ doit venir après la date d'arrivée.</p>
+      <p class="alerte-dates" id="erreurHotels" role="alert" hidden>La date de départ doit venir après la date d'arrivée.</p>
       <div class="liens-hotels">
         <span>Ouvrir la recherche sur :</span>
         <a data-site="booking" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>
@@ -292,17 +297,18 @@
     <h2>Mon budget</h2>
     <p>Notez vos propres montants, tels que vous les lisez sur les sites. Le site additionne, il ne propose aucun prix. Vos chiffres restent sur cet appareil, rien n'est envoyé.</p>
     <div class="budget-haut">
-      <label>Nombre de voyageurs <input id="budgetPersonnes" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" dir="ltr"></label>
-      <label>Monnaie <select id="budgetMonnaie" dir="ltr"><option>EUR</option><option>MAD</option><option>DZD</option><option>TND</option><option>SAR</option></select></label>
+      <label>Nombre de voyageurs <input aria-describedby="etatBudget" id="budgetPersonnes" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" dir="ltr"></label>
+      <label>Monnaie <select aria-describedby="etatBudget" id="budgetMonnaie" dir="ltr"><option>EUR</option><option>MAD</option><option>DZD</option><option>TND</option><option>SAR</option></select></label>
     </div>
     <div class="lignes-budget">
-      <div class="ligne-budget" data-cle="vols"><label for="b-vols">Vols aller et retour</label><input id="b-vols" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Vols aller et retour : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="bagages"><label for="b-bagages">Bagages et sièges en plus</label><input id="b-bagages" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Bagages et sièges en plus : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="logement"><label for="b-logement">Hôtels à La Mecque et à Médine</label><input id="b-logement" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Hôtels à La Mecque et à Médine : Ce montant est"><option value="p">par personne</option><option value="g" selected>pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="transport"><label for="b-transport">Train Haramain, taxis, bus</label><input id="b-transport" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Train Haramain, taxis, bus : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="visa"><label for="b-visa">Visa</label><input id="b-visa" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Visa : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="autres"><label for="b-autres">Autres dépenses</label><input id="b-autres" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Autres dépenses : Ce montant est"><option value="p">par personne</option><option value="g" selected>pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="vols"><label for="b-vols">Vols aller et retour</label><input aria-describedby="etatBudget" id="b-vols" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Vols aller et retour : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="bagages"><label for="b-bagages">Bagages et sièges en plus</label><input aria-describedby="etatBudget" id="b-bagages" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Bagages et sièges en plus : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="logement"><label for="b-logement">Hôtels à La Mecque et à Médine</label><input aria-describedby="etatBudget" id="b-logement" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Hôtels à La Mecque et à Médine : Ce montant est"><option value="p">par personne</option><option value="g" selected>pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="transport"><label for="b-transport">Train Haramain, taxis, bus</label><input aria-describedby="etatBudget" id="b-transport" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Train Haramain, taxis, bus : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="visa"><label for="b-visa">Visa</label><input aria-describedby="etatBudget" id="b-visa" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Visa : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="autres"><label for="b-autres">Autres dépenses</label><input aria-describedby="etatBudget" id="b-autres" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Autres dépenses : Ce montant est"><option value="p">par personne</option><option value="g" selected>pour le groupe</option></select></div>
     </div>
+    <p class="etat-budget" id="etatBudget" role="status" aria-live="polite"></p>
     <p class="totaux" aria-live="polite"><span>Par personne : <strong id="totalPersonne" dir="ltr">—</strong></span><span>Pour le groupe : <strong id="totalGroupe" dir="ltr">—</strong></span></p>
     <p class="source">Un montant «&nbsp;pour le groupe&nbsp;» est partagé entre les voyageurs dans le total par personne. Le site n'en convertit aucun : saisissez tout dans la même monnaie. Pour le prix d'un vol avec ses bagages, utilisez le <a href="./?lang=fr&amp;de=PAR&amp;vers=JED&amp;calcul=1">calcul du comparateur</a>.</p>
     <div class="boutons-liste">

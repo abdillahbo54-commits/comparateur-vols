@@ -315,4 +315,25 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-omra-marseille-djeddah-medine"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-omra-marseille-djeddah-medine"/>
   </url>
+  <url>
+    <loc>https://capasfar.com/guides</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/guides"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/guides"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/guides</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/guides"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/guides"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/guides</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/guides"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/guides"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/guides"/>
+  </url>
 </urlset>
