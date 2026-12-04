@@ -5,7 +5,7 @@
   const DUREE = 182 * 24 * 3600 * 1000; // le choix est redemandé après environ six mois
   // Les seules données que le site enregistre lui-même. Tout nouvel enregistrement du site doit être ajouté ici,
   // sinon il sera effacé tant que le visiteur n'a pas accepté.
-  const GARDES = ["langue", "trajet", "offres", "offresLibres", "omraListe", CLE];
+  const GARDES = ["langue", "trajet", "offres", "offresLibres", "omraListe", "omraBudget", CLE];
   const TEXTES = {
     fr: {titre: "Cookies et partenaire",
       texte: "Avec votre accord, CapAsfar charge un script de son partenaire Travelpayouts. Il dépose un cookie, analyse votre navigation sur le site, peut ajouter des liens affiliés ou en transformer d'existants, et afficher des offres. Sans accord, la recherche et le calcul fonctionnent quand même.",

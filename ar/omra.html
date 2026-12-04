@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/ar/"},
 {"@type":"ListItem","position":2,"name":"التحضير للعمرة","item":"https://capasfar.com/ar/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=0638bf82">
+<link rel="stylesheet" href="../guide.css?v=cdab9237">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,7 +38,8 @@
   })();
 </script>
 <script src="../omra-liste.js" defer></script>
-<script src="../consent.js?v=ca9f7c67" defer></script>
+<script src="../omra-budget.js" defer></script>
+<script src="../consent.js?v=8b1a0f19" defer></script>
 </head>
 <body>
 <header class="simple">
@@ -66,6 +67,7 @@
     <div class="actions">
       <a href="./?de=PAR&amp;vers=JED">قارن الرحلات إلى جدة</a>
       <a href="#liste">قائمتي للتحقق</a>
+      <a href="#budget">ميزانيتي</a>
       <a href="#questions">أسئلة شائعة</a>
     </div>
   </section>
@@ -262,6 +264,28 @@
     <div class="boutons-liste">
       <button type="button" id="imprimerListe">طباعة قائمتي</button>
       <button type="button" id="viderListe" class="discret">إزالة كل العلامات</button>
+    </div>
+  </section>
+
+  <section class="carte" id="budget">
+    <h2>ميزانيتي</h2>
+    <p>سجّل مبالغك أنت، كما تقرؤها في المواقع. الموقع يجمعها فقط ولا يقترح أي سعر. تبقى أرقامك على هذا الجهاز، ولا يُرسل شيء.</p>
+    <div class="budget-haut">
+      <label>عدد المسافرين <input id="budgetPersonnes" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" dir="ltr"></label>
+      <label>العملة <select id="budgetMonnaie" dir="ltr"><option>EUR</option><option>MAD</option><option>DZD</option><option>TND</option><option>SAR</option></select></label>
+    </div>
+    <div class="lignes-budget">
+      <div class="ligne-budget" data-cle="vols"><label for="b-vols">رحلات الذهاب والعودة</label><input id="b-vols" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="رحلات الذهاب والعودة : هذا المبلغ"><option value="p" selected>للشخص الواحد</option><option value="g">للمجموعة كلها</option></select></div>
+      <div class="ligne-budget" data-cle="bagages"><label for="b-bagages">أمتعة ومقاعد إضافية</label><input id="b-bagages" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="أمتعة ومقاعد إضافية : هذا المبلغ"><option value="p" selected>للشخص الواحد</option><option value="g">للمجموعة كلها</option></select></div>
+      <div class="ligne-budget" data-cle="logement"><label for="b-logement">الفنادق في مكة والمدينة</label><input id="b-logement" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="الفنادق في مكة والمدينة : هذا المبلغ"><option value="p">للشخص الواحد</option><option value="g" selected>للمجموعة كلها</option></select></div>
+      <div class="ligne-budget" data-cle="transport"><label for="b-transport">قطار الحرمين وسيارات الأجرة والحافلات</label><input id="b-transport" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="قطار الحرمين وسيارات الأجرة والحافلات : هذا المبلغ"><option value="p" selected>للشخص الواحد</option><option value="g">للمجموعة كلها</option></select></div>
+      <div class="ligne-budget" data-cle="visa"><label for="b-visa">التأشيرة</label><input id="b-visa" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="التأشيرة : هذا المبلغ"><option value="p" selected>للشخص الواحد</option><option value="g">للمجموعة كلها</option></select></div>
+      <div class="ligne-budget" data-cle="autres"><label for="b-autres">مصاريف أخرى</label><input id="b-autres" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="مصاريف أخرى : هذا المبلغ"><option value="p">للشخص الواحد</option><option value="g" selected>للمجموعة كلها</option></select></div>
+    </div>
+    <p class="totaux" aria-live="polite"><span>للشخص الواحد: <strong id="totalPersonne" dir="ltr">—</strong></span><span>للمجموعة: <strong id="totalGroupe" dir="ltr">—</strong></span></p>
+    <p class="source">المبلغ المسجّل «للمجموعة كلها» يُقسم على المسافرين في مجموع الشخص الواحد. الموقع لا يحوّل العملات: سجّل كل شيء بالعملة نفسها. لمعرفة سعر رحلة مع أمتعتها، استعمل <a href="./?de=PAR&amp;vers=JED&amp;calcul=1">حاسبة المقارنة</a>.</p>
+    <div class="boutons-liste">
+      <button type="button" id="viderBudget" class="discret">مسح الكل</button>
     </div>
   </section>
 

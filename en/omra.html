@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/en/"},
 {"@type":"ListItem","position":2,"name":"Preparing for Umrah","item":"https://capasfar.com/en/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=0638bf82">
+<link rel="stylesheet" href="../guide.css?v=cdab9237">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,7 +38,8 @@
   })();
 </script>
 <script src="../omra-liste.js" defer></script>
-<script src="../consent.js?v=ca9f7c67" defer></script>
+<script src="../omra-budget.js" defer></script>
+<script src="../consent.js?v=8b1a0f19" defer></script>
 </head>
 <body>
 <header class="simple">
@@ -66,6 +67,7 @@
     <div class="actions">
       <a href="./?de=PAR&amp;vers=JED">Compare flights to Jeddah</a>
       <a href="#liste">My checklist</a>
+      <a href="#budget">My budget</a>
       <a href="#questions">Frequently asked questions</a>
     </div>
   </section>
@@ -262,6 +264,28 @@
     <div class="boutons-liste">
       <button type="button" id="imprimerListe">Print my list</button>
       <button type="button" id="viderListe" class="discret">Untick all</button>
+    </div>
+  </section>
+
+  <section class="carte" id="budget">
+    <h2>My budget</h2>
+    <p>Enter your own amounts, as you read them on the websites. The site adds them up; it suggests no price. Your figures stay on this device; nothing is sent.</p>
+    <div class="budget-haut">
+      <label>Number of travellers <input id="budgetPersonnes" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" dir="ltr"></label>
+      <label>Currency <select id="budgetMonnaie" dir="ltr"><option>EUR</option><option>MAD</option><option>DZD</option><option>TND</option><option>SAR</option></select></label>
+    </div>
+    <div class="lignes-budget">
+      <div class="ligne-budget" data-cle="vols"><label for="b-vols">Return flights</label><input id="b-vols" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Return flights : This amount is"><option value="p" selected>per person</option><option value="g">for the group</option></select></div>
+      <div class="ligne-budget" data-cle="bagages"><label for="b-bagages">Extra bags and seats</label><input id="b-bagages" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Extra bags and seats : This amount is"><option value="p" selected>per person</option><option value="g">for the group</option></select></div>
+      <div class="ligne-budget" data-cle="logement"><label for="b-logement">Hotels in Makkah and Madinah</label><input id="b-logement" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Hotels in Makkah and Madinah : This amount is"><option value="p">per person</option><option value="g" selected>for the group</option></select></div>
+      <div class="ligne-budget" data-cle="transport"><label for="b-transport">Haramain train, taxis, buses</label><input id="b-transport" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Haramain train, taxis, buses : This amount is"><option value="p" selected>per person</option><option value="g">for the group</option></select></div>
+      <div class="ligne-budget" data-cle="visa"><label for="b-visa">Visa</label><input id="b-visa" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Visa : This amount is"><option value="p" selected>per person</option><option value="g">for the group</option></select></div>
+      <div class="ligne-budget" data-cle="autres"><label for="b-autres">Other costs</label><input id="b-autres" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-label="Other costs : This amount is"><option value="p">per person</option><option value="g" selected>for the group</option></select></div>
+    </div>
+    <p class="totaux" aria-live="polite"><span>Per person: <strong id="totalPersonne" dir="ltr">—</strong></span><span>For the group: <strong id="totalGroupe" dir="ltr">—</strong></span></p>
+    <p class="source">An amount “for the group” is shared between the travellers in the per-person total. The site converts nothing: enter everything in the same currency. For the price of a flight with its bags, use the <a href="./?de=PAR&amp;vers=JED&amp;calcul=1">comparison calculator</a>.</p>
+    <div class="boutons-liste">
+      <button type="button" id="viderBudget" class="discret">Clear all</button>
     </div>
   </section>
 

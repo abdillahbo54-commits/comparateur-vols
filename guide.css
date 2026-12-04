@@ -183,3 +183,16 @@ table.zamzam td.source{min-width:11em}
 .liste-vols .prix{display:inline-block;padding:8px 14px;border-radius:12px;background:var(--soleil);color:var(--encre);font-weight:800;text-decoration:none}
 .liste-vols .prix:hover{text-decoration:underline}
 .guides-ville{margin-top:16px;font-weight:600}
+.budget-haut{display:flex;flex-wrap:wrap;gap:12px 20px;margin:16px 0}
+.budget-haut label{display:flex;flex-direction:column;gap:6px;font-weight:800;color:var(--nuit)}
+.budget-haut input,.budget-haut select,.ligne-budget input,.ligne-budget select{padding:11px 12px;border:1.5px solid var(--bord);border-radius:12px;background:#fff;font:inherit;color:var(--texte)}
+.budget-haut input{width:110px}
+.lignes-budget{border-top:1px solid var(--bord)}
+.ligne-budget{display:grid;grid-template-columns:1fr 150px 170px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bord)}
+.ligne-budget input{width:100%;min-width:0;text-align:end}
+.totaux{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 6px;font-size:1.1rem}
+.totaux strong{color:var(--nuit);font-size:1.25rem}
+@media (max-width:640px){
+  .ligne-budget{grid-template-columns:1fr 1fr}
+  .ligne-budget label{grid-column:1/-1;font-weight:700}
+}
