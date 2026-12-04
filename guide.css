@@ -125,3 +125,30 @@ dl.stockage dd span{display:block;color:var(--gris);font-size:.9rem}
 .omra-vol button{padding:13px 22px;border:0;border-radius:15px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;cursor:pointer}
 .omra-vol button:hover{text-decoration:underline}
 @media(max-width:600px){.omra-depart,.omra-depart select,.omra-vol button{width:100%}}
+/* Page Omra : tableau de l'eau de Zamzam et liste à cocher. */
+table.zamzam caption{caption-side:top;text-align:start;padding:0 0 8px;font-weight:800;color:var(--nuit)}
+table.zamzam th[scope=row]{min-width:7.5em;color:var(--nuit)}
+table.zamzam td.source{min-width:11em}
+.avancement{font-weight:800;color:var(--nuit)}
+.coches{margin:16px 0 0;padding:14px 16px;border:1.5px solid var(--bord);border-radius:16px}
+.coches legend{padding:0 6px;font-weight:800;color:var(--nuit)}
+.coches label{display:flex;align-items:flex-start;gap:10px;padding:8px 0;cursor:pointer}
+.coches input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--bleu)}
+.coches input:checked+span{color:var(--gris);text-decoration:line-through}
+.boutons-liste{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.boutons-liste button{padding:13px 22px;border:2px solid var(--soleil);border-radius:15px;background:var(--soleil);color:var(--encre);font:inherit;font-weight:800;cursor:pointer}
+.boutons-liste button.discret{background:#fff;border-color:var(--nuit);color:var(--nuit)}
+@media print{
+  body.imprime-liste header,body.imprime-liste .pied,body.imprime-liste main>:not(#liste),body.imprime-liste .boutons-liste,body.imprime-liste #consentement{display:none!important}
+  body.imprime-liste,body.imprime-liste main{background:#fff;display:block;padding:0}
+  body.imprime-liste #liste{box-shadow:none;padding:0}
+  body.imprime-liste .coches{break-inside:avoid}
+}
+@media(max-width:600px){
+  table.zamzam thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.zamzam,table.zamzam tbody,table.zamzam tr,table.zamzam th,table.zamzam td{display:block;width:auto;min-width:0}
+  table.zamzam tr{padding:12px 0;border-bottom:1px solid var(--bord)}
+  table.zamzam th,table.zamzam td{padding:4px 0;border:0}
+  table.zamzam th[scope=row]{font-size:1.05rem}
+  table.zamzam caption{display:block}
+}

@@ -12,6 +12,13 @@ const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
   "Guide bagages": ["Baggage guide", "دليل الأمتعة"],
+  "Omra 2027 : visa, vol, Rawdah, eau de Zamzam": ["Umrah 2027: visa, flight, Rawdah, Zamzam water", "العمرة 2027: التأشيرة والرحلة والروضة وماء زمزم"],
+  "Préparer sa Omra": ["Preparing for Umrah", "التحضير للعمرة"],
+  "Visa, vol, calendrier 2027, Rawdah, eau de Zamzam : tout le parcours en 6 étapes, avec les sources officielles.": ["Visa, flight, 2027 calendar, Rawdah, Zamzam water: the whole journey in 6 steps, with official sources.", "التأشيرة والرحلة وتقويم 2027 والروضة وماء زمزم: الطريق كاملاً في 6 مراحل، مع المصادر الرسمية."],
+  "Voir le parcours Omra": ["See the Umrah guide", "اطّلع على طريق العمرة"],
+  "Aller par Djeddah, retour par Médine": ["Fly in to Jeddah, home from Medina", "الذهاب عبر جدة والعودة من المدينة المنورة"],
+  "Eau de Zamzam selon la compagnie": ["Zamzam water by airline", "ماء زمزم حسب شركة الطيران"],
+  "Liste à cocher": ["Checklist", "قائمة التحقق"],
   "Préparer sa Omra : visa, vol, calendrier 2027": ["Preparing for Umrah: visa, flight, 2027 calendar", "التحضير للعمرة: التأشيرة والرحلة وتقويم 2027"],
   "Vous préparez une Omra ? Le parcours en 6 étapes, avec les sources officielles": ["Preparing for Umrah? The 6-step guide, with official sources", "تحضّر للعمرة؟ الطريق في 6 مراحل، مع المصادر الرسمية"],
   "Guide bagages : Casablanca – Paris": ["Baggage guide: Casablanca – Paris", "دليل الأمتعة: الدار البيضاء – باريس"],

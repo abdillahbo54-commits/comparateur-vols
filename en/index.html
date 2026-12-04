@@ -267,6 +267,16 @@
   @media(min-width:1000px){.decor{display:block}}
 
   .idees .note{margin-bottom:18px}
+  .pastille{display:inline-block;margin-top:12px;padding:7px 16px;border-radius:999px;background:var(--soleil);color:var(--encre);font-weight:800;font-size:.92rem;text-decoration:none}
+  .pastille:hover{text-decoration:underline}
+  .omra-une{padding:clamp(20px,3.5vw,32px);border-radius:22px;color:#fff;background:radial-gradient(70% 90% at 100% 100%,rgba(255,200,87,.35),transparent 70%),linear-gradient(135deg,var(--encre),var(--nuit) 60%,var(--bleu));box-shadow:var(--ombre)}
+  .omra-une h2{margin:0 0 8px;color:#fff}
+  .omra-une p{margin:0;max-width:62ch;color:var(--brume)}
+  .omra-liens{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .omra-liens a{padding:11px 16px;border:1.5px solid rgba(207,224,255,.5);border-radius:14px;color:#fff;font-weight:700;text-decoration:none}
+  .omra-liens a:hover{background:rgba(255,255,255,.12);text-decoration:underline}
+  .omra-liens a.principal{background:var(--soleil);border-color:var(--soleil);color:var(--encre);font-weight:800}
+  @media(max-width:600px){.omra-liens a{flex:1 1 100%;text-align:center}}
   .arches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .idee{display:flex;flex-direction:column;gap:4px;min-width:0}
   .arches a{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;font-size:.92rem;font-weight:700;color:var(--nuit);text-underline-offset:3px}
@@ -322,7 +332,7 @@
       document.head.appendChild(script);
   })();
 </script>
-<script src="../consent.js?v=7d5235f1" defer></script>
+<script src="../consent.js?v=ca9f7c67" defer></script>
 </head>
 <body>
 <header>
@@ -332,6 +342,7 @@
   </div>
   <h1>The real price of your flight, bags and fees included.</h1>
   <p>Morocco, Algeria, Tunisia or beyond: enter your trip once and compare the price sites.</p>
+  <a class="pastille" href="omra">Umrah 2027: visa, flight, Rawdah, Zamzam water</a>
   <div class="trajet" aria-hidden="true">
     <div class="borne vide" id="borneDe"><b>CMN</b><span>From</span></div>
     <svg class="arc" viewBox="0 0 400 96">
@@ -424,11 +435,21 @@
     <p id="verdict" role="status"></p>
   </section>
 
+  <section class="omra-une" aria-labelledby="titreOmra">
+    <h2 id="titreOmra">Preparing for Umrah</h2>
+    <p>Visa, flight, 2027 calendar, Rawdah, Zamzam water: the whole journey in 6 steps, with official sources.</p>
+    <div class="omra-liens">
+      <a class="principal" href="omra">See the Umrah guide</a>
+      <a href="omra#vol">Fly in to Jeddah, home from Medina</a>
+      <a href="omra#retour">Zamzam water by airline</a>
+      <a href="omra#liste">Checklist</a>
+    </div>
+  </section>
+
   <section class="idees" aria-labelledby="titreIdees">
     <svg class="sr" aria-hidden="true"><clipPath id="arche" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .26 .13 .5 0C.74 .13 1 .2 1 .4V1Z"/></clipPath></svg>
     <h2 id="titreIdees">Trip ideas</h2>
     <p class="note">Tap a card: the route fills in, only the dates are left.</p>
-    <p class="note"><a href="omra">Preparing for Umrah? The 6-step guide, with official sources</a></p>
     <div class="arches">
       <div class="idee">
         <button type="button" data-de="CMN" data-vers="PAR"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielParis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f63"/><stop offset=".5" stop-color="#7457a8"/><stop offset=".82" stop-color="#ffab91"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielParis)"/><circle cx="54" cy="104" r="22" fill="#ffe0b0"/><g fill="#1d1549"><path d="M117 40H119L120.500 74C124 112 134 150 160 196H142C136 178 129 170 118 170S100 178 94 196H76C102 150 112 112 115.500 74Z"/><path d="M99 138H137V144H99ZM107 100H129V105H107Z"/><path d="M0 260V180L10 166H48L56 180V196H84V186L94 174H130V196H146L156 178H192L200 192V260Z"/></g><g fill="#ffc857"><rect x="14" y="184" width="5" height="8" rx="1"/><rect x="27" y="184" width="5" height="8" rx="1"/><rect x="40" y="184" width="5" height="8" rx="1"/><rect x="162" y="192" width="5" height="8" rx="1"/><rect x="175" y="192" width="5" height="8" rx="1"/><rect x="100" y="188" width="5" height="8" rx="1"/><rect x="113" y="188" width="5" height="8" rx="1"/></g></svg></span><span class="legende"><b>Casablanca → Paris</b><small dir="ltr">CMN · PAR</small></span></button>
@@ -524,7 +545,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=4212d155"></script>
+<script src="../langues.js?v=bcda865e"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();

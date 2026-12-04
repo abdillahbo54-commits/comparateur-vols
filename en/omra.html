@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/en/"},
 {"@type":"ListItem","position":2,"name":"Preparing for Umrah","item":"https://capasfar.com/en/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=ce961764">
+<link rel="stylesheet" href="../guide.css?v=ddbbf99b">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -37,7 +37,8 @@
       document.head.appendChild(script);
   })();
 </script>
-<script src="../consent.js?v=7d5235f1" defer></script>
+<script src="../omra-liste.js" defer></script>
+<script src="../consent.js?v=ca9f7c67" defer></script>
 </head>
 <body>
 <header class="simple">
@@ -64,6 +65,7 @@
     </ol>
     <div class="actions">
       <a href="./?de=PAR&amp;vers=JED">Compare flights to Jeddah</a>
+      <a href="#liste">My checklist</a>
       <a href="#questions">Frequently asked questions</a>
     </div>
   </section>
@@ -200,25 +202,56 @@
 
   <section class="carte" id="retour">
     <h2>6. The return trip</h2>
-    <p>Zamzam water travels in a sealed container. You can buy one at the departure airport, then follow your airline's rule: each has its own.</p>
-    <article class="compagnie">
-      <h3>Saudia</h3>
-      <span class="fiabilite">Official page read</span>
-      <dl>
-        <dt>From Medina</dt><dd>One container of up to 5 litres given to each passenger. It travels in the hold, as a separate item, not inside a suitcase.</dd>
-        <dt>From other Saudi airports</dt><dd>One container may count towards the free baggage allowance; beyond that, it is charged. The page treats Terminal 1 of Jeddah airport separately.</dd>
-        <dt>Bottles</dt><dd>Not allowed inside checked suitcases.</dd>
-      </dl>
-      <p class="source">Source: the “<a href="https://www.saudia.com/manage/baggage/permitted-items" target="_blank" rel="noopener noreferrer">Permitted items</a>” page of saudia.com, text taken on 4 December 2026.</p>
-    </article>
-    <article class="compagnie">
-      <h3>Other airlines</h3>
-      <span class="fiabilite partielle">Not checked yet</span>
-      <p>We have not yet read the rules of flynas, Transavia, Royal Air Maroc or airlines with stopovers. Check them on your airline's site before the return trip.</p>
-    </article>
+    <p>Zamzam water travels in a sealed container, bought at the departure airport. After that, each airline has its own rule: free, counted in your baggage allowance, or charged.</p>
+    <div class="defile">
+      <table class="zamzam">
+        <caption>Zamzam water by airline</caption>
+        <thead><tr><th scope="col">Airline</th><th scope="col">What the airline says</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Saudia</th><td><b>From Medina</b>: one container of up to 5 litres given to each passenger, in the hold only, as a separate item. <b>From other Saudi airports</b>: one container counted in the free baggage allowance, any excess is charged; the page treats Terminal 1 of Jeddah airport separately. <b>Bottles</b> are not allowed inside checked suitcases.</td><td class="source">“<a href="https://www.saudia.com/manage/baggage/permitted-items" target="_blank" rel="noopener noreferrer">Permitted items</a>” page, read on 4 December 2026</td></tr>
+          <tr><th scope="row">flynas</th><td>Up to 5 litres per passenger. If the container takes you over the hold baggage allowance of your fare, the excess is charged. It must be wrapped and properly sealed to avoid leaks.</td><td class="source"><a href="https://static.flynas.com/media/3bydszk4/en-terms-and-conditions-of-carriage-02-06-2026.pdf" target="_blank" rel="noopener noreferrer">Conditions of carriage</a> of 2 June 2026, article 7.3, read on 4 December 2026</td></tr>
+          <tr><th scope="row">Transavia, Royal Air Maroc, Air France, Turkish Airlines</th><td>No rule on Zamzam water found on their sites. Ask the airline before the return trip, and keep room in your allowance.</td><td class="source">Search of their sites, 4 December 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="source">Airline rules change: read the one for your ticket again before you travel.</p>
     <p class="alerte">A ticket that looks cheaper can cost more once the suitcase and the container are added.</p>
     <div class="actions">
       <a href="./?de=PAR&amp;vers=JED&amp;calcul=1">Work out the all-in price</a>
+    </div>
+  </section>
+
+  <section class="carte" id="liste">
+    <h2>My checklist</h2>
+    <p>Tick items as you go. Your ticks stay on this device; nothing is sent.</p>
+    <p class="avancement" id="avancement" data-modele="{n} of {total} done" aria-live="polite"></p>
+    <fieldset class="coches">
+      <legend>Before booking</legend>
+      <label><input type="checkbox" data-cle="passeport"> <span>Passport valid for at least 6 months on entry to Saudi Arabia (<a href="#visa">step 2</a>)</span></label>
+      <label><input type="checkbox" data-cle="visa-choix"> <span>Path chosen: tourist e-visa or Umrah visa</span></label>
+      <label><input type="checkbox" data-cle="visa"> <span>Visa obtained, on paper or on your phone</span></label>
+      <label><input type="checkbox" data-cle="vols"> <span>Flights booked, after comparing the price with baggage (<a href="#vol">step 3</a>)</span></label>
+      <label><input type="checkbox" data-cle="hotel"> <span>Hotel booked, walking distance checked (<a href="#logement">step 4</a>)</span></label>
+    </fieldset>
+    <fieldset class="coches">
+      <legend>In the Nusuk app</legend>
+      <label><input type="checkbox" data-cle="nusuk"> <span>Nusuk app installed and account created</span></label>
+      <label><input type="checkbox" data-cle="permis"> <span>Umrah permit booked (<a href="#sur-place">step 5</a>)</span></label>
+      <label><input type="checkbox" data-cle="rawdah"> <span>Rawdah permit booked</span></label>
+    </fieldset>
+    <fieldset class="coches">
+      <legend>Baggage</legend>
+      <label><input type="checkbox" data-cle="franchise"> <span>Baggage allowance of each ticket noted, outbound and return</span></label>
+      <label><input type="checkbox" data-cle="train"> <span>Suitcase measured if you take the Haramain train (65 × 55 × 35 cm, 25 kg at most)</span></label>
+    </fieldset>
+    <fieldset class="coches">
+      <legend>Return</legend>
+      <label><input type="checkbox" data-cle="zamzam"> <span>Your airline's Zamzam water rule read (table above)</span></label>
+      <label><input type="checkbox" data-cle="place"> <span>Room kept in your allowance for the container, or extra fee planned</span></label>
+    </fieldset>
+    <div class="boutons-liste">
+      <button type="button" id="imprimerListe">Print my list</button>
+      <button type="button" id="viderListe" class="discret">Untick all</button>
     </div>
   </section>
 
