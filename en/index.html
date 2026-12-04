@@ -341,7 +341,7 @@
   })();
 </script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=c397b02d">
+<link rel="stylesheet" href="/accueil.css?v=4fbd95dd">
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">Skip to content</a>
@@ -439,6 +439,13 @@
   </section>
 
 
+
+  <section class="carte compagnies-selection" id="compagniesSelection" aria-labelledby="titreSelection" hidden>
+    <h2 id="titreSelection">Airlines mentioned in our guides</h2>
+    <p class="note">For this route, start with these airlines. Check flights for your dates: this selection from our guides does not cover every airline.</p>
+    <div class="rangees" id="listeSelection"></div>
+    <p class="guides-selection"><span>Related guides:</span> <span id="sourcesSelection"></span></p>
+  </section>
 
   <section class="carte" id="vraiPrix" hidden>
     <h2 tabindex="-1">Cheapest, all included</h2>
@@ -566,7 +573,8 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=1a8cbd33"></script>
+<script src="../langues.js?v=c8896d15"></script>
+<script src="/compagnies-trajets.js?v=47d95326"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
@@ -1242,6 +1250,7 @@ $("inverser").addEventListener("click", effacerErreur);
 $("recherche").addEventListener("submit", e => {
   e.preventDefault();
   effacerErreur();
+  $("compagniesSelection").hidden = true;
   const ar = genre() === "ar", md = genre() === "md";
   const saisies = [{de: $("de").value, vers: $("vers").value, date: $("aller").value}, ...(md ? saisieVols() : [])];
   const vols = saisies.map(v => ({de: ville(v.de), vers: ville(v.vers), date: v.date}));
@@ -1306,6 +1315,15 @@ $("recherche").addEventListener("submit", e => {
   preparerOffres(JSON.stringify([vols.map(v => v.de.iata + v.vers.iata + v.date), ar ? retour : "", n, ages]), n + ages.length, ar ? 2 : vols.length);
   $("copier").textContent = t("Copier mon trajet");
   const trajets = md ? vols : ar ? allerRetour(de, vers, aller, retour) : [vols[0]];
+  const selection = selectionCompagnies(trajets);
+  $("compagniesSelection").hidden = !selection;
+  if (selection) {
+    const connues = COMPAGNIES.filter(c => selection.noms.includes(c[0]));
+    $("listeSelection").replaceChildren(...connues.map(c => rangee(c, trajets, md ? MULTI : ar ? ALLER_RETOUR : ALLER_SIMPLE, n, ages.length)));
+    $("sourcesSelection").replaceChildren(...selection.guides.map(g => {
+      const a = document.createElement("a"); a.href = g.href; a.textContent = g.titre; a.dir = "ltr"; return a;
+    }));
+  }
   $("compagnies").open = false;
   $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => rangee(c, trajets, md ? MULTI : ar ? ALLER_RETOUR : ALLER_SIMPLE, n, ages.length)));
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");

@@ -11,6 +11,9 @@ const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
 const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
+  "Compagnies citées dans nos guides": ["Airlines mentioned in our guides", "شركات الطيران المذكورة في أدلتنا"],
+  "Pour ce trajet, commencez par ces compagnies. Vérifiez les vols à vos dates : cette sélection issue de nos guides ne couvre pas toutes les compagnies.": ["For this route, start with these airlines. Check flights for your dates: this selection from our guides does not cover every airline.", "ابدأ بهذه الشركات لهذا المسار. تحقّق من الرحلات في تواريخك: هذا الاختيار مستند إلى أدلتنا ولا يشمل جميع الشركات."],
+  "Guides associés :": ["Related guides:", "الأدلة ذات الصلة:"],
   // Explication courte et exemple de comparaison fictif.
 
   // Explication courte et exemple de comparaison fictif.

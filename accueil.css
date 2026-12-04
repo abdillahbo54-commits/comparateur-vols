@@ -229,6 +229,11 @@ form.carte{margin-top:-64px;padding:clamp(20px,3vw,32px);border-color:#c7d7ed;bo
 
 /* Un exemple concret remplace la seconde explication du parcours. */
 .exemple-prix{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:36px;background:transparent;border:0;border-block:1px solid var(--bord);border-radius:0}
+.compagnies-selection h2{max-width:36ch}
+.compagnies-selection>.note{margin-top:10px}
+.guides-selection{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:16px 0 0;color:var(--gris);font-size:.9rem}
+#sourcesSelection{display:flex;flex-wrap:wrap;gap:0 16px}
+#sourcesSelection a{display:inline-flex;align-items:center;min-height:44px;color:var(--bleu);font-weight:700}
 .exemple-prix h2{max-width:24ch}
 .exemple-prix p{color:var(--gris);line-height:1.65;max-width:48ch}
 .exemple-prix button{min-height:48px;padding:12px 20px;border:1.5px solid var(--nuit);border-radius:10px;background:transparent;color:var(--nuit);font:inherit;font-weight:700;cursor:pointer}

@@ -6,7 +6,7 @@ import subprocess
 
 root = Path(__file__).resolve().parents[1]
 subprocess.run(['node', str(root / 'scripts/generer-accueils.cjs')], cwd=root, check=True)
-assets = ('accueil.css', 'langues.js', 'aeroports.js', 'consent.js')
+assets = ('compagnies-trajets.js', 'accueil.css', 'langues.js', 'aeroports.js', 'consent.js')
 versions = {name: hashlib.sha1((root / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8] for name in assets}
 for relative in ('index.html', 'en/index.html', 'ar/index.html'):
     p = root / relative
