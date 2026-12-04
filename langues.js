@@ -11,6 +11,14 @@ const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
 const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
+  "Guide bagages": ["Baggage guide", "دليل الأمتعة"],
+  "Guide bagages : Casablanca – Paris": ["Baggage guide: Casablanca – Paris", "دليل الأمتعة: الدار البيضاء – باريس"],
+  "Guide bagages : Paris – Marrakech": ["Baggage guide: Paris – Marrakech", "دليل الأمتعة: باريس – مراكش"],
+  "Guide bagages : Casablanca – Istanbul": ["Baggage guide: Casablanca – Istanbul", "دليل الأمتعة: الدار البيضاء – إسطنبول"],
+  "Guide bagages : Casablanca – Dubaï": ["Baggage guide: Casablanca – Dubai", "دليل الأمتعة: الدار البيضاء – دبي"],
+  "Vol Paris – Marrakech : bagages et vrai prix": ["Paris – Marrakech flights: bags and real price", "رحلة باريس – مراكش: الأمتعة والسعر الحقيقي"],
+  "Vol Casablanca – Istanbul : bagages et vrai prix": ["Casablanca – Istanbul flights: bags and real price", "رحلة الدار البيضاء – إسطنبول: الأمتعة والسعر الحقيقي"],
+  "Vol Casablanca – Dubaï : bagages et vrai prix": ["Casablanca – Dubai flights: bags and real price", "رحلة الدار البيضاء – دبي: الأمتعة والسعر الحقيقي"],
   "CapAsfar · Vols Maroc, Algérie, Tunisie : préparer et comparer": ["CapAsfar · Flights to Morocco, Algeria, Tunisia: plan and compare", "CapAsfar · رحلات المغرب والجزائر وتونس: حضّر وقارن"],
   "CapAsfar, pour les MRE et tous les voyageurs vers le Maroc, l'Algérie ou la Tunisie : préparez votre trajet, ouvrez les sites de prix et comparez le coût réel, bagages et frais compris.": ["CapAsfar, for Maghreb expatriates and everyone flying to Morocco, Algeria or Tunisia: plan your trip, open the price sites and compare the real cost, bags and fees included.", "CapAsfar، للمغاربيين المقيمين بالخارج ولكل المسافرين إلى المغرب أو الجزائر أو تونس: حضّر رحلتك، افتح مواقع الأسعار وقارن التكلفة الحقيقية مع الأمتعة والرسوم."],
   "Vols vers le Maroc, l'Algérie, la Tunisie et ailleurs : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez, bagages et frais compris.": ["Flights to Morocco, Algeria, Tunisia and beyond: enter your trip once, open the price sites, then compare, bags and fees included.", "رحلات إلى المغرب والجزائر وتونس وغيرها: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن مع احتساب الأمتعة والرسوم."],

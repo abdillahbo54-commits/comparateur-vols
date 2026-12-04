@@ -43,6 +43,69 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-paris"/>
   </url>
   <url>
+    <loc>https://capasfar.com/vol-paris-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-paris-marrakech"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/vol-paris-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-paris-marrakech"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/vol-paris-marrakech</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-paris-marrakech"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-paris-marrakech"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/vol-casablanca-istanbul</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-istanbul"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/vol-casablanca-istanbul</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-istanbul"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/vol-casablanca-istanbul</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-istanbul"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-istanbul"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/vol-casablanca-dubai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-dubai"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/vol-casablanca-dubai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-dubai"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/vol-casablanca-dubai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/vol-casablanca-dubai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/vol-casablanca-dubai"/>
+  </url>
+  <url>
     <loc>https://capasfar.com/a-propos</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/a-propos"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/about"/>
