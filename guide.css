@@ -152,3 +152,33 @@ table.zamzam td.source{min-width:11em}
   table.zamzam th[scope=row]{font-size:1.05rem}
   table.zamzam caption{display:block}
 }
+/* Page Omra : carte schématique des vols directs et liste par pays. */
+.figure-vols{margin:16px 0 0;padding:12px;border-radius:18px;background:linear-gradient(180deg,var(--encre),var(--nuit))}
+.carte-vols{display:block;width:100%;height:auto}
+.carte-vols .zone{fill:rgba(207,224,255,.4);font-size:24px;font-style:italic;text-anchor:middle}
+.carte-vols .ligne{fill:none;stroke-width:3;stroke-linecap:round}
+.carte-vols .ligne.jed{stroke:var(--soleil)}
+.carte-vols .ligne.med{stroke:#8fd3ff;stroke-dasharray:2 9}
+.carte-vols .arrivee{fill:#fff;stroke:var(--soleil);stroke-width:4}
+.carte-vols .nom{fill:#fff;font-size:26px;font-weight:700;paint-order:stroke;stroke:var(--encre);stroke-width:5px;stroke-linejoin:round}
+.carte-vols .arrivee-nom{font-size:28px;font-weight:800}
+.carte-vols .point circle{fill:var(--soleil);stroke:var(--encre);stroke-width:3}
+.carte-vols .point:hover circle,.carte-vols .point:focus-visible circle{fill:#fff}
+.carte-vols .point:focus-visible{outline:none}
+.carte-vols .point:focus-visible circle{stroke:#fff;stroke-width:5}
+.figure-vols figcaption{margin-top:8px}
+.legende-vols{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;color:var(--brume);font-size:.9rem}
+.legende-vols span::before{content:"";display:inline-block;width:28px;margin-inline-end:8px;vertical-align:middle;border-top:3px solid var(--soleil)}
+.legende-vols .cle-med::before{border-top:3px dotted #8fd3ff}
+.legende-vols .schema::before{display:none}
+[dir=rtl] .carte-vols{direction:ltr}
+.carte h4{margin:22px 0 8px;font-size:1.05rem;color:var(--nuit)}
+.liste-vols{list-style:none;margin:0;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;max-width:none!important}
+.carte .liste-vols>li{margin:0;padding:14px 16px;border:1.5px solid var(--bord);border-radius:16px;scroll-margin-top:16px}
+.liste-vols>li:target{border-color:var(--soleil);box-shadow:0 0 0 3px var(--soleil)}
+.liste-vols h5{margin:0 0 6px;font-size:1.1rem;color:var(--nuit)}
+.liste-vols .dest{padding:8px 0;border-top:1px solid var(--bord)}
+.liste-vols .dest ul{margin:4px 0 8px;padding-inline-start:18px}
+.liste-vols .src{display:block;font-size:.85rem;color:var(--gris)}
+.liste-vols .prix{display:inline-block;padding:8px 14px;border-radius:12px;background:var(--soleil);color:var(--encre);font-weight:800;text-decoration:none}
+.liste-vols .prix:hover{text-decoration:underline}
