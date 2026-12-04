@@ -139,6 +139,13 @@
   #classement b{grid-column:2;grid-row:1/span 2;font-size:1.45rem;white-space:nowrap;font-variant-numeric:tabular-nums}
   #classement span{font-size:.85rem;color:var(--gris)}
   #classement li:first-child span{color:var(--brume)}
+  .titre-champ{display:block}
+  .frais-ligne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px}
+  .frais-ligne select{padding:0 8px;font-size:.92rem}
+  #classement.incomplet li:first-child{background:var(--ciel);color:inherit}
+  #classement.incomplet li:first-child span{color:var(--gris)}
+  #classement em{font-style:normal;font-weight:800;color:#8a4b00}
+  .promesse{font-weight:700;color:var(--soleil)}
   #verdict{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#fff1cc;font-weight:600}
   #verdict:empty{display:none}
   .parcours{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -240,6 +247,7 @@
   }
   @media(max-width:820px){
     .offre-champs{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .offre-champs .frais{grid-column:1/-1}
   }
   @media(max-width:640px){.grille>.ville{grid-column:1/-1}}
   @media(max-width:600px){
@@ -353,7 +361,8 @@
     <nav class="langues" aria-label="Langue"><a data-langue="fr" lang="fr" href="./" aria-current="true">Français</a><a data-langue="en" lang="en" href="en/">English</a><a data-langue="ar" lang="ar" href="ar/">العربية</a></nav>
   </div>
   <h1>Le vrai prix de votre vol, bagages et frais compris.</h1>
-  <p>Maroc, Algérie, Tunisie ou ailleurs&nbsp;: saisissez votre trajet une fois et comparez les sites de prix.</p>
+  <p>Maroc, Algérie, Tunisie ou ailleurs&nbsp;: saisissez votre trajet une fois, consultez les prix sur les sites proposés, puis notez vos offres ici pour comparer le total avec les bagages et les frais.</p>
+  <p class="promesse">Gratuit · Sans compte · Vous réservez sur le site choisi</p>
   <a class="pastille" href="omra">Omra 2027&nbsp;: visa, vol, Rawdah, eau de Zamzam</a>
   <div class="trajet" aria-hidden="true">
     <div class="borne vide" id="borneDe"><b>CMN</b><span>Départ</span></div>
@@ -434,7 +443,7 @@
 
   <section class="carte" id="vraiPrix" hidden>
     <h2>Le moins cher, tout compris</h2>
-    <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Laissez vide ce que vous ne connaissez pas. Ces montants sont enregistrés sur votre appareil.</p>
+    <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Pour les bagages et les sièges, notez le prix ou choisissez «&nbsp;inclus&nbsp;» ou «&nbsp;pas besoin&nbsp;»&nbsp;: tant qu'un frais reste «&nbsp;à vérifier&nbsp;», le total est provisoire. Ces montants sont enregistrés sur votre appareil.</p>
     <label class="monnaie">Comparer en <select id="monnaie"></select></label>
     <p class="pour" id="pour"></p>
     <div id="offres"></div>
@@ -553,15 +562,15 @@
     <label class="champ">Montants en<select class="o-devise"></select></label>
     <label class="champ">Prix affiché<input class="o-prix" inputmode="decimal" autocomplete="off"></label>
     <label class="champ">Ce prix est<select class="o-base"><option value="tous">pour tous</option><option value="un">par personne</option></select></label>
-    <label class="champ">Bagages<input class="o-bagages" inputmode="decimal" autocomplete="off"></label>
-    <label class="champ">Sièges<input class="o-sieges" inputmode="decimal" autocomplete="off"></label>
+    <div class="champ frais"><span class="titre-champ">Bagages</span><div class="frais-ligne"><input class="o-bagages" inputmode="decimal" autocomplete="off" aria-label="Bagages"><select class="o-bagagesEtat" aria-label="Bagages : état"><option value="">à vérifier</option><option value="inclus">inclus</option><option value="non">pas besoin</option><option value="payant">payant</option></select></div></div>
+    <div class="champ frais"><span class="titre-champ">Sièges</span><div class="frais-ligne"><input class="o-sieges" inputmode="decimal" autocomplete="off" aria-label="Sièges"><select class="o-siegesEtat" aria-label="Sièges : état"><option value="">à vérifier</option><option value="inclus">inclus</option><option value="non">pas besoin</option><option value="payant">payant</option></select></div></div>
     <label class="champ">Bagages et sièges<select class="o-baseFrais"><option value="tous">au total</option><option value="un">par pers. et trajet</option></select></label>
     <label class="champ">Autres frais<input class="o-autres" inputmode="decimal" autocomplete="off" placeholder="paiement, navette"></label>
   </div>
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=29b971d3"></script>
+<script src="langues.js?v=64c5c1f0"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
@@ -913,8 +922,14 @@ if (villesDemandees.every(Boolean)) {
   // « &retour=MED » : on arrive à la destination et on repart d'une autre ville (Omra : Djeddah puis Médine).
   const villeRetour = ville(demande.get("retour") || "");
   if (villeRetour && villeRetour.iata !== villesDemandees[1].iata) {
-    $("etapes").replaceChildren();
-    ajouterVol({de: `${villeRetour.nom} (${villeRetour.iata})`, vers: `${villesDemandees[0].nom} (${villesDemandees[0].iata})`});
+    // Le même trajet déjà gardé (par exemple après un changement de langue) garde ses vols et leurs dates.
+    const vols = [...$("etapes").children];
+    const code = (el, c) => ville(el.querySelector(c).value)?.iata;
+    const deja = vols.length && code(vols[0], ".e-de") === villeRetour.iata && code(vols[vols.length - 1], ".e-vers") === villesDemandees[0].iata;
+    if (!deja) {
+      $("etapes").replaceChildren();
+      ajouterVol({de: `${villeRetour.nom} (${villeRetour.iata})`, vers: `${villesDemandees[0].nom} (${villesDemandees[0].iata})`});
+    }
     document.querySelector("[name=type][value=md]").click();
   }
 }
@@ -998,7 +1013,9 @@ function ligneVol(v, i, n, ages){
 
 // Le moins cher tout compris : le calcul ne porte que sur les montants saisis.
 const MAX_OFFRES = 6;
-const CHAMPS_OFFRE = ["nom", "devise", "prix", "base", "bagages", "sieges", "baseFrais", "autres"];
+const CHAMPS_OFFRE = ["nom", "devise", "prix", "base", "bagages", "bagagesEtat", "sieges", "siegesEtat", "baseFrais", "autres"];
+// Bagages et sièges : un montant vaut « payant » ; sans montant, seul un choix explicite (« inclus », « pas besoin ») est connu.
+const etatFrais = (somme, choix) => somme !== null ? "payant" : choix === "inclus" || choix === "non" ? choix : "inconnu";
 const MONTANTS = ["prix", "bagages", "sieges", "autres"];
 let trajetCourant = "", nbVoyageurs = 1, nbTrajets = 2;
 // [signe affiché, code ISO]. Le signe sert aussi de clé pour les offres et les taux gardés sur l'appareil.
@@ -1048,6 +1065,13 @@ function ajouterOffre(o = {}){
   el.querySelector(".o-devise").value = $("monnaie").value;
   CHAMPS_OFFRE.forEach(c => { if (typeof o[c] === "string") el.querySelector(".o-" + c).value = o[c]; });
   el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroterOffres(); classer(); garderOffres(); });
+  // Un montant saisi passe l'état à « payant » ; « inclus », « pas besoin » ou « à vérifier » effacent le montant.
+  ["bagages", "sieges"].forEach(c => {
+    const somme = el.querySelector(".o-" + c), etat = el.querySelector(".o-" + c + "Etat");
+    if (somme.value.trim()) etat.value = "payant";
+    somme.addEventListener("input", () => { if (somme.value.trim()) etat.value = "payant"; });
+    etat.addEventListener("change", () => { if (etat.value !== "payant") somme.value = ""; });
+  });
   $("offres").append(el);
   numeroterOffres();
 }
@@ -1078,28 +1102,40 @@ function classer(){
     const detail = [t("Affiché {m}", {m: montant(affiche, o.devise)}) + (o.base === "un" && nbVoyageurs > 1 ? t(" ({n} voyageurs)", {n: nbVoyageurs}) : ""),
       t("frais ajoutés {m}", {m: montant(arrondi(ajout), o.devise)}) + (fois > 1 && (bagages || sieges) ? " " + t("(bagages et sièges comptés {n} fois)", {n: fois}) : "")];
     if (o.devise !== vers) detail.push(t("converti à 1 {de} = {taux} {vers}", {de: o.devise, taux: taux[`${o.devise}>${vers}`].trim(), vers}));
-    if (bagages === null) detail.push(t("bagages non renseignés"));
+    const etats = {bagages: etatFrais(bagages, o.bagagesEtat), sieges: etatFrais(sieges, o.siegesEtat)};
+    const inconnus = Object.keys(etats).filter(c => etats[c] === "inconnu");
+    if (etats.bagages === "inclus") detail.push(t("bagages inclus"));
+    if (etats.sieges === "inclus") detail.push(t("sièges inclus"));
+    if (inconnus.length) detail.push(t(inconnus.length === 2 ? "bagages et sièges à vérifier" : inconnus[0] === "bagages" ? "bagages à vérifier" : "sièges à vérifier"));
     return {nom: o.nom.trim() || t("Offre {n}", {n: i + 1}), affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
-      converti: o.devise !== vers, sansBagages: bagages === null, detail: detail.join(" · ")};
+      converti: o.devise !== vers, inconnus, detail: detail.join(" · ")};
   }).filter(Boolean).sort((a, b) => a.total - b.total);
   $("classement").replaceChildren(...offres.map(o => {
     const li = document.createElement("li");
     const nom = document.createElement("strong"); nom.textContent = o.nom;
     const total = document.createElement("b"); total.textContent = (o.converti ? "≈ " : "") + montant(o.total);
     const detail = document.createElement("span"); detail.textContent = o.detail;
+    if (o.inconnus.length) { const p = document.createElement("em"); p.textContent = t("Total provisoire") + " · "; detail.prepend(p); }
     li.append(nom, total, detail);
     return li;
   }));
   $("classement").hidden = !offres.length;
+  const incompletes = offres.filter(o => o.inconnus.length);
+  $("classement").classList.toggle("incomplet", incompletes.length > 0);
   const phrases = [];
   if (illisible) phrases.push(t("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50."));
   if (sansTaux.size) phrases.push(t("Indiquez le taux de change ({liste}) pour classer toutes les offres.", {liste: [...sansTaux].map(d => t("1 {de} en {vers}", {de: d, vers})).join(LANGUE === "ar" ? "، " : ", ")}));
   if (offres.length > 1) {
-    const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
-    phrases.push(ecart ? t("{nom} revient le moins cher : {m} de moins que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
-    const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
-    if (piege) phrases.push(t("{nom} affichait un prix plus bas, mais coûte plus cher avec les frais.", {nom: piege.nom}));
-    if (offres.some(o => o.sansBagages)) phrases.push(t("Les bagages ne sont pas renseignés partout : vérifiez-les avant de choisir."));
+    if (incompletes.length) {
+      // Pas de verdict tant qu'un frais reste inconnu : le classement ne porte que sur les montants saisis.
+      phrases.push(t("Comparaison incomplète : des frais restent à vérifier pour {liste}. Le classement ne porte que sur les montants saisis. Pour conclure, notez le prix des bagages et des sièges, ou choisissez « inclus » ou « pas besoin ».",
+        {liste: incompletes.map(o => o.nom).join(LANGUE === "ar" ? "، " : ", ")}));
+    } else {
+      const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
+      phrases.push(ecart ? t("{nom} revient le moins cher : {m} de moins que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
+      const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
+      if (piege) phrases.push(t("{nom} affichait un prix plus bas, mais coûte plus cher avec les frais.", {nom: piege.nom}));
+    }
   }
   $("verdict").textContent = phrases.join(" ");
   $("pour").textContent = t("Calcul pour {voyageurs} et {trajets}, d'après votre saisie.", {voyageurs: compte(nbVoyageurs, "voyageur"), trajets: compte(nbTrajets, "trajet")});
