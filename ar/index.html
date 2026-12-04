@@ -592,7 +592,7 @@ const COMPAGNIES = [
   ["ASL Airlines",["5O"]],["Air Arabia",["3O","G9"],"https://www.airarabia.com/"],
   ["Transavia",["TO","HV"],"https://www.transavia.com/"],["TUI fly",["TB","OR","X3"],"https://www.tuifly.ma/"],["easyJet",["U2","EC","DS"],"https://www.easyjet.com/"],
   ["Ryanair",["FR"]],["Vueling",["VY"],"https://www.vueling.com/"],["Air France",["AF"],"https://www.airfrance.com/"],
-  ["Saudia",["SV"],"https://www.saudia.com/"],["Turkish Airlines",["TK"],"https://www.turkishairlines.com/"],
+  ["Saudia",["SV"],"https://www.saudia.com/"],["flynas",["XY"],"https://www.flynas.com/"],["Turkish Airlines",["TK"],"https://www.turkishairlines.com/"],
   ["Emirates",["EK"],"https://www.emirates.com/"],["Qatar Airways",["QR"],"https://www.qatarairways.com/"]
 ];
 // Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
@@ -873,6 +873,13 @@ const villesDemandees = ["de", "vers"].map(c => ville(demande.get(c) || ""));
 if (villesDemandees.every(Boolean)) {
   villesDemandees.forEach((v, i) => $(["de", "vers"][i]).value = `${v.nom} (${v.iata})`);
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
+  // « &retour=MED » : on arrive à la destination et on repart d'une autre ville (Omra : Djeddah puis Médine).
+  const villeRetour = ville(demande.get("retour") || "");
+  if (villeRetour && villeRetour.iata !== villesDemandees[1].iata) {
+    $("etapes").replaceChildren();
+    ajouterVol({de: `${villeRetour.nom} (${villeRetour.iata})`, vers: `${villesDemandees[0].nom} (${villesDemandees[0].iata})`});
+    document.querySelector("[name=type][value=md]").click();
+  }
 }
 // Les villes gardées d'une autre langue reprennent leur nom dans la langue choisie.
 document.querySelectorAll("input[data-ville]").forEach(c => {

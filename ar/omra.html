@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/ar/"},
 {"@type":"ListItem","position":2,"name":"التحضير للعمرة","item":"https://capasfar.com/ar/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=0689ac4c">
+<link rel="stylesheet" href="../guide.css?v=ce961764">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -137,14 +137,20 @@
 
   <section class="carte" id="vol">
     <h2>3. الرحلة الجوية</h2>
-    <p>يمكنك الهبوط في جدة (JED) أو في المدينة المنورة (MED). الوصول إلى إحداهما والمغادرة من الأخرى يوفّر عليك تنقلاً: اختر «وجهات متعددة» في البحث.</p>
-    <div class="actions">
-      <a href="./?de=PAR&amp;vers=JED">باريس – جدة</a>
-      <a href="./?de=BRU&amp;vers=JED">بروكسل – جدة</a>
-      <a href="./?de=LYS&amp;vers=JED">ليون – جدة</a>
-      <a href="./?de=MRS&amp;vers=JED">مرسيليا – جدة</a>
-      <a href="./?de=CMN&amp;vers=JED">الدار البيضاء – جدة</a>
-    </div>
+    <p>يمكنك الهبوط في جدة (JED) أو في المدينة المنورة (MED). الوصول إلى إحداهما والمغادرة من الأخرى يوفّر عليك التنقل بين المدينتين في آخر الرحلة.</p>
+    <form class="omra-vol" action="./" method="get">
+      <input type="hidden" name="vers" value="JED">
+      <label class="omra-depart"><span>مدينة المغادرة</span>
+        <select name="de">
+          <optgroup label="فرنسا"><option value="PAR">باريس</option><option value="LYS">ليون</option><option value="MRS">مرسيليا</option><option value="NCE">نيس</option><option value="TLS">تولوز</option></optgroup>
+          <optgroup label="بلجيكا"><option value="BRU">بروكسل</option><option value="CRL">شارلروا</option></optgroup>
+          <optgroup label="المغرب العربي"><option value="CMN">الدار البيضاء</option><option value="ALG">الجزائر</option><option value="TUN">تونس</option></optgroup>
+        </select>
+      </label>
+      <label class="omra-retour"><input type="checkbox" name="retour" value="MED"> <span>العودة من المدينة المنورة (الذهاب إلى جدة، والعودة من المدينة المنورة)</span></label>
+      <button type="submit">تجهيز البحث</button>
+    </form>
+    <p class="source">يُفتح البحث والمدن معبأة مسبقاً: يبقى عليك اختيار التواريخ فقط. مدينتك غير موجودة في القائمة؟ اكتبها مباشرة في البحث.</p>
     <h3>الرحلات المباشرة التي رصدناها</h3>
     <div class="defile">
       <table>

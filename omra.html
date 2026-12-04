@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/"},
 {"@type":"ListItem","position":2,"name":"Préparer sa Omra","item":"https://capasfar.com/omra"}]}
 </script>
-<link rel="stylesheet" href="guide.css?v=0689ac4c">
+<link rel="stylesheet" href="guide.css?v=ce961764">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -137,14 +137,20 @@
 
   <section class="carte" id="vol">
     <h2>3. Le vol</h2>
-    <p>On peut atterrir à Djeddah (JED) ou à Médine (MED). Arriver par l'une et repartir par l'autre évite un trajet : dans la recherche, choisissez «&nbsp;Multi-destinations&nbsp;».</p>
-    <div class="actions">
-      <a href="./?lang=fr&amp;de=PAR&amp;vers=JED">Paris – Djeddah</a>
-      <a href="./?lang=fr&amp;de=BRU&amp;vers=JED">Bruxelles – Djeddah</a>
-      <a href="./?lang=fr&amp;de=LYS&amp;vers=JED">Lyon – Djeddah</a>
-      <a href="./?lang=fr&amp;de=MRS&amp;vers=JED">Marseille – Djeddah</a>
-      <a href="./?lang=fr&amp;de=CMN&amp;vers=JED">Casablanca – Djeddah</a>
-    </div>
+    <p>On peut atterrir à Djeddah (JED) ou à Médine (MED). Arriver par l'une et repartir par l'autre évite un trajet entre les deux villes à la fin du séjour.</p>
+    <form class="omra-vol" action="./" method="get">
+      <input type="hidden" name="lang" value="fr"><input type="hidden" name="vers" value="JED">
+      <label class="omra-depart"><span>Ville de départ</span>
+        <select name="de">
+          <optgroup label="France"><option value="PAR">Paris</option><option value="LYS">Lyon</option><option value="MRS">Marseille</option><option value="NCE">Nice</option><option value="TLS">Toulouse</option></optgroup>
+          <optgroup label="Belgique"><option value="BRU">Bruxelles</option><option value="CRL">Charleroi</option></optgroup>
+          <optgroup label="Maghreb"><option value="CMN">Casablanca</option><option value="ALG">Alger</option><option value="TUN">Tunis</option></optgroup>
+        </select>
+      </label>
+      <label class="omra-retour"><input type="checkbox" name="retour" value="MED"> <span>Repartir de Médine (aller vers Djeddah, retour depuis Médine)</span></label>
+      <button type="submit">Préparer ma recherche</button>
+    </form>
+    <p class="source">La recherche s'ouvre avec les villes déjà remplies : il reste à choisir les dates. Votre ville n'est pas dans la liste ? Saisissez-la directement dans la recherche.</p>
     <h3>Les vols directs repérés</h3>
     <div class="defile">
       <table>
