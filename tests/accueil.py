@@ -31,11 +31,11 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     assert any(a.get('href','').startswith('/accueil.css?v=') for _,a in page.elements)
     for index, script in enumerate(re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', text)):
         if script.strip():
-            result = subprocess.run(['node', '-e', 'new(require("node:vm").Script)(require("node:fs").readFileSync(0,"utf8"))'], input=script, text=True, capture_output=True)
+            result = subprocess.run(['node', '-e', 'new(require("node:vm").Script)(require("node:fs").readFileSync(0,"utf8"))'], input=script, text=True, encoding='utf-8', capture_output=True)
             assert result.returncode == 0, f'{rel}, script {index}: {result.stderr}'
 
 # Preserve the arithmetic, fee states, trip saving and language handoff from lot H.
-original = subprocess.check_output(['git', 'show', '0621a74:index.html'], cwd=root, text=True)
+original = subprocess.check_output(['git', 'show', '0621a74:index.html'], cwd=root, text=True, encoding='utf-8')
 current = (root / 'index.html').read_text(encoding='utf-8')
 sections = [
     ('const etatFrais = ', 'const MONTANTS = '),
