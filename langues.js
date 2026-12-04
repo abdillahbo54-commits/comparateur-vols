@@ -12,6 +12,8 @@ const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
   "Guide bagages": ["Baggage guide", "دليل الأمتعة"],
+  "Préparer sa Omra : visa, vol, calendrier 2027": ["Preparing for Umrah: visa, flight, 2027 calendar", "التحضير للعمرة: التأشيرة والرحلة وتقويم 2027"],
+  "Vous préparez une Omra ? Le parcours en 6 étapes, avec les sources officielles": ["Preparing for Umrah? The 6-step guide, with official sources", "تحضّر للعمرة؟ الطريق في 6 مراحل، مع المصادر الرسمية"],
   "Guide bagages : Casablanca – Paris": ["Baggage guide: Casablanca – Paris", "دليل الأمتعة: الدار البيضاء – باريس"],
   "Guide bagages : Paris – Marrakech": ["Baggage guide: Paris – Marrakech", "دليل الأمتعة: باريس – مراكش"],
   "Guide bagages : Casablanca – Istanbul": ["Baggage guide: Casablanca – Istanbul", "دليل الأمتعة: الدار البيضاء – إسطنبول"],

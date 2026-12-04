@@ -210,4 +210,25 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/confidentialite"/>
   </url>
+  <url>
+    <loc>https://capasfar.com/omra</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/omra"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/omra"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/omra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/omra"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/omra</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/omra"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/omra"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/omra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/omra"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/omra</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/omra"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/omra"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/omra"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/omra"/>
+  </url>
 </urlset>
