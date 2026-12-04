@@ -353,17 +353,23 @@
   })();
 </script>
 <script src="consent.js?v=8b1a0f19" defer></script>
+<link rel="stylesheet" href="/accueil.css?v=71bd8373">
 </head>
 <body>
+<a class="acces-contenu" href="#contenu">Aller au contenu</a>
 <header>
   <div class="barre">
     <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></div>
+    <nav class="navigation-accueil" aria-label="Navigation principale"><a href="#recherche" aria-current="page">Vols</a><button type="button" data-ouvrir-calcul>Comparer mes offres</button><a href="omra">Omra</a><a href="guides">Guides</a></nav>
     <nav class="langues" aria-label="Langue"><a data-langue="fr" lang="fr" href="./" aria-current="true">Français</a><a data-langue="en" lang="en" href="en/">English</a><a data-langue="ar" lang="ar" href="ar/">العربية</a></nav>
   </div>
+  <div class="introduction">
+    <div class="introduction-texte">
   <h1>Le vrai prix de votre vol, bagages et frais compris.</h1>
   <p>Maroc, Algérie, Tunisie ou ailleurs&nbsp;: saisissez votre trajet une fois, consultez les prix sur les sites proposés, puis notez vos offres ici pour comparer le total avec les bagages et les frais.</p>
   <p class="promesse">Gratuit · Sans compte · Vous réservez sur le site choisi</p>
   <a class="pastille" href="omra">Omra 2027&nbsp;: visa, vol, Rawdah, eau de Zamzam</a>
+    </div>
   <div class="trajet" aria-hidden="true">
     <div class="borne vide" id="borneDe"><b>CMN</b><span>Départ</span></div>
     <svg class="arc" viewBox="0 0 400 96">
@@ -373,13 +379,15 @@
     </svg>
     <div class="borne vide" id="borneVers"><b>PAR</b><span>Destination</span></div>
   </div>
+  </div>
   <svg class="decor gauche" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V98L52 58L92 92L142 46L206 108L242 88L300 140V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M0 170V128H150V170Z"/><rect x="0" y="121" width="8" height="8"/><rect x="14" y="121" width="8" height="8"/><rect x="28" y="121" width="8" height="8"/><rect x="42" y="121" width="8" height="8"/><rect x="56" y="121" width="8" height="8"/><rect x="70" y="121" width="8" height="8"/><rect x="84" y="121" width="8" height="8"/><rect x="98" y="121" width="8" height="8"/><rect x="112" y="121" width="8" height="8"/><rect x="126" y="121" width="8" height="8"/><rect x="140" y="121" width="8" height="8"/><path d="M94 170V46H126V170ZM99 46V32H121V46ZM106 32V20H114V32Z"/><path d="M94 46v-6h6v6zM107 46v-6h6v6zM120 46v-6h6v6z"/><path d="M109.200 20V6h1.600v14z"/><circle cx="110" cy="13" r="2.800"/><circle cx="110" cy="7" r="1.900"/><g transform="translate(180 100)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g><g transform="translate(232 122) scale(.72)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#071f52" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#071f52"/></g></g><g fill="#ffc857"><path d="M48 170V150Q48 138 62 130Q76 138 76 150V170Z" opacity=".9"/><path d="M104 74V64Q104 59 110 56Q116 59 116 64V74Z"/><rect x="105" y="94" width="3" height="5" rx="1"/><rect x="112" y="94" width="3" height="5" rx="1"/><rect x="16" y="140" width="3" height="5" rx="1"/><rect x="28" y="140" width="3" height="5" rx="1"/><rect x="130" y="140" width="3" height="5" rx="1"/></g></svg>
   <svg class="decor droite" viewBox="0 0 300 170" aria-hidden="true"><path d="M0 170V138H34V122H62V134H88V112H104V128H140V150H236V118H258V104H272V126H300V170Z" fill="#12408f" opacity=".7"/><g fill="#071f52"><path d="M159 2H161L162.500 36C166 80 176 122 202 170H184C178 150 171 142 160 142S142 150 136 170H118C144 122 154 80 157.500 36Z"/><path d="M141 108H179V114H141ZM149 66H171V71H149Z"/><path d="M210 170V130L219 114H284L293 130V170ZM28 170V142L36 128H92L100 142V170Z"/><path d="M228 114v-11h7v11zM262 114v-9h6v9zM48 128v-10h7v10z"/></g><g fill="#ffc857"><rect x="222" y="136" width="4" height="7" rx="1"/><rect x="236" y="136" width="4" height="7" rx="1"/><rect x="250" y="136" width="4" height="7" rx="1"/><rect x="264" y="136" width="4" height="7" rx="1"/><rect x="278" y="136" width="4" height="7" rx="1"/><rect x="42" y="146" width="4" height="7" rx="1"/><rect x="56" y="146" width="4" height="7" rx="1"/><rect x="70" y="146" width="4" height="7" rx="1"/><rect x="84" y="146" width="4" height="7" rx="1"/><circle cx="160" cy="3" r="2.500"/></g></svg>
   <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
 </header>
 
-<main>
-  <form class="carte" id="recherche" novalidate>
+<main id="contenu" tabindex="-1">
+  <form class="carte" id="recherche" aria-labelledby="titreRecherche" novalidate>
+    <div class="tete-recherche"><h2 id="titreRecherche">Votre recherche de vols</h2><p>Choisissez votre trajet, puis consultez les prix.</p></div>
     <div class="types">
       <label><input type="radio" name="type" value="ar" checked><span>Aller-retour</span></label>
       <label><input type="radio" name="type" value="as"><span>Aller simple</span></label>
@@ -408,6 +416,12 @@
     <ul class="suggestions" id="suggestions" role="listbox" aria-label="Villes proposées" hidden></ul>
   </form>
 
+  <ol class="etapes-recherche" aria-label="Comment comparer">
+    <li><b>Préparez votre trajet</b> <span>Une saisie pour ouvrir les sites proposés.</span></li>
+    <li><b>Consultez les prix</b> <span>Les offres s’affichent sur les sites choisis.</span></li>
+    <li><b>Comparez vos offres ici</b> <span>Ajoutez les bagages et les frais.</span></li>
+  </ol>
+
   <section id="resultats" hidden>
     <h2 class="sr" id="titre"></h2>
     <div class="billet" id="billet">
@@ -427,6 +441,7 @@
       <h2 id="titreComparer">Comparer les prix</h2>
       <p class="note" id="noteComparer">Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.</p>
       <div class="liens" id="comparateurs"></div>
+      <div class="suite-recherche"><p>Vous avez trouvé des offres ?</p><button type="button" data-ouvrir-calcul>Comparer les montants et les frais</button></div>
     </div>
     <details class="vol-par-vol" id="volParVol" hidden>
       <summary>Ou chercher vol par vol, en billets séparés</summary>
@@ -435,14 +450,10 @@
     </details>
   </section>
 
-  <section class="carte" id="compagnies" hidden>
-    <h2>Réserver chez la compagnie</h2>
-    <p class="note">«&nbsp;Vols préremplis&nbsp;» ouvre Google Flights sur votre trajet, limité à la compagnie&nbsp;: choisissez un vol, puis suivez le lien de réservation. Si rien ne s'affiche, la compagnie n'y propose pas ce trajet à ces dates. «&nbsp;Site officiel&nbsp;» ouvre l'accueil, où le trajet est à saisir.</p>
-    <div class="rangees" id="listeCompagnies"></div>
-  </section>
+
 
   <section class="carte" id="vraiPrix" hidden>
-    <h2>Le moins cher, tout compris</h2>
+    <h2 tabindex="-1">Le moins cher, tout compris</h2>
     <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Pour les bagages et les sièges, notez le prix ou choisissez «&nbsp;inclus&nbsp;» ou «&nbsp;pas besoin&nbsp;»&nbsp;: tant qu'un frais reste «&nbsp;à vérifier&nbsp;», le total est provisoire. Ces montants sont enregistrés sur votre appareil.</p>
     <label class="monnaie">Comparer en <select id="monnaie"></select></label>
     <p class="pour" id="pour"></p>
@@ -456,20 +467,28 @@
     <p id="verdict" role="status"></p>
   </section>
 
+  <details class="carte compagnies-detail" id="compagnies" hidden>
+    <summary>Explorer les 17 compagnies</summary>
+    <p class="note">Cette liste ne confirme pas la disponibilité d’un vol à vos dates.</p>
+    <p class="note">«&nbsp;Vols préremplis&nbsp;» ouvre Google Flights sur votre trajet, limité à la compagnie&nbsp;: choisissez un vol, puis suivez le lien de réservation. Si rien ne s'affiche, la compagnie n'y propose pas ce trajet à ces dates. «&nbsp;Site officiel&nbsp;» ouvre l'accueil, où le trajet est à saisir.</p>
+    <div class="rangees" id="listeCompagnies"></div>
+  </details>
+
   <section class="omra-une" aria-labelledby="titreOmra">
-    <h2 id="titreOmra">Préparer sa Omra</h2>
-    <p>Visa, vol, calendrier 2027, Rawdah, eau de Zamzam&nbsp;: tout le parcours en 6 étapes, avec les sources officielles.</p>
-    <div class="omra-liens">
+    <a class="omra-image" href="omra"><img src="/assets/omra-guide.webp" width="960" height="640" loading="lazy" decoding="async" alt="Préparer sa Omra : illustration de la Kaaba"></a>
+    <div class="omra-intro">
+      <h2 id="titreOmra">Préparer sa Omra</h2>
+      <p>Visa, vol, calendrier 2027, Rawdah, eau de Zamzam&nbsp;: tout le parcours en 6 étapes, avec les sources officielles.</p>
       <a class="principal" href="omra">Voir le parcours Omra</a>
-      <a href="omra#vol">Aller par Djeddah, retour par Médine</a>
-      <a href="omra#retour">Eau de Zamzam selon la compagnie</a>
-      <a href="omra#liste">Liste à cocher</a>
     </div>
+    <nav class="omra-outils" aria-label="Outils pour la Omra">
+      <a href="omra#vol">Vols Djeddah / Médine</a><a href="omra#hotels">Comparer les hôtels</a><a href="omra#budget">Préparer mon budget</a><a href="omra#retour">Eau de Zamzam</a><a href="omra#liste">Liste à cocher</a>
+    </nav>
   </section>
 
   <section class="idees" aria-labelledby="titreIdees">
     <svg class="sr" aria-hidden="true"><clipPath id="arche" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .26 .13 .5 0C.74 .13 1 .2 1 .4V1Z"/></clipPath></svg>
-    <h2 id="titreIdees">Idées de trajets</h2>
+    <div class="entete-section"><h2 id="titreIdees">Idées de trajets</h2><a class="tout-voir" href="guides">Tous les guides</a></div>
     <p class="note">Touchez une carte : le trajet se remplit, il reste les dates.</p>
     <div class="arches">
       <div class="idee">
@@ -527,18 +546,7 @@
 </main>
 
 <div class="pied">
-<nav class="guides" aria-label="Guides par trajet">
-  <a href="omra">Préparer sa Omra : visa, vol, calendrier 2027</a>
-  <a href="vol-casablanca-paris">Vol Casablanca – Paris : bagages et vrai prix</a>
-  <a href="vol-paris-marrakech">Vol Paris – Marrakech : bagages et vrai prix</a>
-  <a href="vol-casablanca-istanbul">Vol Casablanca – Istanbul : bagages et vrai prix</a>
-  <a href="vol-casablanca-dubai">Vol Casablanca – Dubaï : bagages et vrai prix</a>
-  <a href="vol-omra-casablanca-djeddah-medine">Vol Omra Casablanca – Djeddah / Médine : bagages et Zamzam</a>
-  <a href="vol-omra-paris-djeddah-medine">Vol Omra Paris – Djeddah / Médine : vols directs et bagages</a>
-  <a href="vol-omra-bruxelles-djeddah-medine">Vol Omra Bruxelles – Djeddah / Médine : vols directs et bagages</a>
-  <a href="vol-omra-lyon-djeddah-medine">Vol Omra Lyon – Djeddah / Médine : vols directs et bagages</a>
-  <a href="vol-omra-marseille-djeddah-medine">Vol Omra Marseille – Djeddah / Médine : vols directs et bagages</a>
-</nav>
+<nav class="guides" aria-label="Explorer CapAsfar"><a href="guides">Tous les guides</a><a href="omra">Préparer sa Omra</a><button type="button" data-ouvrir-calcul>Comparer mes offres</button></nav>
 
 <nav class="infos" aria-label="Informations"><a href="a-propos">À propos</a><a href="contact">Contact</a><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a></nav>
 
@@ -570,7 +578,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=64c5c1f0"></script>
+<script src="langues.js?v=cc3ee837"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
@@ -942,6 +950,7 @@ document.querySelectorAll("input[data-ville]").forEach(c => {
 function carte(nom, detail, url, rel = "noopener noreferrer"){
   const a = document.createElement("a");
   a.href = url; a.target = "_blank"; a.rel = rel;
+  a.dataset.prefill = /google\.com\/travel\/flights|skyscanner\./.test(url) ? "true" : "false";
   const t = document.createElement("strong"); t.textContent = nom;
   const d = document.createElement("span"); d.textContent = detail;
   a.append(t, d, $("fleche").content.firstElementChild.cloneNode(true)); return a;
@@ -1206,6 +1215,10 @@ document.querySelectorAll(".arches button").forEach(b => {
   });
 });
 $("comparerBillets").addEventListener("click", () => $("ouvrirCalcul").click());
+document.querySelectorAll("[data-ouvrir-calcul]").forEach(b => b.addEventListener("click", () => {
+  $("ouvrirCalcul").click();
+  $("vraiPrix").querySelector("h2").focus({preventScroll: true});
+}));
 
 // « &calcul=1 » dans l'adresse ouvre directement le calcul du vrai prix.
 if (demande.get("calcul") === "1") $("ouvrirCalcul").click();
@@ -1289,9 +1302,9 @@ $("recherche").addEventListener("submit", e => {
     $("titreComparer").textContent = t("Comparer les prix");
     $("noteComparer").textContent = t("Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.");
     $("comparateurs").replaceChildren(
-      ...affilie,
+      carte("Google Flights", detailGoogle, url.google),
       ...(AVEC_SKYSCANNER ? [carte("Skyscanner", t("Recherche déjà remplie"), url.sky)] : []),
-      carte("Google Flights", detailGoogle, url.google)
+      ...affilie
     );
     $("codeDe").textContent = de.iata; $("nomDe").textContent = de.nom;
     $("codeVers").textContent = vers.iata; $("nomVers").textContent = vers.nom;
@@ -1305,6 +1318,7 @@ $("recherche").addEventListener("submit", e => {
   preparerOffres(JSON.stringify([vols.map(v => v.de.iata + v.vers.iata + v.date), ar ? retour : "", n, ages]), n + ages.length, ar ? 2 : vols.length);
   $("copier").textContent = t("Copier mon trajet");
   const trajets = md ? vols : ar ? allerRetour(de, vers, aller, retour) : [vols[0]];
+  $("compagnies").open = false;
   $("listeCompagnies").replaceChildren(...COMPAGNIES.map(c => rangee(c, trajets, md ? MULTI : ar ? ALLER_RETOUR : ALLER_SIMPLE, n, ages.length)));
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
   $("resultats").scrollIntoView({behavior: calme ? "auto" : "smooth"});
