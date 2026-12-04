@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/en/"},
 {"@type":"ListItem","position":2,"name":"Preparing for Umrah","item":"https://capasfar.com/en/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=cdab9237">
+<link rel="stylesheet" href="../guide.css?v=5da3aa27">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,6 +38,7 @@
   })();
 </script>
 <script src="../omra-liste.js" defer></script>
+<script src="../omra-hotels.js" defer></script>
 <script src="../omra-budget.js" defer></script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
 </head>
@@ -192,6 +193,26 @@
       <li>wheelchair access, for older travellers;</li>
       <li>meals on site or nearby, and whether there is a shuttle.</li>
     </ul>
+    <h3>Compare hotels</h3>
+    <p>Choose the city, your dates and the number of people: each site opens already filled in. Compare the total price, taxes included, and the walking distance before booking.</p>
+    <form class="omra-hotel" id="hotels">
+      <label class="omra-depart"><span>City</span>
+        <select name="ville"><option value="mecque">Makkah</option><option value="medine">Madinah</option></select>
+      </label>
+      <label class="omra-depart"><span>Check-in</span><input type="date" name="arrivee"></label>
+      <label class="omra-depart"><span>Check-out</span><input type="date" name="depart"></label>
+      <label class="omra-depart petit"><span>Adults</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="omra-depart petit"><span>Rooms</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <p class="alerte-dates" role="alert" hidden>The check-out date must come after the check-in date.</p>
+      <div class="liens-hotels">
+        <span>Open the search on:</span>
+        <a data-site="booking" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>
+        <a data-site="agoda" href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer">Agoda</a>
+        <a data-site="trip" href="https://www.trip.com/hotels/" target="_blank" rel="noopener noreferrer">Trip.com</a>
+      </div>
+      <p class="carte-hotels"><a data-site="carte" href="https://www.google.com/maps/search/?api=1&amp;query=hotels+near+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">See hotels around the mosque on Google Maps</a></p>
+    </form>
+    <p class="source">Plain links: CapAsfar earns no commission on these sites and sells no rooms. With an Umrah visa, accommodation is part of the package bought on Nusuk.</p>
   </section>
 
   <section class="carte" id="sur-place">

@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/ar/"},
 {"@type":"ListItem","position":2,"name":"التحضير للعمرة","item":"https://capasfar.com/ar/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=cdab9237">
+<link rel="stylesheet" href="../guide.css?v=5da3aa27">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,6 +38,7 @@
   })();
 </script>
 <script src="../omra-liste.js" defer></script>
+<script src="../omra-hotels.js" defer></script>
 <script src="../omra-budget.js" defer></script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
 </head>
@@ -192,6 +193,26 @@
       <li>الولوج بالكرسي المتحرك، لكبار السن؛</li>
       <li>الوجبات في الفندق أو بالقرب منه، ووجود حافلة نقل.</li>
     </ul>
+    <h3>قارن الفنادق</h3>
+    <p>اختر المدينة وتواريخك وعدد الأشخاص: يُفتح كل موقع وقد مُلئت فيه البيانات. قارن السعر الإجمالي مع الضرائب، والمسافة مشياً، قبل الحجز.</p>
+    <form class="omra-hotel" id="hotels">
+      <label class="omra-depart"><span>المدينة</span>
+        <select name="ville"><option value="mecque">مكة المكرمة</option><option value="medine">المدينة المنورة</option></select>
+      </label>
+      <label class="omra-depart"><span>الوصول</span><input type="date" name="arrivee"></label>
+      <label class="omra-depart"><span>المغادرة</span><input type="date" name="depart"></label>
+      <label class="omra-depart petit"><span>البالغون</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="omra-depart petit"><span>الغرف</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <p class="alerte-dates" role="alert" hidden>يجب أن يأتي تاريخ المغادرة بعد تاريخ الوصول.</p>
+      <div class="liens-hotels">
+        <span>افتح البحث في:</span>
+        <a data-site="booking" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>
+        <a data-site="agoda" href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer">Agoda</a>
+        <a data-site="trip" href="https://www.trip.com/hotels/" target="_blank" rel="noopener noreferrer">Trip.com</a>
+      </div>
+      <p class="carte-hotels"><a data-site="carte" href="https://www.google.com/maps/search/?api=1&amp;query=hotels+near+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">اعرض الفنادق حول المسجد في خرائط Google</a></p>
+    </form>
+    <p class="source">روابط عادية: لا يتقاضى CapAsfar أي عمولة من هذه المواقع ولا يبيع غرفاً. مع تأشيرة العمرة، يكون السكن ضمن الباقة المشتراة على نسك.</p>
   </section>
 
   <section class="carte" id="sur-place">

@@ -196,3 +196,14 @@ table.zamzam td.source{min-width:11em}
   .ligne-budget{grid-template-columns:1fr 1fr}
   .ligne-budget label{grid-column:1/-1;font-weight:700}
 }
+.omra-hotel{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin-top:16px;padding:16px 18px;border:1.5px solid var(--bord);border-radius:16px;background:var(--ciel)}
+.omra-hotel .omra-depart select{min-width:170px}
+.omra-hotel input{padding:11px 12px;border:1.5px solid var(--bord);border-radius:12px;background:#fff;font:inherit;color:var(--texte)}
+.omra-hotel .petit input{width:90px}
+.alerte-dates{flex-basis:100%;margin:0;color:#a3261b;font-weight:700}
+.liens-hotels{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.liens-hotels span{font-weight:700;color:var(--nuit)}
+.liens-hotels a{padding:11px 18px;border-radius:15px;background:var(--soleil);color:var(--encre);font-weight:800;text-decoration:none}
+.liens-hotels a:hover{text-decoration:underline}
+.carte-hotels{flex-basis:100%;margin:0}
+@media(max-width:600px){.omra-hotel .omra-depart{flex:1 1 40%;min-width:0}.omra-hotel .omra-depart select,.omra-hotel input[type=date]{width:100%;min-width:0}.omra-hotel .petit input{width:100%}.liens-hotels a{flex:1 1 auto;text-align:center}}
