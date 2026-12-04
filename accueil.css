@@ -226,3 +226,19 @@ form.carte{margin-top:-64px;padding:clamp(20px,3vw,32px);border-color:#c7d7ed;bo
   .arches button:hover,.principal:hover svg{transform:none}
   [dir=rtl] .principal:hover svg{transform:scaleX(-1)}
 }
+
+/* Un exemple concret remplace la seconde explication du parcours. */
+.exemple-prix{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:36px;background:transparent;border:0;border-block:1px solid var(--bord);border-radius:0}
+.exemple-prix h2{max-width:24ch}
+.exemple-prix p{color:var(--gris);line-height:1.65;max-width:48ch}
+.exemple-prix button{min-height:48px;padding:12px 20px;border:1.5px solid var(--nuit);border-radius:10px;background:transparent;color:var(--nuit);font:inherit;font-weight:700;cursor:pointer}
+.exemple-prix button:hover{background:#fff}
+.exemple-tableau{min-width:0}
+.exemple-tableau table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.exemple-tableau caption{text-align:start;caption-side:top;color:var(--gris);font-size:.86rem;line-height:1.5;margin-bottom:14px}
+.exemple-tableau th,.exemple-tableau td{padding:12px 10px;border-bottom:1px solid var(--bord);text-align:end}
+.exemple-tableau th:first-child{text-align:start}
+.exemple-tableau thead th{font-size:.86rem;color:var(--nuit)}
+.exemple-tableau tbody th{font-weight:600}
+.exemple-tableau .total-exemple th,.exemple-tableau .total-exemple td{border-top:2px solid var(--nuit);border-bottom:0;color:var(--nuit);font-weight:800}
+@media(max-width:760px){.exemple-prix{grid-template-columns:minmax(0,1fr);padding:28px 0;gap:22px}.exemple-prix button{width:100%}.exemple-tableau th,.exemple-tableau td{padding:11px 6px}}

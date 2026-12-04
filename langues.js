@@ -11,6 +11,21 @@ const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
 const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
+  // Explication courte et exemple de comparaison fictif.
+
+  // Explication courte et exemple de comparaison fictif.
+
+  // Explication courte et exemple de comparaison fictif.
+  "Saisissez votre trajet une fois. Consultez les prix sur les sites proposés, puis notez vos offres ici, bagages et frais compris.": ["Enter your route once. Check prices on the suggested websites, then enter your offers here, including bags and fees.", "أدخل مسارك مرة واحدة. اطّلع على الأسعار في المواقع المقترحة، ثم أدخل عروضك هنا مع الأمتعة والرسوم."],
+  "Le prix affiché ne fait pas tout": ["The advertised fare is only part of the cost", "سعر التذكرة ليس التكلفة كاملة"],
+  "Dans cet exemple fictif, l’offre au billet le moins cher revient plus cher une fois les frais ajoutés.": ["In this fictional example, the offer with the cheaper ticket costs more once fees are added.", "في هذا المثال الافتراضي، يصبح العرض ذو التذكرة الأرخص أعلى تكلفة بعد إضافة الرسوم."],
+  "Exemple fictif : deux offres pour un même voyage, une personne, aller-retour.": ["Fictional example: two offers for the same return trip, for one person.", "مثال افتراضي: عرضان للرحلة نفسها، لشخص واحد ذهاباً وإياباً."],
+  "Dépense": ["Cost", "المصروف"],
+  "Offre A": ["Offer A", "العرض أ"],
+  "Offre B": ["Offer B", "العرض ب"],
+  "Billet": ["Ticket", "التذكرة"],
+  "Inclus": ["Included", "مشمول"],
+  "Total": ["Total", "المجموع"],
   // Navigation et accueil retravaillés.
   "Aller au contenu": ["Skip to content", "انتقل إلى المحتوى"],
   "Navigation principale": ["Main navigation", "التنقل الرئيسي"],

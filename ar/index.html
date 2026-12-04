@@ -341,7 +341,7 @@
   })();
 </script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=71bd8373">
+<link rel="stylesheet" href="/accueil.css?v=c397b02d">
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">انتقل إلى المحتوى</a>
@@ -354,7 +354,7 @@
   <div class="introduction">
     <div class="introduction-texte">
   <h1>السعر الحقيقي لرحلتك، مع احتساب الأمتعة والرسوم.</h1>
-  <p>فرنسا أو بلجيكا أو المغرب أو الجزائر أو تونس أو غيرها: أدخل رحلتك مرة واحدة، واطّلع على الأسعار في المواقع المقترحة، ثم سجّل عروضك هنا لمقارنة المجموع مع الأمتعة والرسوم.</p>
+  <p>أدخل مسارك مرة واحدة. اطّلع على الأسعار في المواقع المقترحة، ثم أدخل عروضك هنا مع الأمتعة والرسوم.</p>
   <p class="promesse">مجاني · بلا حساب · تحجز في الموقع الذي تختاره</p>
   <a class="pastille" href="omra">العمرة 2027: التأشيرة والرحلة والروضة وماء زمزم</a>
     </div>
@@ -500,24 +500,24 @@
     </div>
   </section>
 
-  <section class="carte methode" aria-labelledby="titreMethode">
+  <section class="carte exemple-prix" aria-labelledby="titreExemple">
     <div>
-      <h2 id="titreMethode">السعر الحقيقي في ثلاث خطوات</h2>
-      <ol class="pas">
-        <li><b>أدخل رحلتك</b><span>مرة واحدة لجميع المسافرين.</span></li>
-        <li><b>افتح مواقع الأسعار</b><span>مواقع المقارنة وشركات الطيران بنقرة واحدة.</span></li>
-        <li><b>قارن التكلفة الحقيقية</b><span>سجّل العروض التي رأيتها مع الأمتعة والرسوم.</span></li>
-      </ol>
-    </div>
-    <div class="recu">
-      <dl>
-        <div><dt>السعر المعروض</dt><dd></dd></div>
-        <div><dt>الأمتعة</dt><dd></dd></div>
-        <div><dt>المقاعد</dt><dd></dd></div>
-        <div><dt>رسوم أخرى</dt><dd></dd></div>
-        <div class="total"><dt>السعر الحقيقي</dt><dd></dd></div>
-      </dl>
+      <h2 id="titreExemple">سعر التذكرة ليس التكلفة كاملة</h2>
+      <p>في هذا المثال الافتراضي، يصبح العرض ذو التذكرة الأرخص أعلى تكلفة بعد إضافة الرسوم.</p>
       <button type="button" id="comparerBillets">قارن تذاكري</button>
+    </div>
+    <div class="exemple-tableau">
+      <table>
+        <caption>مثال افتراضي: عرضان للرحلة نفسها، لشخص واحد ذهاباً وإياباً.</caption>
+        <thead><tr><th scope="col">المصروف</th><th scope="col">العرض أ</th><th scope="col">العرض ب</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">التذكرة</th><td>120 €</td><td>150 €</td></tr>
+          <tr><th scope="row">الأمتعة</th><td>40 €</td><td>مشمول</td></tr>
+          <tr><th scope="row">المقاعد</th><td>10 €</td><td>مشمول</td></tr>
+          <tr><th scope="row">رسوم أخرى</th><td>0 €</td><td>0 €</td></tr>
+          <tr class="total-exemple"><th scope="row">المجموع</th><td>170 €</td><td>150 €</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -566,7 +566,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=a7a787dd"></script>
+<script src="../langues.js?v=1a8cbd33"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();

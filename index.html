@@ -353,7 +353,7 @@
   })();
 </script>
 <script src="consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=71bd8373">
+<link rel="stylesheet" href="/accueil.css?v=c397b02d">
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">Aller au contenu</a>
@@ -366,7 +366,7 @@
   <div class="introduction">
     <div class="introduction-texte">
   <h1>Le vrai prix de votre vol, bagages et frais compris.</h1>
-  <p>France, Belgique, Maroc, Algérie, Tunisie ou ailleurs&nbsp;: saisissez votre trajet une fois, consultez les prix sur les sites proposés, puis notez vos offres ici pour comparer le total avec les bagages et les frais.</p>
+  <p>Saisissez votre trajet une fois. Consultez les prix sur les sites proposés, puis notez vos offres ici, bagages et frais compris.</p>
   <p class="promesse">Gratuit · Sans compte · Vous réservez sur le site choisi</p>
   <a class="pastille" href="omra">Omra 2027&nbsp;: visa, vol, Rawdah, eau de Zamzam</a>
     </div>
@@ -512,24 +512,24 @@
     </div>
   </section>
 
-  <section class="carte methode" aria-labelledby="titreMethode">
+  <section class="carte exemple-prix" aria-labelledby="titreExemple">
     <div>
-      <h2 id="titreMethode">Le vrai prix, en trois étapes</h2>
-      <ol class="pas">
-        <li><b>Saisissez votre trajet</b><span>Une seule fois, pour tous les voyageurs.</span></li>
-        <li><b>Ouvrez les sites de prix</b><span>Comparateurs et compagnies, à un clic.</span></li>
-        <li><b>Comparez le coût réel</b><span>Notez les offres vues, avec bagages et frais.</span></li>
-      </ol>
-    </div>
-    <div class="recu">
-      <dl>
-        <div><dt>Prix affiché</dt><dd></dd></div>
-        <div><dt>Bagages</dt><dd></dd></div>
-        <div><dt>Sièges</dt><dd></dd></div>
-        <div><dt>Autres frais</dt><dd></dd></div>
-        <div class="total"><dt>Vrai prix</dt><dd></dd></div>
-      </dl>
+      <h2 id="titreExemple">Le prix affiché ne fait pas tout</h2>
+      <p>Dans cet exemple fictif, l’offre au billet le moins cher revient plus cher une fois les frais ajoutés.</p>
       <button type="button" id="comparerBillets">Comparer mes billets</button>
+    </div>
+    <div class="exemple-tableau">
+      <table>
+        <caption>Exemple fictif : deux offres pour un même voyage, une personne, aller-retour.</caption>
+        <thead><tr><th scope="col">Dépense</th><th scope="col">Offre A</th><th scope="col">Offre B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Billet</th><td>120 €</td><td>150 €</td></tr>
+          <tr><th scope="row">Bagages</th><td>40 €</td><td>Inclus</td></tr>
+          <tr><th scope="row">Sièges</th><td>10 €</td><td>Inclus</td></tr>
+          <tr><th scope="row">Autres frais</th><td>0 €</td><td>0 €</td></tr>
+          <tr class="total-exemple"><th scope="row">Total</th><td>170 €</td><td>150 €</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -578,7 +578,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=a7a787dd"></script>
+<script src="langues.js?v=1a8cbd33"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
