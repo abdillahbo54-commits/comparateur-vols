@@ -28,6 +28,8 @@ const TRADUCTIONS = {
   "CapAsfar : quel vol coûte vraiment le moins cher ? Bagages, sièges et frais compris.": ["CapAsfar: which flight really costs the least? Bags, seats and fees included.", "CapAsfar: أي رحلة هي الأرخص فعلاً؟ مع الأمتعة والمقاعد والرسوم."],
   "CapAsfar · Préparer et comparer vos vols": ["CapAsfar · Plan and compare your flights", "CapAsfar · حضّر رحلاتك وقارنها"],
   "CapAsfar : préparez votre trajet une fois, ouvrez les sites de prix, puis comparez le coût réel, bagages et frais compris.": ["CapAsfar: enter your trip once, open the price sites, then compare the real cost, bags and fees included.", "CapAsfar: أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن التكلفة الحقيقية مع الأمتعة والرسوم."],
+  "Le vrai prix de votre vol, bagages et frais compris.": ["The real price of your flight, bags and fees included.", "السعر الحقيقي لرحلتك، مع احتساب الأمتعة والرسوم."],
+  "Maroc, Algérie, Tunisie ou ailleurs : saisissez votre trajet une fois et comparez les sites de prix.": ["Morocco, Algeria, Tunisia or beyond: enter your trip once and compare the price sites.", "المغرب أو الجزائر أو تونس أو غيرها: أدخل رحلتك مرة واحدة وقارن مواقع الأسعار."],
   "Quel vol coûte vraiment le moins cher ?": ["Which flight really costs the least?", "أي رحلة هي الأرخص فعلاً؟"],
   "Saisissez votre trajet une fois, ouvrez les sites de prix, puis comparez, bagages et frais compris.": ["Enter your trip once, open the price sites, then compare, bags and fees included.", "أدخل رحلتك مرة واحدة، افتح مواقع الأسعار، ثم قارن مع احتساب الأمتعة والرسوم."],
   "Départ": ["From", "المغادرة"],
