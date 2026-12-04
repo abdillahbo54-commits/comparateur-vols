@@ -468,7 +468,7 @@
 <nav class="infos" aria-label="معلومات"><a href="about">من نحن</a><a href="contact">اتصل بنا</a><a href="legal-notice">الإشعار القانوني</a><a href="privacy">الخصوصية</a></nav>
 
 <footer id="mention">
-  لا يبيع CapAsfar أي تذاكر. بموافقتك، يحمّل الموقع برنامجاً نصياً من Travelpayouts: قد تكون بعض الروابط والعروض تابعة وتدرّ عمولة على CapAsfar. الحجز والدفع يتمان في الموقع الذي تختاره.
+  زر Aviasales الذي يظهر بعد البحث رابط شريك: قد يدرّ عمولة على CapAsfar. بموافقتك، يحمّل الموقع أيضاً برنامجاً نصياً من Travelpayouts قد يضيف روابط تابعة أخرى وعروضاً. لا يبيع CapAsfar أي تذاكر: الحجز والدفع يتمان في الموقع الذي تختاره.
 </footer>
 </div>
 
@@ -495,7 +495,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=72af30c2"></script>
+<script src="../langues.js?v=51e015e8"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
@@ -564,8 +564,11 @@ const COMPAGNIES = [
   ["Emirates",["EK"],"https://www.emirates.com/"],["Qatar Airways",["QR"],"https://www.qatarairways.com/"]
 ];
 // Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
-// Vide : pas de carte Aviasales. Rempli : la carte Aviasales remplace Skyscanner.
-const LIEN_AFFILIE = "";
+// Vide : pas de carte Aviasales.
+const LIEN_AFFILIE = "https://aviasales.tpx.lv/9b84v4qj";
+// Bouton Skyscanner retiré le 4 décembre 2026, dans l'attente de leur réponse commerciale.
+// true : il revient à côté d'Aviasales (remettre aussi sa phrase sur les pages Confidentialité).
+const AVEC_SKYSCANNER = false;
 const $ = id => document.getElementById(id);
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
@@ -903,7 +906,7 @@ function ligneVol(v, i, n, ages){
   texte.append(codes, detail);
   liens.className = "vol-liens";
   const url = adresses(v.de, v.vers, v.date, "", n, ages);
-  const boutons = LIEN_AFFILIE ? [["Google Flights", url.google]] : [["Skyscanner", url.sky], ["Google Flights", url.google]];
+  const boutons = [...(AVEC_SKYSCANNER ? [["Skyscanner", url.sky]] : []), ["Google Flights", url.google]];
   boutons.forEach(([nom, adresse]) => {
     const a = document.createElement("a");
     a.href = adresse; a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -1123,7 +1126,7 @@ $("recherche").addEventListener("submit", e => {
   const enfants = ages.length ? t(ages.length > 1 ? "enfants : {ages} ans" : "enfant : {ages} ans", {ages: ages.join(", ")}) : "";
   const voyageurs = adultes + (enfants ? " · " + enfants : "");
   const {de, vers, date: aller} = vols[0];
-  const affilie = LIEN_AFFILIE ? [carte("Aviasales", t("Lien affilié · copiez votre trajet, puis saisissez-le"), LIEN_AFFILIE, "sponsored noopener")] : [];
+  const affilie = LIEN_AFFILIE ? [carte("Aviasales", t("Lien partenaire · site en anglais, trajet à saisir"), LIEN_AFFILIE, "sponsored noopener")] : [];
   $("billet").hidden = md;
   $("volParVol").hidden = !md;
 
@@ -1132,7 +1135,7 @@ $("recherche").addEventListener("submit", e => {
     $("parcours").replaceChildren(...vols.map((v, i) => ligneVol(v, i, n, ages)));
     $("titreComparer").textContent = t("Tous vos vols en une seule recherche");
     $("noteComparer").textContent = t("Google Flights s'ouvre avec tous vos vols déjà remplis. Les prix s'y affichent.");
-    $("comparateurs").replaceChildren(...affilie, carte("Google Flights", t("Billet unique, tous les vols préremplis"), lienGoogle(vols, MULTI, n, ages.length)));
+    $("comparateurs").replaceChildren(carte("Google Flights", t("Billet unique, tous les vols préremplis"), lienGoogle(vols, MULTI, n, ages.length)), ...affilie);
     $("resume").textContent = vols.map((v, i) => t("Vol {n} : {de} {fleche} {vers} le {date}", {n: i + 1, de: `${v.de.nom} (${v.de.iata})`, fleche: FLECHE, vers: `${v.vers.nom} (${v.vers.iata})`, date: jour(v.date)})).join(" · ") + " · " + voyageurs;
   } else {
     const url = adresses(de, vers, aller, ar ? retour : "", n, ages);
@@ -1142,7 +1145,8 @@ $("recherche").addEventListener("submit", e => {
     $("titreComparer").textContent = t("Comparer les prix");
     $("noteComparer").textContent = t("Chaque bouton ouvre un nouvel onglet. Les prix s'affichent sur le site ouvert.");
     $("comparateurs").replaceChildren(
-      ...(affilie.length ? affilie : [carte("Skyscanner", t("Recherche déjà remplie"), url.sky)]),
+      ...affilie,
+      ...(AVEC_SKYSCANNER ? [carte("Skyscanner", t("Recherche déjà remplie"), url.sky)] : []),
       carte("Google Flights", detailGoogle, url.google)
     );
     $("codeDe").textContent = de.iata; $("nomDe").textContent = de.nom;
