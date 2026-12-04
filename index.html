@@ -114,7 +114,8 @@
   .etape{border-top:1px solid var(--bord);padding-top:14px}
   .etape .tete{margin-bottom:10px}
   .etape .tete b{color:var(--nuit)}
-  .etape-champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 200px;gap:14px}
+  .etape-champs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 180px;gap:14px}
+  @media(max-width:860px){.etape-champs{grid-template-columns:repeat(2,minmax(0,1fr))}.etape-champs .champ:last-child{grid-column:1/-1}}
   .etape-champs .champ,.offre-champs .champ{display:grid;gap:6px;align-content:start;font-weight:700;font-size:.88rem;color:var(--nuit)}
   #ajouter,#ajouterOffre{justify-self:start;padding:10px 18px;border:1.5px dashed var(--bleu);border-radius:999px;background:none;color:var(--bleu);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
   #ajouter:hover,#ajouterOffre:hover{background:var(--ciel)}
@@ -156,7 +157,9 @@
   .principal:active{transform:translateY(0)}
   .principal svg{width:22px;height:22px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
   .principal:hover svg{transform:translateX(5px)}
-  #erreur{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fdecea;color:#9c1c15;font-weight:600}
+  #erreur{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:#fdecea;color:#9c1c15;font-size:.9rem;font-weight:600;line-height:1.35}
+  .champ input[aria-invalid=true],.champ select[aria-invalid=true]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
+  .etape-champs .champ label,.ages .champ label{display:grid;gap:6px;margin:0}
 
   #resultats,#compagnies{scroll-margin-top:16px}
   #resultats{min-width:0}
@@ -229,12 +232,16 @@
   }
   @media(min-width:861px){
     .grille{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .grille.multi #blocAller,.grille:not(.multi):has(#blocRetour[hidden]) #blocAller{grid-column:span 2}
-    .grille:has(#ages[hidden]) .principal{grid-column:span 2;align-self:end;margin-top:0}
+    /* Chaque ville prend la moitié de la ligne : « Paris Charles de Gaulle (CDG) » y tient en entier. */
+    .grille>.ville{grid-column:span 2}
+    .grille:not(.multi):has(#blocRetour[hidden]) #blocAller{grid-column:span 2}
+    .grille.multi{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 180px}
+    .grille.multi>.ville,.grille.multi #blocAller{grid-column:auto}
   }
   @media(max-width:820px){
     .offre-champs{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
+  @media(max-width:640px){.grille>.ville{grid-column:1/-1}}
   @media(max-width:600px){
     .rangees,.etape-champs{grid-template-columns:minmax(0,1fr)}
     .grille{gap:12px}
@@ -506,9 +513,9 @@
 <template id="modeleEtape"><div class="etape" role="group">
   <div class="tete"><b></b><button type="button" class="retirer">Retirer ce vol</button></div>
   <div class="etape-champs">
-    <label class="champ">Départ<input class="e-de" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label>
-    <label class="champ">Destination<input class="e-vers" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label>
-    <label class="champ">Date<input class="e-date" type="date"></label>
+    <div class="champ"><label>Départ<input class="e-de" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label></div>
+    <div class="champ"><label>Destination<input class="e-vers" data-ville role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions" autocomplete="off"></label></div>
+    <div class="champ"><label>Date<input class="e-date" type="date"></label></div>
   </div>
 </div></template>
 <template id="modeleOffre"><div class="offre" role="group">
@@ -635,7 +642,7 @@ function ajouterVol(v = {}){
   const date = el.querySelector(".e-date");
   date.min = aujourdhui;
   date.value = v.date >= aujourdhui ? v.date : "";
-  el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroter(); });
+  el.querySelector(".retirer").addEventListener("click", () => { effacerErreur(); el.remove(); numeroter(); });
   $("etapes").append(el);
   numeroter();
 }
@@ -825,13 +832,15 @@ function majPassagers(){
     const [valeur, min, max] = b.dataset.qui === "adultes" ? [adultes, 1, MAX_ADULTES] : [agesEnfants.length, 0, MAX_ENFANTS];
     b.disabled = b.dataset.pas === "-1" ? valeur <= min : valeur >= max;
   });
+  if ($("ages").contains($("erreur"))) effacerErreur();
   $("ages").replaceChildren(...agesEnfants.map((age, i) => {
-    const bloc = document.createElement("label"), choixAge = document.createElement("select");
+    const bloc = document.createElement("div"), etiquette = document.createElement("label"), choixAge = document.createElement("select");
     bloc.className = "champ";
     choixAge.append(new Option(t("Choisir"), ""), ...Array.from({length: 10}, (_, k) => new Option(t("{n} ans", {n: k + 2}), k + 2)));
     choixAge.value = age;
     choixAge.addEventListener("change", () => agesEnfants[i] = choixAge.value);
-    bloc.append(t("Âge de l'enfant {n}", {n: i + 1}), choixAge);
+    etiquette.append(t("Âge de l'enfant {n}", {n: i + 1}), choixAge);
+    bloc.append(etiquette);
     return bloc;
   }));
   $("ages").hidden = !agesEnfants.length;
@@ -1130,26 +1139,56 @@ $("comparerBillets").addEventListener("click", () => $("ouvrirCalcul").click());
 // « &calcul=1 » dans l'adresse ouvre directement le calcul du vrai prix.
 if (demande.get("calcul") === "1") $("ouvrirCalcul").click();
 
+// Un seul message, placé sous le champ fautif, qui reçoit le curseur.
+const erreur = $("erreur");
+let fautif = null, decritAvant = null;
+function effacerErreur(){
+  if (!fautif) return;
+  fautif.removeAttribute("aria-invalid");
+  if (decritAvant === null) fautif.removeAttribute("aria-describedby");
+  else fautif.setAttribute("aria-describedby", decritAvant);
+  fautif = null;
+  erreur.hidden = true;
+  erreur.textContent = "";
+  liste.before(erreur);
+}
+function signaler(champ, message){
+  fautif = champ;
+  decritAvant = champ.getAttribute("aria-describedby");
+  champ.setAttribute("aria-invalid", "true");
+  champ.setAttribute("aria-describedby", decritAvant ? decritAvant + " erreur" : "erreur");
+  champ.closest(".champ").append(erreur);
+  erreur.hidden = false;
+  erreur.textContent = message;
+  champ.focus();
+  erreur.scrollIntoView({block: "nearest"});
+}
+// Le message disparaît dès que le champ est corrigé, ou quand le formulaire change de forme.
+["input", "change"].forEach(nom => $("recherche").addEventListener(nom, e => { if (e.target === fautif || e.target.name === "type") effacerErreur(); }));
+$("inverser").addEventListener("click", effacerErreur);
+
 $("recherche").addEventListener("submit", e => {
   e.preventDefault();
+  effacerErreur();
   const ar = genre() === "ar", md = genre() === "md";
   const saisies = [{de: $("de").value, vers: $("vers").value, date: $("aller").value}, ...(md ? saisieVols() : [])];
   const vols = saisies.map(v => ({de: ville(v.de), vers: ville(v.vers), date: v.date}));
   const retour = $("retour").value;
   const ages = agesEnfants.map(Number);
-  let message = "";
+  let message = "", champ = null;
   vols.some((v, i) => {
+    const [de, vers, date] = i ? [".e-de", ".e-vers", ".e-date"].map(c => $("etapes").children[i - 1].querySelector(c)) : [$("de"), $("vers"), $("aller")];
     let m = "";
-    if (!v.de || !v.vers) m = t("Choisissez une ville dans la liste ou tapez son code à 3 lettres.");
-    else if (v.de.iata === v.vers.iata) m = t("Le départ et la destination sont identiques.");
-    else if (!v.date || v.date < aujourdhui) m = t(md ? "Choisissez une date à venir." : "Choisissez une date aller à venir.");
-    else if (i && v.date < vols[i - 1].date) m = t("La date doit suivre celle du vol précédent.");
+    if (!v.de || !v.vers) { m = t("Choisissez une ville dans la liste ou tapez son code à 3 lettres."); champ = v.de ? vers : de; }
+    else if (v.de.iata === v.vers.iata) { m = t("Le départ et la destination sont identiques."); champ = vers; }
+    else if (!v.date || v.date < aujourdhui) { m = t(md ? "Choisissez une date à venir." : "Choisissez une date aller à venir."); champ = date; }
+    else if (i && v.date < vols[i - 1].date) { m = t("La date doit suivre celle du vol précédent."); champ = date; }
     if (m) message = md ? t("Vol {n} : {message}", {n: i + 1, message: m[0].toLowerCase() + m.slice(1)}) : m;
     return m;
   });
-  if (!message && ar && (!retour || retour < vols[0].date)) message = t("La date retour doit suivre la date aller.");
-  if (!message && agesEnfants.includes("")) message = t("Choisissez l'âge de chaque enfant.");
-  $("erreur").textContent = message; $("erreur").hidden = !message;
+  if (!message && ar && (!retour || retour < vols[0].date)) { message = t("La date retour doit suivre la date aller."); champ = $("retour"); }
+  if (!message && agesEnfants.includes("")) { message = t("Choisissez l'âge de chaque enfant."); champ = $("ages").querySelectorAll("select")[agesEnfants.indexOf("")]; }
+  if (message) signaler(champ, message);
   $("resultats").hidden = $("compagnies").hidden = !!message;
   // Le calcul ouvert sans recherche reste visible malgré une erreur de saisie.
   if (!message || trajetCourant) $("vraiPrix").hidden = !!message;
