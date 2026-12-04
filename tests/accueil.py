@@ -20,7 +20,8 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     byid = {a['id']:(t,a) for t,a in page.elements if 'id' in a}
     assert byid['compagnies'][0] == 'details'
     assert 'hidden' in byid['compagnies'][1] and 'open' not in byid['compagnies'][1]
-    assert text.index('id="vraiPrix"') < text.index('id="compagnies"')
+    # Choix du propriétaire (4 décembre 2026) : les 17 compagnies juste avant le comparateur d'offres.
+    assert text.index('id="compagniesSelection"') < text.index('id="compagnies"') < text.index('id="vraiPrix"')
     assert sum(t == 'h1' for t,_ in page.elements) == 1
     assert all(a.get('type') == 'button' for t,a in page.elements if 'data-ouvrir-calcul' in a)
     assert sum('data-ouvrir-calcul' in a for _,a in page.elements) == 3

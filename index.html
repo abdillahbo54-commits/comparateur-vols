@@ -366,7 +366,7 @@
   <div class="introduction">
     <div class="introduction-texte">
   <h1>Le vrai prix de votre vol, bagages et frais compris.</h1>
-  <p>Saisissez votre trajet une fois. Consultez les prix sur les sites proposés, puis notez vos offres ici, bagages et frais compris.</p>
+  <p>France, Belgique, Maroc, Algérie, Tunisie ou ailleurs&nbsp;: saisissez votre trajet une fois, consultez les prix sur les sites proposés, puis notez vos offres ici pour comparer le total avec les bagages et les frais.</p>
   <p class="promesse">Gratuit · Sans compte · Vous réservez sur le site choisi</p>
   <a class="pastille" href="omra">Omra 2027&nbsp;: visa, vol, Rawdah, eau de Zamzam</a>
     </div>
@@ -459,6 +459,13 @@
     <p class="guides-selection"><span>Guides associés :</span> <span id="sourcesSelection"></span></p>
   </section>
 
+  <details class="carte compagnies-detail" id="compagnies" hidden>
+    <summary>Explorer les 17 compagnies</summary>
+    <p class="note">Cette liste ne confirme pas la disponibilité d’un vol à vos dates.</p>
+    <p class="note">«&nbsp;Vols préremplis&nbsp;» ouvre Google Flights sur votre trajet, limité à la compagnie&nbsp;: choisissez un vol, puis suivez le lien de réservation. Si rien ne s'affiche, la compagnie n'y propose pas ce trajet à ces dates. «&nbsp;Site officiel&nbsp;» ouvre l'accueil, où le trajet est à saisir.</p>
+    <div class="rangees" id="listeCompagnies"></div>
+  </details>
+
   <section class="carte" id="vraiPrix" hidden>
     <h2 tabindex="-1">Le moins cher, tout compris</h2>
     <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Pour les bagages et les sièges, notez le prix ou choisissez «&nbsp;inclus&nbsp;» ou «&nbsp;pas besoin&nbsp;»&nbsp;: tant qu'un frais reste «&nbsp;à vérifier&nbsp;», le total est provisoire. Ces montants sont enregistrés sur votre appareil.</p>
@@ -474,12 +481,6 @@
     <p id="verdict" role="status"></p>
   </section>
 
-  <details class="carte compagnies-detail" id="compagnies" hidden>
-    <summary>Explorer les 17 compagnies</summary>
-    <p class="note">Cette liste ne confirme pas la disponibilité d’un vol à vos dates.</p>
-    <p class="note">«&nbsp;Vols préremplis&nbsp;» ouvre Google Flights sur votre trajet, limité à la compagnie&nbsp;: choisissez un vol, puis suivez le lien de réservation. Si rien ne s'affiche, la compagnie n'y propose pas ce trajet à ces dates. «&nbsp;Site officiel&nbsp;» ouvre l'accueil, où le trajet est à saisir.</p>
-    <div class="rangees" id="listeCompagnies"></div>
-  </details>
 
   <section class="omra-une" aria-labelledby="titreOmra">
     <a class="omra-image" href="omra"><img src="/assets/omra-guide.webp" width="960" height="640" loading="lazy" decoding="async" alt="Préparer sa Omra : illustration de la Kaaba"></a>
