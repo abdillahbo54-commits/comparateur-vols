@@ -182,3 +182,4 @@ table.zamzam td.source{min-width:11em}
 .liste-vols .src{display:block;font-size:.85rem;color:var(--gris)}
 .liste-vols .prix{display:inline-block;padding:8px 14px;border-radius:12px;background:var(--soleil);color:var(--encre);font-weight:800;text-decoration:none}
 .liste-vols .prix:hover{text-decoration:underline}
+.guides-ville{margin-top:16px;font-weight:600}
