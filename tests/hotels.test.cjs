@@ -78,16 +78,66 @@ test('preferences reach Booking only and are announced', () => {
   assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2');
   assert.match(fixture({annulation:true}).status.textContent, /sans dates, vérifiez/);
 });
-test('the distance preference reaches Booking and Trip.com, never Agoda', () => {
-  const plain = fixture(), near = fixture({proche:true}), all = fixture({annulation:true,petitdej:true,proche:true,ville:'medine'});
-  assert.equal(new URL(near.links.booking.href).searchParams.get('nflt'), 'distance=1000');
-  assert.equal(new URL(all.links.booking.href).searchParams.get('nflt'), 'fc=2;mealplan=1;distance=1000');
-  for (const k of ['agoda','carte']) assert.equal(near.links[k].href, plain.links[k].href);
-  const filtre = f => new URL(f.links.trip.href).searchParams.get('listFilters');
-  assert.equal(filtre(plain), null);
-  assert.match(filtre(near), /Masjid al-Haram~6780027~1,14~1\*14\*1\.0$/);
-  assert.match(filtre(all), /Al Masjid-e-Nabawi~6786502~1,14~1\*14\*1\.0$/);
-  assert.match(near.status.textContent, /aussi ajoutée au lien Trip\.com/);
+test('proximity uses the verified mosque landmarks rather than the city centre', () => {
+  for (const [ville, bookingId, agodaId, tripPlace] of [
+    ['medine', '19036', '135486', 'Al Masjid-e-Nabawi'],
+    ['mecque', '21157', '128886', 'Masjid al-Haram'],
+  ]) {
+    const plain = fixture({ville}), near = fixture({ville, proche:true});
+    const b = new URL(near.links.booking.href).searchParams;
+    assert.equal(b.get('dest_type'), 'landmark');
+    assert.equal(b.get('dest_id'), bookingId);
+    assert.equal(b.get('nflt'), 'distance=1000');
+    assert.notEqual(b.get('ss'), new URL(plain.links.booking.href).searchParams.get('ss'));
+    const a = new URL(near.links.agoda.href).searchParams;
+    assert.equal(a.get('poi'), agodaId);
+    assert.equal(a.has('city'), false);
+    for (const key of ['radius', 'distance', 'nflt']) assert.equal(a.has(key), false);
+    assert.equal(near.links.carte.href, plain.links.carte.href);
+    assert.equal(new URL(plain.links.trip.href).searchParams.has('listFilters'), false);
+    assert.ok(new URL(near.links.trip.href).searchParams.get('listFilters').includes(tripPlace));
+    assert.match(near.status.textContent, /sans rayon de 1 km garanti/);
+    assert.doesNotMatch(near.status.textContent, /Préférences ajoutées/);
+  }
+});
+
+test('proximity preserves stay and counts and combines Booking cancellation and breakfast filters', () => {
+  const f = fixture({ville:'medine', proche:true, annulation:true, petitdej:true, arrivee:'2027-02-10', depart:'2027-02-17', adultes:'4', chambres:'2'});
+  const b = new URL(f.links.booking.href).searchParams;
+  assert.equal(b.get('nflt'), 'fc=2;mealplan=1;distance=1000');
+  assert.equal(b.get('checkin'), '2027-02-10');
+  assert.equal(b.get('checkout'), '2027-02-17');
+  assert.equal(b.get('group_adults'), '4');
+  assert.equal(b.get('no_rooms'), '2');
+  const a = new URL(f.links.agoda.href).searchParams;
+  assert.equal(a.get('poi'), '135486');
+  assert.equal(a.get('checkIn'), '2027-02-10');
+  assert.equal(a.get('los'), '7');
+  assert.equal(a.get('adults'), '4');
+  assert.equal(a.get('rooms'), '2');
+  assert.match(new URL(f.links.trip.href).searchParams.get('listFilters'), /Al Masjid-e-Nabawi~6786502~1,14~1\*14\*1\.0$/);
+});
+
+test('changing city and clearing proximity cannot retain the previous mosque or radius', () => {
+  const f = fixture({ville:'medine', proche:true});
+  f.fields.ville.value = 'mecque'; f.change();
+  assert.equal(new URL(f.links.booking.href).searchParams.get('dest_id'), '21157');
+  assert.equal(new URL(f.links.agoda.href).searchParams.get('poi'), '128886');
+  f.fields.proche.checked = false; f.change();
+  const b = new URL(f.links.booking.href).searchParams, a = new URL(f.links.agoda.href).searchParams;
+  assert.equal(b.get('ss'), 'Makkah, Saudi Arabia');
+  assert.equal(b.has('dest_id'), false); assert.equal(b.has('dest_type'), false); assert.equal(b.has('nflt'), false);
+  assert.equal(a.get('city'), '78591'); assert.equal(a.has('poi'), false);
+  assert.equal(new URL(f.links.trip.href).searchParams.has('listFilters'), false);
+  assert.doesNotMatch(f.status.textContent, /Proximité/);
+});
+
+test('proximity limits are localised and the map stays available when stay dates are invalid', () => {
+  assert.match(fixture({proche:true}, 'en').status.textContent, /without a guaranteed 1 km radius/);
+  assert.match(fixture({proche:true}, 'ar').status.textContent, /دون ضمان نطاق 1 كم/);
+  const f = fixture({ville:'medine', proche:true, arrivee:'2027-02-10'});
+  blocked(f);
+  assert.match(new URL(f.links.carte.href).searchParams.get('query'), /Al-Masjid an-Nabawi/);
 });
 test('partial dates never silently downgrade a dated stay to city-only search', () => {
   for (const values of [{arrivee:'2027-02-10'}, {depart:'2027-02-17'}]) blocked(fixture(values));

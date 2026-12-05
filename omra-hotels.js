@@ -1,16 +1,20 @@
 // Liens sans commission, générés à partir de la saisie ; rien n'est enregistré.
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
 // Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
-// distance=1000 (moins de 1 km du centre) vérifié par le propriétaire le même jour : à La Mecque le centre est la Kaaba, à Médine la mosquée du Prophète.
+// Booking : destinations landmark 19036 et 21157 relevées dans le formulaire officiel le 5 décembre 2026.
+// Liens directs avec distance=1000 vérifiés : « Distance depuis » la mosquée, et non le centre-ville.
 // Trip.com (listFilters : lieu « mosquée sacrée » et rayon de 1 km) relevé et réappliqué par lien le 5 décembre 2026.
-// Agoda ne garde aucun filtre dans son adresse : rien ne lui est transmis.
+// Agoda : destinations poi 135486 et 128886 relevées et liens directs vérifiés le 5 décembre 2026.
+// Elles ciblent les mosquées ; aucun filtre de rayon strict de 1 km n'a été validé pour Agoda.
 (function () {
   const form = document.getElementById("hotels");
   if (!form) return;
   const VILLES = {
     mecque: {booking: "Makkah, Saudi Arabia", agoda: 78591, trip: 3744, carte: "hotels near Masjid al-Haram, Makkah",
+      bookingProche: {id: "21157", nom: "Masjid Al Haram, La Mecque, Province de La Mecque, Arabie Saoudite"}, agodaProche: "128886",
       tripProche: "50~50~6780027*50*21.423658~39.8253597~Masjid al-Haram~6780027~1,14~1*14*1.0"},
     medine: {booking: "Medina, Saudi Arabia", agoda: 23028, trip: 19744, carte: "hotels near Al-Masjid an-Nabawi, Medina",
+      bookingProche: {id: "19036", nom: "Mosquée Masjid al-Nabawi, Médine, Province de Médine, Arabie Saoudite"}, agodaProche: "135486",
       tripProche: "50~50~6786502*50*24.4674061~39.6110589~Al Masjid-e-Nabawi~6786502~1,14~1*14*1.0"},
   };
   const champ = n => form.elements[n];
@@ -21,8 +25,8 @@
   const recherches = [liens.booking, liens.agoda, liens.trip];
   const TEXTES = {
     fr: {
-      sansDates: "Sans dates : les liens recherchent uniquement la ville, les adultes et les chambres. Choisissez vos dates pour comparer un même séjour.",
-      pret: "Ville, dates, adultes et chambres ajoutés aux liens. Chaque site peut ajuster ses critères : vérifiez-les à l'ouverture. Les enfants ne sont pas inclus dans cette recherche.",
+      sansDates: "Sans dates : les liens recherchent uniquement la destination, les adultes et les chambres. Choisissez vos dates pour comparer un même séjour.",
+      pret: "Destination, dates, adultes et chambres ajoutés aux liens. Chaque site peut ajuster ses critères : vérifiez-les à l'ouverture. Les enfants ne sont pas inclus dans cette recherche.",
       bloque: "Les recherches d'hôtels sont en attente de correction. La carte reste disponible.",
       incomplet: "Renseignez l'arrivée et le départ, ou effacez les deux dates pour chercher sans dates.",
       date: "Choisissez deux dates valides et un départ après l'arrivée.",
@@ -30,13 +34,13 @@
       adultes: "Indiquez un nombre entier d'adultes entre 1 et 30.",
       chambres: "Indiquez un nombre entier de chambres entre 1 et 10.",
       ville: "Choisissez La Mecque ou Médine dans la liste.",
-      prefs: "Préférences ajoutées au lien Booking.com. Les autres critères se choisissent sur chaque site.",
-      prefsSansDates: "Préférences ajoutées au lien Booking.com : sans dates, vérifiez qu'elles sont bien cochées. Les autres critères se choisissent sur chaque site.",
-      distance: "La distance est aussi ajoutée au lien Trip.com.",
+      prefs: "Préférences ajoutées au lien Booking.com. Pour l'annulation et le petit-déjeuner, sélectionnez-les sur Agoda et Trip.com.",
+      prefsSansDates: "Préférences ajoutées au lien Booking.com : sans dates, vérifiez qu'elles sont bien cochées. Pour l'annulation et le petit-déjeuner, sélectionnez-les sur Agoda et Trip.com.",
+      distance: "Proximité : 1 km depuis la mosquée demandé à Booking.com et Trip.com ; recherche autour de la mosquée sur Agoda, sans rayon de 1 km garanti.",
     },
     en: {
-      sansDates: "No dates: links search by city, adults and rooms only. Choose dates to compare the same stay.",
-      pret: "City, dates, adults and rooms added to the links. Each site may adjust these criteria: check them when it opens. Children are not included in this search.",
+      sansDates: "No dates: links search by destination, adults and rooms only. Choose dates to compare the same stay.",
+      pret: "Destination, dates, adults and rooms added to the links. Each site may adjust these criteria: check them when it opens. Children are not included in this search.",
       bloque: "Hotel searches are waiting for a correction. The map is still available.",
       incomplet: "Enter both arrival and departure, or clear both dates to search without dates.",
       date: "Choose two valid dates, with departure after arrival.",
@@ -44,13 +48,13 @@
       adultes: "Enter a whole number of adults from 1 to 30.",
       chambres: "Enter a whole number of rooms from 1 to 10.",
       ville: "Choose Makkah or Medina from the list.",
-      prefs: "Preferences added to the Booking.com link. Choose other criteria on each site.",
-      prefsSansDates: "Preferences added to the Booking.com link: without dates, check that they are ticked. Choose other criteria on each site.",
-      distance: "The distance is also added to the Trip.com link.",
+      prefs: "Preferences added to the Booking.com link. Select cancellation and breakfast options on Agoda and Trip.com.",
+      prefsSansDates: "Preferences added to the Booking.com link: without dates, check that they are ticked. Select cancellation and breakfast options on Agoda and Trip.com.",
+      distance: "Nearby: 1 km from the mosque requested on Booking.com and Trip.com; Agoda searches around the mosque, without a guaranteed 1 km radius.",
     },
     ar: {
-      sansDates: "بدون تواريخ: تبحث الروابط حسب المدينة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
-      pret: "أُضيفت المدينة والتواريخ وعدد البالغين والغرف إلى الروابط. قد يغيّر كل موقع معايير البحث، لذا تحقّق منها عند فتحه. لا يشمل هذا البحث الأطفال.",
+      sansDates: "بدون تواريخ: تبحث الروابط حسب الوجهة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
+      pret: "أُضيفت الوجهة والتواريخ وعدد البالغين والغرف إلى الروابط. قد يغيّر كل موقع معايير البحث، لذا تحقّق منها عند فتحه. لا يشمل هذا البحث الأطفال.",
       bloque: "يرجى تصحيح البيانات لفتح البحث عن الفنادق. تبقى الخريطة متاحة.",
       incomplet: "أدخل تاريخ الوصول وتاريخ المغادرة، أو امسح التاريخين للبحث بدون تواريخ.",
       date: "اختر تاريخين صحيحين، على أن تكون المغادرة بعد الوصول.",
@@ -58,9 +62,9 @@
       adultes: "أدخل عددًا صحيحًا للبالغين بين 1 و30.",
       chambres: "أدخل عددًا صحيحًا للغرف بين 1 و10.",
       ville: "اختر مكة المكرمة أو المدينة المنورة من القائمة.",
-      prefs: "أُضيفت تفضيلاتك إلى رابط Booking.com. اختر المعايير الأخرى داخل كل موقع.",
-      prefsSansDates: "أُضيفت تفضيلاتك إلى رابط Booking.com: بدون تواريخ، تأكّد من أنها محددة. اختر المعايير الأخرى داخل كل موقع.",
-      distance: "أُضيفت المسافة أيضاً إلى رابط Trip.com.",
+      prefs: "أُضيفت تفضيلاتك إلى رابط Booking.com. اختر الإلغاء والفطور داخل Agoda وTrip.com.",
+      prefsSansDates: "أُضيفت تفضيلاتك إلى رابط Booking.com: بدون تواريخ، تأكّد من أنها محددة. اختر الإلغاء والفطور داخل Agoda وTrip.com.",
+      distance: "القرب: يُطلب نطاق 1 كم من المسجد في Booking.com وTrip.com؛ أما Agoda فيبحث حول المسجد دون ضمان نطاق 1 كم.",
     },
   };
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -115,10 +119,12 @@
     } else if (adultes === null) probleme = erreur([champ("adultes")], texte.adultes);
     else if (chambres === null) probleme = erreur([champ("chambres")], texte.chambres);
     if (alerte) { alerte.textContent = probleme; alerte.hidden = !probleme; }
-    // Booking reçoit les préférences ; Trip.com seulement la distance ; Agoda reste inchangé.
-    const filtres = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1", champ("proche")?.checked && "distance=1000"].filter(Boolean);
+    // Annulation/petit-déjeuner : Booking seulement. Proximité : lieu exact sur les trois sites,
+    // filtre de 1 km sur Booking et Trip.com ; aucune promesse de rayon sur Agoda.
+    const options = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1"].filter(Boolean);
     const proche = Boolean(champ("proche")?.checked);
-    const suite = filtres.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) + (proche ? " " + texte.distance : "") : "";
+    const filtres = [...options, proche && "distance=1000"].filter(Boolean);
+    const suite = (options.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) : "") + (proche ? " " + texte.distance : "");
     if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {
       if (etat?.id) a.setAttribute("aria-describedby", etat.id + (probleme && alerte?.id ? " " + alerte.id : ""));
@@ -137,12 +143,13 @@
     liens.carte.href = "https://www.google.com/maps/search/?" + new URLSearchParams({api: 1, query: (v || VILLES.mecque).carte});
     if (probleme) return;
 
-    const b = new URLSearchParams({ss: v.booking, group_adults: adultes, no_rooms: chambres, group_children: 0});
+    const b = new URLSearchParams({ss: proche ? v.bookingProche.nom : v.booking, group_adults: adultes, no_rooms: chambres, group_children: 0});
+    if (proche) { b.set("dest_type", "landmark"); b.set("dest_id", v.bookingProche.id); }
     if (arrivee) { b.set("checkin", arrivee); b.set("checkout", depart); }
     if (filtres.length) b.set("nflt", filtres.join(";"));
     liens.booking.href = "https://www.booking.com/searchresults.html?" + b;
 
-    const a = new URLSearchParams({city: v.agoda, adults: adultes, rooms: chambres, children: 0});
+    const a = new URLSearchParams({...(proche ? {poi: v.agodaProche} : {city: v.agoda}), adults: adultes, rooms: chambres, children: 0});
     if (arrivee) {
       a.set("checkIn", arrivee);
       a.set("los", Math.round((Date.parse(depart + "T00:00:00Z") - Date.parse(arrivee + "T00:00:00Z")) / 864e5));
