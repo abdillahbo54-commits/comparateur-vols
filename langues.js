@@ -18,6 +18,8 @@ const TRADUCTIONS = {
   "Écrivez un montant valide, par exemple 1250 ou 1250,50.": ["Enter a valid amount, for example 1250 or 1250.50.", "أدخل مبلغاً صالحاً، مثل 1250 أو 1250٫50."],
   "Montant trop élevé : réduisez les montants ou le taux de change.": ["Amount too large: reduce the amounts or the exchange rate.", "المبلغ كبير جداً: خفّض المبالغ أو سعر الصرف."],
   "Indiquez le prix affiché pour cette offre.": ["Enter the advertised price for this offer.", "أدخل السعر المعروض لهذا العرض."],
+  "Retour depuis Médine (facultatif)": ["Return from Medina (optional)", "العودة من المدينة المنورة (اختياري)"],
+  "Aller à Djeddah, retour de Médine, en recherche multi-destinations.": ["Fly to Jeddah, return from Medina, as a multi-city search.", "الذهاب إلى جدة والعودة من المدينة المنورة، ببحث متعدد الوجهات."],
   "Compagnies citées dans nos guides": ["Airlines mentioned in our guides", "شركات الطيران المذكورة في أدلتنا"],
   "Pour ce trajet, commencez par ces compagnies. Vérifiez les vols à vos dates : cette sélection issue de nos guides ne couvre pas toutes les compagnies.": ["For this route, start with these airlines. Check flights for your dates: this selection from our guides does not cover every airline.", "ابدأ بهذه الشركات لهذا المسار. تحقّق من الرحلات في تواريخك: هذا الاختيار مستند إلى أدلتنا ولا يشمل جميع الشركات."],
   "Guides associés :": ["Related guides:", "الأدلة ذات الصلة:"],

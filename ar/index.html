@@ -341,7 +341,7 @@
   })();
 </script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=910b0b7e">
+<link rel="stylesheet" href="/accueil.css?v=512d9221">
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">انتقل إلى المحتوى</a>
@@ -391,6 +391,8 @@
         <div id="etapes"></div>
         <button type="button" id="ajouter">أضف رحلة</button>
       </div>
+      <label class="option-medine" id="blocMedine" hidden><input type="checkbox" id="retourMedine">
+        <span><b>العودة من المدينة المنورة (اختياري)</b> <small>الذهاب إلى جدة والعودة من المدينة المنورة، ببحث متعدد الوجهات.</small></span></label>
       <div class="champ"><span class="titre-champ" id="titreAdultes">البالغون</span>
         <div class="compteur" role="group" aria-labelledby="titreAdultes"><button type="button" data-qui="adultes" data-pas="-1" aria-label="حذف بالغ">−</button><output id="nbAdultes">1</output><button type="button" data-qui="adultes" data-pas="1" aria-label="إضافة بالغ">+</button></div>
         <input type="hidden" id="adultes" value="1"></div>
@@ -577,7 +579,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=8a39d5c1"></script>
+<script src="../langues.js?v=20ff68ad"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
@@ -1280,6 +1282,45 @@ document.querySelectorAll("[data-ouvrir-calcul]").forEach(b => b.addEventListene
 
 // « &calcul=1 » dans l'adresse ouvre directement le calcul du vrai prix.
 if (demande.get("calcul") === "1") $("ouvrirCalcul").click();
+
+// Omra : repartir de Médine. Choix proposé quand la destination est Djeddah, jamais coché d'office.
+// Il réutilise les multi-destinations : un second vol Médine → ville de départ.
+const codeSaisi = champ => ville(champ.value)?.iata;
+function volMedine(){
+  const vols = $("etapes").children;
+  return genre() === "md" && vols.length === 1 && codeSaisi(vols[0].querySelector(".e-de")) === "MED" ? vols[0] : null;
+}
+function majMedine(){
+  const vol = volMedine();
+  $("blocMedine").hidden = codeSaisi($("vers")) !== "JED" || !(genre() === "ar" || vol);
+  $("retourMedine").checked = Boolean(vol);
+}
+$("retourMedine").addEventListener("change", e => {
+  effacerErreur();
+  if (e.target.checked) {
+    const medine = ville("MED"), date = $("retour").value;
+    $("etapes").replaceChildren();
+    ajouterVol({de: `${medine.nom} (${medine.iata})`, vers: $("de").value, date});
+    document.querySelector("[name=type][value=md]").click();
+  } else {
+    const date = volMedine()?.querySelector(".e-date").value;
+    if (date) $("retour").value = date;
+    $("etapes").replaceChildren();
+    document.querySelector("[name=type][value=ar]").click();
+  }
+  majMedine();
+});
+// Si la ville de départ change, le retour la suit (sauf si un autre retour a été saisi).
+let departAvant;
+$("de").addEventListener("focus", () => departAvant = codeSaisi($("de")));
+$("de").addEventListener("change", () => {
+  const arrivee = volMedine()?.querySelector(".e-vers");
+  if (arrivee && (!arrivee.value || codeSaisi(arrivee) === departAvant)) arrivee.value = $("de").value;
+  departAvant = codeSaisi($("de"));
+});
+// La case elle-même est exclue : son clic arrive avant son changement et serait annulé.
+["input", "change", "click"].forEach(nom => $("recherche").addEventListener(nom, e => { if (e.target !== $("retourMedine")) majMedine(); }));
+majMedine();
 
 // Un seul message, placé sous le champ fautif, qui reçoit le curseur.
 const erreur = $("erreur");

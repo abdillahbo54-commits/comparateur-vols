@@ -51,6 +51,11 @@ form.carte{margin-top:-64px;padding:clamp(20px,3vw,32px);border-color:#c7d7ed;bo
 .compteur button:disabled{opacity:.5}
 .tete button{min-height:32px;height:auto;padding-inline:6px}
 .grille>.principal{margin-top:10px;box-shadow:none;border-radius:10px}
+.grille>.option-medine{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0;min-height:52px;padding:10px 14px;border:1.5px solid #c7d7ed;border-radius:10px;background:#f5f9ff;cursor:pointer}
+.grille>.option-medine[hidden]{display:none}
+.option-medine input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--bleu)}
+.option-medine b{display:block;color:var(--nuit);font-size:.95rem}
+.option-medine small{display:block;color:var(--gris);font-size:.86rem;font-weight:400}
 .principal:hover{transform:none}
 .raccourci{margin:14px auto 0;min-height:44px;padding:10px 0;font-size:.91rem}
 .grille,.offre-champs,.etape-champs{gap:16px}
