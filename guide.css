@@ -243,6 +243,11 @@ table.zamzam td.source{min-width:11em}
 .liens-hotels a:hover{border-color:var(--bleu);text-decoration:underline}
 .liens-hotels a[aria-disabled=true]{color:var(--gris);border-style:dashed;background:var(--ciel);cursor:not-allowed}
 .carte-hotels{flex-basis:100%;margin:0}
+.omra-hotel>.prefs-hotel{flex:0 0 100%;border:1.5px solid var(--bord);border-radius:10px;background:#fff;padding:0 14px}
+.prefs-hotel summary{min-height:48px;padding-block:12px;cursor:pointer;font-weight:700;color:var(--nuit)}
+.prefs-hotel label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.omra-hotel .prefs-hotel input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--bleu)}
+.prefs-hotel p{margin:4px 0 0;padding-bottom:14px;color:var(--gris);font-size:.94rem}
 @media(max-width:600px){.omra-hotel .omra-depart{flex:1 1 40%;min-width:0}.omra-hotel .omra-depart select,.omra-hotel input[type=date]{width:100%;min-width:0}.omra-hotel .petit input{width:100%}.liens-hotels span{flex-basis:100%}.liens-hotels a{flex:1 1 40%;text-align:center}.raccourcis-outils{gap:4px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Les champs invalides restent identifiables sans masquer leur focus. */

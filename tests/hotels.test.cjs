@@ -18,6 +18,7 @@ function element(value = '') {
 }
 function fixture(values = {}, lang = 'fr') {
   const fields = Object.fromEntries(Object.entries({ville:'mecque', arrivee:'', depart:'', adultes:'2', chambres:'1', ...values}).map(([k,v]) => [k,element(v)]));
+  for (const n of ['annulation','petitdej']) fields[n] = Object.assign(element(), {checked: Boolean(values[n])});
   const links = Object.fromEntries(['booking','agoda','trip','carte'].map(k => [k, Object.assign(element(), {dataset:{site:k}})]));
   const alert = Object.assign(element(), {id:'erreurHotels'}), status = Object.assign(element(), {id:'etatHotels'});
   const form = Object.assign(element(), {
@@ -63,6 +64,19 @@ test('a complete stay passes the same dates and counts to every supported URL', 
   assert.equal(t.get('city'), '19744');
   assert.equal(t.get('checkin'), '2027-02-10');
   assert.equal(t.get('checkout'), '2027-02-17');
+});
+test('preferences reach Booking only and are announced', () => {
+  const stay = {arrivee:'2027-02-10',depart:'2027-02-17'};
+  const plain = fixture(stay), both = fixture({...stay,annulation:true,petitdej:true});
+  assert.equal(new URL(plain.links.booking.href).searchParams.has('nflt'), false);
+  assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2;mealplan=1');
+  for (const k of ['agoda','trip','carte']) assert.equal(both.links[k].href, plain.links[k].href);
+  assert.match(both.status.textContent, /Préférences ajoutées au lien Booking\.com\./);
+  assert.doesNotMatch(plain.status.textContent, /Préférences/);
+  both.fields.petitdej.checked = false;
+  both.change();
+  assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2');
+  assert.match(fixture({annulation:true}).status.textContent, /sans dates, vérifiez/);
 });
 test('partial dates never silently downgrade a dated stay to city-only search', () => {
   for (const values of [{arrivee:'2027-02-10'}, {depart:'2027-02-17'}]) blocked(fixture(values));

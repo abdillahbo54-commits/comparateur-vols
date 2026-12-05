@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/"},
 {"@type":"ListItem","position":2,"name":"Préparer sa Omra","item":"https://capasfar.com/omra"}]}
 </script>
-<link rel="stylesheet" href="guide.css?v=2456dcff">
+<link rel="stylesheet" href="guide.css?v=56c98b57">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,7 +38,7 @@
   })();
 </script>
 <script src="omra-liste.js?v=93dac0f6" defer></script>
-<script src="omra-hotels.js?v=d354538099" defer></script>
+<script src="omra-hotels.js?v=3c03e3ca23" defer></script>
 <script src="omra-budget.js?v=99b861126e" defer></script>
 <script src="consent.js?v=8b1a0f19" defer></script>
 </head>
@@ -205,6 +205,12 @@
       <label class="omra-depart petit"><span>Adultes</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
       <label class="omra-depart petit"><span>Chambres</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
       <p class="alerte-dates" id="erreurHotels" role="alert" hidden>La date de départ doit venir après la date d'arrivée.</p>
+      <details class="prefs-hotel">
+        <summary>Mes préférences (facultatif)</summary>
+        <label><input type="checkbox" name="annulation"> <span>Annulation gratuite</span></label>
+        <label><input type="checkbox" name="petitdej"> <span>Petit-déjeuner inclus</span></label>
+        <p>Appliquées à la recherche Booking.com. Sur Agoda et Trip.com, sélectionnez-les sur le site. Vérifiez les conditions de chaque offre avant de réserver.</p>
+      </details>
       <div class="liens-hotels">
         <span>Ouvrir la recherche sur :</span>
         <a data-site="booking" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>

@@ -26,7 +26,7 @@
 {"@type":"ListItem","position":1,"name":"CapAsfar","item":"https://capasfar.com/ar/"},
 {"@type":"ListItem","position":2,"name":"التحضير للعمرة","item":"https://capasfar.com/ar/omra"}]}
 </script>
-<link rel="stylesheet" href="../guide.css?v=2456dcff">
+<link rel="stylesheet" href="../guide.css?v=56c98b57">
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -38,7 +38,7 @@
   })();
 </script>
 <script src="../omra-liste.js?v=93dac0f6" defer></script>
-<script src="../omra-hotels.js?v=d354538099" defer></script>
+<script src="../omra-hotels.js?v=3c03e3ca23" defer></script>
 <script src="../omra-budget.js?v=99b861126e" defer></script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
 </head>
@@ -205,6 +205,12 @@
       <label class="omra-depart petit"><span>البالغون</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
       <label class="omra-depart petit"><span>الغرف</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
       <p class="alerte-dates" id="erreurHotels" role="alert" hidden>يجب أن يأتي تاريخ المغادرة بعد تاريخ الوصول.</p>
+      <details class="prefs-hotel">
+        <summary>تفضيلاتي (اختياري)</summary>
+        <label><input type="checkbox" name="annulation"> <span>إلغاء مجاني</span></label>
+        <label><input type="checkbox" name="petitdej"> <span>الفطور مشمول</span></label>
+        <p>تُطبَّق على البحث في Booking.com. في Agoda وTrip.com اخترها داخل الموقع. تحقّق من شروط كل عرض قبل الحجز.</p>
+      </details>
       <div class="liens-hotels">
         <span>افتح البحث في:</span>
         <a data-site="booking" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer">Booking.com</a>

@@ -1,5 +1,6 @@
 // Liens sans commission, générés à partir de la saisie ; rien n'est enregistré.
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
+// Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
 (function () {
   const form = document.getElementById("hotels");
   if (!form) return;
@@ -24,6 +25,8 @@
       adultes: "Indiquez un nombre entier d'adultes entre 1 et 30.",
       chambres: "Indiquez un nombre entier de chambres entre 1 et 10.",
       ville: "Choisissez La Mecque ou Médine dans la liste.",
+      prefs: "Préférences ajoutées au lien Booking.com. Sur Agoda et Trip.com, sélectionnez-les sur le site.",
+      prefsSansDates: "Préférences ajoutées au lien Booking.com : sans dates, vérifiez qu'elles sont bien cochées. Sur Agoda et Trip.com, sélectionnez-les sur le site.",
     },
     en: {
       sansDates: "No dates: links search by city, adults and rooms only. Choose dates to compare the same stay.",
@@ -35,6 +38,8 @@
       adultes: "Enter a whole number of adults from 1 to 30.",
       chambres: "Enter a whole number of rooms from 1 to 10.",
       ville: "Choose Makkah or Medina from the list.",
+      prefs: "Preferences added to the Booking.com link. On Agoda and Trip.com, select them on the site.",
+      prefsSansDates: "Preferences added to the Booking.com link: without dates, check that they are ticked. On Agoda and Trip.com, select them on the site.",
     },
     ar: {
       sansDates: "بدون تواريخ: تبحث الروابط حسب المدينة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
@@ -46,6 +51,8 @@
       adultes: "أدخل عددًا صحيحًا للبالغين بين 1 و30.",
       chambres: "أدخل عددًا صحيحًا للغرف بين 1 و10.",
       ville: "اختر مكة المكرمة أو المدينة المنورة من القائمة.",
+      prefs: "أُضيفت تفضيلاتك إلى رابط Booking.com. في Agoda وTrip.com اخترها داخل الموقع.",
+      prefsSansDates: "أُضيفت تفضيلاتك إلى رابط Booking.com: بدون تواريخ، تأكّد من أنها محددة. في Agoda وTrip.com اخترها داخل الموقع.",
     },
   };
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -100,7 +107,10 @@
     } else if (adultes === null) probleme = erreur([champ("adultes")], texte.adultes);
     else if (chambres === null) probleme = erreur([champ("chambres")], texte.chambres);
     if (alerte) { alerte.textContent = probleme; alerte.hidden = !probleme; }
-    if (etat) etat.textContent = probleme ? texte.bloque : arrivee ? texte.pret : texte.sansDates;
+    // Seul Booking reçoit les préférences ; les autres liens restent inchangés.
+    const filtres = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1"].filter(Boolean);
+    const suite = filtres.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) : "";
+    if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {
       if (etat?.id) a.setAttribute("aria-describedby", etat.id + (probleme && alerte?.id ? " " + alerte.id : ""));
       if (probleme) {
@@ -120,6 +130,7 @@
 
     const b = new URLSearchParams({ss: v.booking, group_adults: adultes, no_rooms: chambres, group_children: 0});
     if (arrivee) { b.set("checkin", arrivee); b.set("checkout", depart); }
+    if (filtres.length) b.set("nflt", filtres.join(";"));
     liens.booking.href = "https://www.booking.com/searchresults.html?" + b;
 
     const a = new URLSearchParams({city: v.agoda, adults: adultes, rooms: chambres, children: 0});
