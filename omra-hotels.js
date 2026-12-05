@@ -6,6 +6,8 @@
 // Trip.com (listFilters : lieu « mosquée sacrée » et rayon de 1 km) relevé et réappliqué par lien le 5 décembre 2026.
 // Agoda : destinations poi 135486 et 128886 relevées et liens directs vérifiés le 5 décembre 2026.
 // Elles ciblent les mosquées ; aucun filtre de rayon strict de 1 km n'a été validé pour Agoda.
+// Annulation gratuite vérifiée par lien le 5 décembre 2026 : Agoda paymentOptions=49499,
+// Trip.com segment « 23~10*23*10 » de listFilters.
 (function () {
   const form = document.getElementById("hotels");
   if (!form) return;
@@ -34,8 +36,9 @@
       adultes: "Indiquez un nombre entier d'adultes entre 1 et 30.",
       chambres: "Indiquez un nombre entier de chambres entre 1 et 10.",
       ville: "Choisissez La Mecque ou Médine dans la liste.",
-      prefs: "Préférences ajoutées au lien Booking.com. Pour l'annulation et le petit-déjeuner, sélectionnez-les sur Agoda et Trip.com.",
-      prefsSansDates: "Préférences ajoutées au lien Booking.com : sans dates, vérifiez qu'elles sont bien cochées. Pour l'annulation et le petit-déjeuner, sélectionnez-les sur Agoda et Trip.com.",
+      annulation: "L'annulation gratuite est ajoutée aux liens Booking.com, Agoda et Trip.com.",
+      petitdej: "Le petit-déjeuner est ajouté au lien Booking.com : sélectionnez-le sur Agoda et Trip.com.",
+      verifier: "Sans dates, vérifiez que vos préférences sont bien cochées.",
       distance: "Proximité : 1 km depuis la mosquée demandé à Booking.com et Trip.com ; recherche autour de la mosquée sur Agoda, sans rayon de 1 km garanti.",
     },
     en: {
@@ -48,8 +51,9 @@
       adultes: "Enter a whole number of adults from 1 to 30.",
       chambres: "Enter a whole number of rooms from 1 to 10.",
       ville: "Choose Makkah or Medina from the list.",
-      prefs: "Preferences added to the Booking.com link. Select cancellation and breakfast options on Agoda and Trip.com.",
-      prefsSansDates: "Preferences added to the Booking.com link: without dates, check that they are ticked. Select cancellation and breakfast options on Agoda and Trip.com.",
+      annulation: "Free cancellation is added to the Booking.com, Agoda and Trip.com links.",
+      petitdej: "Breakfast is added to the Booking.com link: select it on Agoda and Trip.com.",
+      verifier: "Without dates, check that your preferences are ticked.",
       distance: "Nearby: 1 km from the mosque requested on Booking.com and Trip.com; Agoda searches around the mosque, without a guaranteed 1 km radius.",
     },
     ar: {
@@ -62,8 +66,9 @@
       adultes: "أدخل عددًا صحيحًا للبالغين بين 1 و30.",
       chambres: "أدخل عددًا صحيحًا للغرف بين 1 و10.",
       ville: "اختر مكة المكرمة أو المدينة المنورة من القائمة.",
-      prefs: "أُضيفت تفضيلاتك إلى رابط Booking.com. اختر الإلغاء والفطور داخل Agoda وTrip.com.",
-      prefsSansDates: "أُضيفت تفضيلاتك إلى رابط Booking.com: بدون تواريخ، تأكّد من أنها محددة. اختر الإلغاء والفطور داخل Agoda وTrip.com.",
+      annulation: "أُضيف الإلغاء المجاني إلى روابط Booking.com وAgoda وTrip.com.",
+      petitdej: "أُضيف الفطور إلى رابط Booking.com: اختره داخل Agoda وTrip.com.",
+      verifier: "بدون تواريخ، تأكّد من أن تفضيلاتك محددة.",
       distance: "القرب: يُطلب نطاق 1 كم من المسجد في Booking.com وTrip.com؛ أما Agoda فيبحث حول المسجد دون ضمان نطاق 1 كم.",
     },
   };
@@ -119,12 +124,14 @@
     } else if (adultes === null) probleme = erreur([champ("adultes")], texte.adultes);
     else if (chambres === null) probleme = erreur([champ("chambres")], texte.chambres);
     if (alerte) { alerte.textContent = probleme; alerte.hidden = !probleme; }
-    // Annulation/petit-déjeuner : Booking seulement. Proximité : lieu exact sur les trois sites,
-    // filtre de 1 km sur Booking et Trip.com ; aucune promesse de rayon sur Agoda.
-    const options = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1"].filter(Boolean);
+    // Annulation : les trois sites. Petit-déjeuner : Booking seulement. Proximité : lieu exact sur les
+    // trois sites, filtre de 1 km sur Booking et Trip.com ; aucune promesse de rayon sur Agoda.
+    const annulation = Boolean(champ("annulation")?.checked), petitdej = Boolean(champ("petitdej")?.checked);
     const proche = Boolean(champ("proche")?.checked);
-    const filtres = [...options, proche && "distance=1000"].filter(Boolean);
-    const suite = (options.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) : "") + (proche ? " " + texte.distance : "");
+    const filtres = [annulation && "fc=2", petitdej && "mealplan=1", proche && "distance=1000"].filter(Boolean);
+    const suite = [annulation && texte.annulation, petitdej && texte.petitdej,
+      (annulation || petitdej) && !arrivee && texte.verifier, proche && texte.distance]
+      .filter(Boolean).map(m => " " + m).join("");
     if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {
       if (etat?.id) a.setAttribute("aria-describedby", etat.id + (probleme && alerte?.id ? " " + alerte.id : ""));
@@ -154,11 +161,13 @@
       a.set("checkIn", arrivee);
       a.set("los", Math.round((Date.parse(depart + "T00:00:00Z") - Date.parse(arrivee + "T00:00:00Z")) / 864e5));
     }
+    if (annulation) a.set("paymentOptions", "49499");
     liens.agoda.href = "https://www.agoda.com/search?" + a;
 
     const t = new URLSearchParams({city: v.trip, adult: adultes, crn: chambres, children: 0});
     if (arrivee) { t.set("checkin", arrivee); t.set("checkout", depart); }
-    if (proche) t.set("listFilters", v.tripProche);
+    const filtresTrip = [proche && v.tripProche, annulation && "23~10*23*10"].filter(Boolean);
+    if (filtresTrip.length) t.set("listFilters", filtresTrip.join(","));
     liens.trip.href = "https://www.trip.com/hotels/list?" + t;
 
   }

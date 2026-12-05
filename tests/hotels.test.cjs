@@ -65,18 +65,43 @@ test('a complete stay passes the same dates and counts to every supported URL', 
   assert.equal(t.get('checkin'), '2027-02-10');
   assert.equal(t.get('checkout'), '2027-02-17');
 });
-test('preferences reach Booking only and are announced', () => {
+test('free cancellation reaches all three sites, breakfast only Booking, and both are announced', () => {
   const stay = {arrivee:'2027-02-10',depart:'2027-02-17'};
   const plain = fixture(stay), both = fixture({...stay,annulation:true,petitdej:true});
-  assert.equal(new URL(plain.links.booking.href).searchParams.has('nflt'), false);
-  assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2;mealplan=1');
-  for (const k of ['agoda','trip','carte']) assert.equal(both.links[k].href, plain.links[k].href);
-  assert.match(both.status.textContent, /Préférences ajoutées au lien Booking\.com\./);
-  assert.doesNotMatch(plain.status.textContent, /Préférences/);
-  both.fields.petitdej.checked = false;
+  const param = (f, site, nom) => new URL(f.links[site].href).searchParams.get(nom);
+  assert.equal(param(plain, 'booking', 'nflt'), null);
+  assert.equal(param(plain, 'agoda', 'paymentOptions'), null);
+  assert.equal(param(plain, 'trip', 'listFilters'), null);
+  assert.equal(param(both, 'booking', 'nflt'), 'fc=2;mealplan=1');
+  assert.equal(param(both, 'agoda', 'paymentOptions'), '49499');
+  assert.equal(param(both, 'trip', 'listFilters'), '23~10*23*10');
+  assert.equal(both.links.carte.href, plain.links.carte.href);
+  assert.match(both.status.textContent, /annulation gratuite est ajoutée aux liens Booking\.com, Agoda et Trip\.com/);
+  assert.match(both.status.textContent, /petit-déjeuner est ajouté au lien Booking\.com/);
+  assert.doesNotMatch(both.status.textContent, /Sans dates, vérifiez/);
+  assert.doesNotMatch(plain.status.textContent, /annulation|petit-déjeuner/);
+  both.fields.annulation.checked = false;
   both.change();
-  assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2');
-  assert.match(fixture({annulation:true}).status.textContent, /sans dates, vérifiez/);
+  assert.equal(param(both, 'booking', 'nflt'), 'mealplan=1');
+  assert.equal(param(both, 'agoda', 'paymentOptions'), null);
+  assert.equal(param(both, 'trip', 'listFilters'), null);
+  assert.doesNotMatch(both.status.textContent, /annulation/);
+  const breakfast = fixture({...stay,petitdej:true});
+  for (const k of ['agoda','trip']) assert.equal(breakfast.links[k].href, plain.links[k].href);
+  assert.match(fixture({annulation:true}).status.textContent, /Sans dates, vérifiez que vos préférences/);
+});
+test('free cancellation is added to the mosque filters without replacing them', () => {
+  const f = fixture({ville:'mecque', proche:true, annulation:true});
+  assert.equal(new URL(f.links.trip.href).searchParams.get('listFilters'),
+    '50~50~6780027*50*21.423658~39.8253597~Masjid al-Haram~6780027~1,14~1*14*1.0,23~10*23*10');
+  const a = new URL(f.links.agoda.href).searchParams;
+  assert.equal(a.get('poi'), '128886');
+  assert.equal(a.get('paymentOptions'), '49499');
+  f.fields.proche.checked = false; f.change();
+  assert.equal(new URL(f.links.trip.href).searchParams.get('listFilters'), '23~10*23*10');
+  assert.equal(new URL(f.links.agoda.href).searchParams.get('city'), '78591');
+  assert.match(fixture({annulation:true}, 'en').status.textContent, /Free cancellation is added/);
+  assert.match(fixture({annulation:true}, 'ar').status.textContent, /أُضيف الإلغاء المجاني/);
 });
 test('proximity uses the verified mosque landmarks rather than the city centre', () => {
   for (const [ville, bookingId, agodaId, tripPlace] of [
@@ -97,7 +122,7 @@ test('proximity uses the verified mosque landmarks rather than the city centre',
     assert.equal(new URL(plain.links.trip.href).searchParams.has('listFilters'), false);
     assert.ok(new URL(near.links.trip.href).searchParams.get('listFilters').includes(tripPlace));
     assert.match(near.status.textContent, /sans rayon de 1 km garanti/);
-    assert.doesNotMatch(near.status.textContent, /Préférences ajoutées/);
+    assert.doesNotMatch(near.status.textContent, /annulation|petit-déjeuner/);
   }
 });
 
@@ -115,7 +140,8 @@ test('proximity preserves stay and counts and combines Booking cancellation and 
   assert.equal(a.get('los'), '7');
   assert.equal(a.get('adults'), '4');
   assert.equal(a.get('rooms'), '2');
-  assert.match(new URL(f.links.trip.href).searchParams.get('listFilters'), /Al Masjid-e-Nabawi~6786502~1,14~1\*14\*1\.0$/);
+  assert.match(new URL(f.links.trip.href).searchParams.get('listFilters'), /Al Masjid-e-Nabawi~6786502~1,14~1\*14\*1\.0,23~10\*23\*10$/);
+  assert.equal(a.get('paymentOptions'), '49499');
 });
 
 test('changing city and clearing proximity cannot retain the previous mosque or radius', () => {
