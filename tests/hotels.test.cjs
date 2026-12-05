@@ -78,11 +78,16 @@ test('preferences reach Booking only and are announced', () => {
   assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2');
   assert.match(fixture({annulation:true}).status.textContent, /sans dates, vérifiez/);
 });
-test('the distance preference reaches Booking only', () => {
+test('the distance preference reaches Booking and Trip.com, never Agoda', () => {
   const plain = fixture(), near = fixture({proche:true}), all = fixture({annulation:true,petitdej:true,proche:true,ville:'medine'});
   assert.equal(new URL(near.links.booking.href).searchParams.get('nflt'), 'distance=1000');
   assert.equal(new URL(all.links.booking.href).searchParams.get('nflt'), 'fc=2;mealplan=1;distance=1000');
-  for (const k of ['agoda','trip','carte']) assert.equal(near.links[k].href, plain.links[k].href);
+  for (const k of ['agoda','carte']) assert.equal(near.links[k].href, plain.links[k].href);
+  const filtre = f => new URL(f.links.trip.href).searchParams.get('listFilters');
+  assert.equal(filtre(plain), null);
+  assert.match(filtre(near), /Masjid al-Haram~6780027~1,14~1\*14\*1\.0$/);
+  assert.match(filtre(all), /Al Masjid-e-Nabawi~6786502~1,14~1\*14\*1\.0$/);
+  assert.match(near.status.textContent, /aussi ajoutée au lien Trip\.com/);
 });
 test('partial dates never silently downgrade a dated stay to city-only search', () => {
   for (const values of [{arrivee:'2027-02-10'}, {depart:'2027-02-17'}]) blocked(fixture(values));

@@ -2,12 +2,16 @@
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
 // Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
 // distance=1000 (moins de 1 km du centre) vérifié par le propriétaire le même jour : à La Mecque le centre est la Kaaba, à Médine la mosquée du Prophète.
+// Trip.com (listFilters : lieu « mosquée sacrée » et rayon de 1 km) relevé et réappliqué par lien le 5 décembre 2026.
+// Agoda ne garde aucun filtre dans son adresse : rien ne lui est transmis.
 (function () {
   const form = document.getElementById("hotels");
   if (!form) return;
   const VILLES = {
-    mecque: {booking: "Makkah, Saudi Arabia", agoda: 78591, trip: 3744, carte: "hotels near Masjid al-Haram, Makkah"},
-    medine: {booking: "Medina, Saudi Arabia", agoda: 23028, trip: 19744, carte: "hotels near Al-Masjid an-Nabawi, Medina"},
+    mecque: {booking: "Makkah, Saudi Arabia", agoda: 78591, trip: 3744, carte: "hotels near Masjid al-Haram, Makkah",
+      tripProche: "50~50~6780027*50*21.423658~39.8253597~Masjid al-Haram~6780027~1,14~1*14*1.0"},
+    medine: {booking: "Medina, Saudi Arabia", agoda: 23028, trip: 19744, carte: "hotels near Al-Masjid an-Nabawi, Medina",
+      tripProche: "50~50~6786502*50*24.4674061~39.6110589~Al Masjid-e-Nabawi~6786502~1,14~1*14*1.0"},
   };
   const champ = n => form.elements[n];
   const liens = {};
@@ -26,8 +30,9 @@
       adultes: "Indiquez un nombre entier d'adultes entre 1 et 30.",
       chambres: "Indiquez un nombre entier de chambres entre 1 et 10.",
       ville: "Choisissez La Mecque ou Médine dans la liste.",
-      prefs: "Préférences ajoutées au lien Booking.com. Sur Agoda et Trip.com, sélectionnez-les sur le site.",
-      prefsSansDates: "Préférences ajoutées au lien Booking.com : sans dates, vérifiez qu'elles sont bien cochées. Sur Agoda et Trip.com, sélectionnez-les sur le site.",
+      prefs: "Préférences ajoutées au lien Booking.com. Les autres critères se choisissent sur chaque site.",
+      prefsSansDates: "Préférences ajoutées au lien Booking.com : sans dates, vérifiez qu'elles sont bien cochées. Les autres critères se choisissent sur chaque site.",
+      distance: "La distance est aussi ajoutée au lien Trip.com.",
     },
     en: {
       sansDates: "No dates: links search by city, adults and rooms only. Choose dates to compare the same stay.",
@@ -39,8 +44,9 @@
       adultes: "Enter a whole number of adults from 1 to 30.",
       chambres: "Enter a whole number of rooms from 1 to 10.",
       ville: "Choose Makkah or Medina from the list.",
-      prefs: "Preferences added to the Booking.com link. On Agoda and Trip.com, select them on the site.",
-      prefsSansDates: "Preferences added to the Booking.com link: without dates, check that they are ticked. On Agoda and Trip.com, select them on the site.",
+      prefs: "Preferences added to the Booking.com link. Choose other criteria on each site.",
+      prefsSansDates: "Preferences added to the Booking.com link: without dates, check that they are ticked. Choose other criteria on each site.",
+      distance: "The distance is also added to the Trip.com link.",
     },
     ar: {
       sansDates: "بدون تواريخ: تبحث الروابط حسب المدينة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
@@ -52,8 +58,9 @@
       adultes: "أدخل عددًا صحيحًا للبالغين بين 1 و30.",
       chambres: "أدخل عددًا صحيحًا للغرف بين 1 و10.",
       ville: "اختر مكة المكرمة أو المدينة المنورة من القائمة.",
-      prefs: "أُضيفت تفضيلاتك إلى رابط Booking.com. في Agoda وTrip.com اخترها داخل الموقع.",
-      prefsSansDates: "أُضيفت تفضيلاتك إلى رابط Booking.com: بدون تواريخ، تأكّد من أنها محددة. في Agoda وTrip.com اخترها داخل الموقع.",
+      prefs: "أُضيفت تفضيلاتك إلى رابط Booking.com. اختر المعايير الأخرى داخل كل موقع.",
+      prefsSansDates: "أُضيفت تفضيلاتك إلى رابط Booking.com: بدون تواريخ، تأكّد من أنها محددة. اختر المعايير الأخرى داخل كل موقع.",
+      distance: "أُضيفت المسافة أيضاً إلى رابط Trip.com.",
     },
   };
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -108,9 +115,10 @@
     } else if (adultes === null) probleme = erreur([champ("adultes")], texte.adultes);
     else if (chambres === null) probleme = erreur([champ("chambres")], texte.chambres);
     if (alerte) { alerte.textContent = probleme; alerte.hidden = !probleme; }
-    // Seul Booking reçoit les préférences ; les autres liens restent inchangés.
+    // Booking reçoit les préférences ; Trip.com seulement la distance ; Agoda reste inchangé.
     const filtres = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1", champ("proche")?.checked && "distance=1000"].filter(Boolean);
-    const suite = filtres.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) : "";
+    const proche = Boolean(champ("proche")?.checked);
+    const suite = filtres.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) + (proche ? " " + texte.distance : "") : "";
     if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {
       if (etat?.id) a.setAttribute("aria-describedby", etat.id + (probleme && alerte?.id ? " " + alerte.id : ""));
@@ -143,6 +151,7 @@
 
     const t = new URLSearchParams({city: v.trip, adult: adultes, crn: chambres, children: 0});
     if (arrivee) { t.set("checkin", arrivee); t.set("checkout", depart); }
+    if (proche) t.set("listFilters", v.tripProche);
     liens.trip.href = "https://www.trip.com/hotels/list?" + t;
 
   }
