@@ -35,15 +35,6 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
             result = subprocess.run(['node', '-e', 'new(require("node:vm").Script)(require("node:fs").readFileSync(0,"utf8"))'], input=script, text=True, encoding='utf-8', capture_output=True)
             assert result.returncode == 0, f'{rel}, script {index}: {result.stderr}'
 
-# Preserve the arithmetic, fee states, trip saving and language handoff from lot H.
-original = subprocess.check_output(['git', 'show', '0621a74:index.html'], cwd=root, text=True, encoding='utf-8')
-current = (root / 'index.html').read_text(encoding='utf-8')
-sections = [
-    ('const etatFrais = ', 'const MONTANTS = '),
-    ('function retenir(){', 'function rappeler(){'),
-    ('function rappeler(){', '// Les villes gardées'),
-    ('function classer(){', 'function garderOffres(){'),
-]
-for start,end in sections:
-    assert original.split(start,1)[1].split(end,1)[0] == current.split(start,1)[1].split(end,1)[0], start
-print('OK: FR/EN/AR homepage structure, image alt, native disclosure, script syntax and preserved lot H calculation/storage logic.')
+# Behaviour is covered by fiabilite-accueil.test.cjs, rather than requiring
+# known-buggy historical implementations to stay byte-for-byte identical.
+print('OK: FR/EN/AR homepage structure, image alt, native disclosure and script syntax.')

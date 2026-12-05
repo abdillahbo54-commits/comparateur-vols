@@ -7,7 +7,7 @@ button,a,input,select{touch-action:manipulation}
 .acces-contenu{position:absolute;inset-block-start:12px;inset-inline-start:16px;z-index:20;padding:12px 18px;border-radius:10px;background:var(--soleil);color:var(--encre);font-weight:800;transform:translateY(-160%)}
 .acces-contenu:focus{transform:none}
 :focus-visible{outline-width:3px;outline-offset:4px}
-header a:focus-visible{outline-color:var(--soleil)}
+header :focus-visible{outline-color:var(--soleil)}
 
 header{padding:20px 24px 106px;text-align:start;background:linear-gradient(155deg,var(--encre) 8%,var(--nuit) 68%,#144fa8)}
 header::before{opacity:.75}
@@ -42,7 +42,10 @@ form.carte{margin-top:-64px;padding:clamp(20px,3vw,32px);border-color:#c7d7ed;bo
 .tete-recherche p{margin:0;color:var(--gris);font-size:.9rem;max-width:52ch}
 .types{margin-bottom:20px;background:#eef4fc;padding:4px;border-radius:12px}
 .types span{border-radius:9px;min-height:44px;padding:10px 18px}
-.champ input,.champ select,.compteur{border-radius:10px;background:#fff;border-color:#b8cbe5}
+.champ input,.champ select,.compteur{border-radius:10px;background:#fff;border-color:#6f819a}
+.champ input[aria-invalid=true]{border-color:#9c1c15}
+.o-erreur{margin:12px 0 0;color:#9c1c15;font-size:.94rem;font-weight:650}
+#modifierCalcul{min-height:44px;margin-block:6px 16px;padding:8px 0;border:0;background:transparent;color:var(--bleu);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .champ input:focus,.champ select:focus{outline:3px solid rgba(22,104,214,.28);outline-offset:1px}
 .compteur button{width:44px;height:44px;background:var(--ciel);border-radius:8px}
 .compteur button:disabled{opacity:.5}

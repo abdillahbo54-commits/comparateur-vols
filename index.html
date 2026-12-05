@@ -353,7 +353,7 @@
   })();
 </script>
 <script src="consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=4fbd95dd">
+<link rel="stylesheet" href="/accueil.css?v=910b0b7e">
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">Aller au contenu</a>
@@ -413,6 +413,7 @@
     </div>
     <button type="button" class="raccourci" id="ouvrirCalcul">Déjà repéré des billets ? Comparer leur vrai prix</button>
     <p id="erreur" role="alert" hidden></p>
+    <p id="stockageTrajet" class="note" role="status" hidden>Enregistrement indisponible : votre trajet risque d’être perdu en quittant la page.</p>
     <ul class="suggestions" id="suggestions" role="listbox" aria-label="Villes proposées" hidden></ul>
   </form>
 
@@ -471,6 +472,8 @@
     <p class="note">Notez ici les offres vues sur les sites. Indiquez si les bagages et les sièges sont comptés au total ou par personne et par trajet. Les autres frais se comptent au total. Pour les bagages et les sièges, notez le prix ou choisissez «&nbsp;inclus&nbsp;» ou «&nbsp;pas besoin&nbsp;»&nbsp;: tant qu'un frais reste «&nbsp;à vérifier&nbsp;», le total est provisoire. Ces montants sont enregistrés sur votre appareil.</p>
     <label class="monnaie">Comparer en <select id="monnaie"></select></label>
     <p class="pour" id="pour"></p>
+    <button type="button" id="modifierCalcul">Modifier les voyageurs ou le trajet</button>
+    <p id="stockageOffres" class="note" role="status" hidden>Enregistrement indisponible sur cet appareil : gardez une copie de vos montants avant de quitter la page.</p>
     <div id="offres"></div>
     <fieldset class="taux" id="taux" hidden>
       <legend>Taux de change</legend>
@@ -586,7 +589,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=c8896d15"></script>
+<script src="langues.js?v=8a39d5c1"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
@@ -879,7 +882,7 @@ $("inverser").addEventListener("click", () => {
 const MAX_ADULTES = 6, MAX_ENFANTS = 6;
 let agesEnfants = []; // "" tant que l'âge n'est pas choisi
 function majPassagers(){
-  const adultes = Math.min(MAX_ADULTES, Math.max(1, Number($("adultes").value) || 1));
+  const adultes = Math.min(MAX_ADULTES, Math.max(1, Math.floor(Number($("adultes").value)) || 1));
   $("adultes").value = $("nbAdultes").value = adultes;
   $("nbEnfants").value = agesEnfants.length;
   document.querySelectorAll("[data-qui]").forEach(b => {
@@ -914,26 +917,38 @@ function retenir(){
   r.type = genre();
   r.enfants = agesEnfants.map(a => a || "?").join(",");
   r.etapes = saisieVols();
-  try { localStorage.setItem("trajet", JSON.stringify(r)); } catch {}
+  try { localStorage.setItem("trajet", JSON.stringify(r)); $("stockageTrajet").hidden = true; }
+  catch { $("stockageTrajet").hidden = false; }
 }
 function rappeler(){
   let r;
   try { r = JSON.parse(localStorage.getItem("trajet")); } catch {}
-  if (!r) return;
+  if (!r || typeof r !== "object" || Array.isArray(r)) return;
   CHAMPS.forEach(c => { if (typeof r[c] === "string") $(c).value = r[c]; });
   const ages = typeof r.enfants === "string" ? r.enfants.trim() : "";
   agesEnfants = ages ? ages.split(/\s*[,;]\s*|\s+/).slice(0, MAX_ENFANTS).map(a => /^([2-9]|1[01])$/.test(a) ? a : "") : [];
   if ($("aller").value < aujourdhui) $("aller").value = $("retour").value = "";
-  if (Array.isArray(r.etapes)) r.etapes.slice(0, MAX_VOLS_EN_PLUS).forEach(v => ajouterVol(v));
+  if (Array.isArray(r.etapes)) r.etapes.filter(v => v && typeof v === "object" && !Array.isArray(v))
+    .slice(0, MAX_VOLS_EN_PLUS).forEach(v => ajouterVol(Object.fromEntries(["de", "vers", "date"].filter(c => typeof v[c] === "string").map(c => [c, v[c]]))));
   if (r.type === "as" || r.type === "md") document.querySelector(`[name=type][value=${r.type}]`).click();
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
 }
 rappeler();
 majPassagers();
+// Une langue reprend le formulaire courant, sans réappliquer le trajet du lien d'arrivée.
+document.querySelectorAll("[data-langue]").forEach(a => {
+  const adresse = new URL(a.href, location.href);
+  ["de", "vers", "retour"].forEach(c => adresse.searchParams.delete(c));
+  a.href = adresse.href;
+  a.addEventListener("click", retenir);
+});
 // Un guide par trajet peut arriver ici avec les deux villes dans l'adresse : ?de=CMN&vers=PAR
 const demande = new URLSearchParams(location.search);
 const villesDemandees = ["de", "vers"].map(c => ville(demande.get(c) || ""));
 if (villesDemandees.every(Boolean)) {
+  // C'est une nouvelle demande, indépendante des étapes d'un ancien voyage.
+  $("etapes").replaceChildren();
+  document.querySelector("[name=type][value=ar]").click();
   villesDemandees.forEach((v, i) => $(["de", "vers"][i]).value = `${v.nom} (${v.iata})`);
   borne("de", "borneDe", "CMN", "Départ"); borne("vers", "borneVers", "PAR", "Destination");
   // « &retour=MED » : on arrive à la destination et on repart d'une autre ville (Omra : Djeddah puis Médine).
@@ -949,6 +964,11 @@ if (villesDemandees.every(Boolean)) {
     }
     document.querySelector("[name=type][value=md]").click();
   }
+  // Consommer le lien du guide : un rechargement doit reprendre la recherche
+  // ensuite validée, sans recréer un retour vide à partir de l'ancienne adresse.
+  const adresse = new URL(location.href);
+  ["de", "vers", "retour"].forEach(c => adresse.searchParams.delete(c));
+  try { history.replaceState(null, "", adresse.href); } catch {}
 }
 // Les villes gardées d'une autre langue reprennent leur nom dans la langue choisie.
 document.querySelectorAll("input[data-ville]").forEach(c => {
@@ -1059,13 +1079,15 @@ DEVISES.forEach(([signe, iso]) => {
 // Taux saisis par le visiteur, un par couple de monnaies : {"€>DH": "10,8"}.
 let taux = {};
 // Vide : null. Illisible : NaN. « 1.234 » est refusé pour ne pas le lire comme 1,234.
+const chiffres = s => s.replace(/[٠-٩۰-۹]/g, c => String(c.charCodeAt(0) - (c <= "٩" ? 0x660 : 0x6f0)))
+  .replace(/٬/g, "").replace(/٫/g, ".").replace(/\s/g, "").replace(",", ".");
 const nombre = s => {
-  const t = s.replace(/\s/g, "").replace(",", ".");
-  return t === "" ? null : /^\d+(\.\d{1,2})?$/.test(t) ? Number(t) : NaN;
+  const t = chiffres(s), n = Number(t);
+  return t === "" ? null : /^\d+(\.\d{1,2})?$/.test(t) && Number.isFinite(n) ? n : NaN;
 };
 const nombreTaux = s => {
-  const t = s.replace(/\s/g, "").replace(",", ".");
-  return t === "" ? null : /^\d+(\.\d{1,6})?$/.test(t) && Number(t) > 0 ? Number(t) : NaN;
+  const t = chiffres(s), n = Number(t);
+  return t === "" ? null : /^\d+(\.\d{1,6})?$/.test(t) && Number.isFinite(n) && n > 0 ? n : NaN;
 };
 const arrondi = x => Math.round(x * 100) / 100;
 const montant = (x, devise = $("monnaie").value) => x.toLocaleString(LOCALE, {minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2}) + " " + devise;
@@ -1079,9 +1101,17 @@ function numeroterOffres(){
   $("ajouterOffre").hidden = $("offres").children.length >= MAX_OFFRES;
 }
 function ajouterOffre(o = {}){
+  if (!o || typeof o !== "object" || Array.isArray(o)) o = {};
   const el = $("modeleOffre").content.firstElementChild.cloneNode(true);
   el.querySelector(".o-devise").value = $("monnaie").value;
-  CHAMPS_OFFRE.forEach(c => { if (typeof o[c] === "string") el.querySelector(".o-" + c).value = o[c]; });
+  CHAMPS_OFFRE.forEach(c => {
+    const champ = el.querySelector(".o-" + c);
+    if (typeof o[c] === "string" && (!champ.options || [...champ.options].some(option => option.value === o[c]))) champ.value = o[c];
+  });
+  const aide = document.createElement("p");
+  aide.className = "o-erreur"; aide.hidden = true;
+  aide.id = "erreur-offre-" + (++ajouterOffre.sequence);
+  el.append(aide);
   el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroterOffres(); classer(); garderOffres(); });
   // Un montant saisi passe l'état à « payant » ; « inclus », « pas besoin » ou « à vérifier » effacent le montant.
   ["bagages", "sieges"].forEach(c => {
@@ -1093,6 +1123,7 @@ function ajouterOffre(o = {}){
   $("offres").append(el);
   numeroterOffres();
 }
+ajouterOffre.sequence = 0;
 // Une ligne de taux par monnaie différente de celle de la comparaison.
 function montrerTaux(){
   const vers = $("monnaie").value, utiles = saisieOffres().map(o => o.devise);
@@ -1109,14 +1140,36 @@ function classer(){
   const vers = $("monnaie").value, sansTaux = new Set();
   let illisible = false;
   const offres = saisieOffres().map((o, i) => {
+    const el = $("offres").children[i], aide = el.querySelector(".o-erreur");
+    aide.hidden = true; aide.textContent = "";
+    MONTANTS.forEach(c => { const champ = el.querySelector(".o-" + c); champ.removeAttribute("aria-invalid"); champ.removeAttribute("aria-describedby"); });
     const [prix, bagages, sieges, autres] = MONTANTS.map(c => nombre(o[c]));
-    if ([prix, bagages, sieges, autres].some(Number.isNaN)) { illisible = true; return null; }
-    if (prix === null) return null;
+    const valeurs = [prix, bagages, sieges, autres];
+    const invalides = MONTANTS.filter((c, n) => Number.isNaN(valeurs[n]));
+    if (invalides.length) {
+      illisible = true;
+      aide.hidden = false; aide.textContent = t("Écrivez un montant valide, par exemple 1250 ou 1250,50.");
+      invalides.forEach(c => { const champ = el.querySelector(".o-" + c); champ.setAttribute("aria-invalid", "true"); champ.setAttribute("aria-describedby", aide.id); });
+      return null;
+    }
+    if (prix === null) {
+      if (o.nom.trim() || [bagages, sieges, autres].some(v => v !== null)) {
+        illisible = true;
+        aide.hidden = false; aide.textContent = t("Indiquez le prix affiché pour cette offre.");
+        const champ = el.querySelector(".o-prix"); champ.setAttribute("aria-invalid", "true"); champ.setAttribute("aria-describedby", aide.id);
+      }
+      return null;
+    }
     const cours = o.devise === vers ? 1 : nombreTaux(taux[`${o.devise}>${vers}`] ?? "");
     if (!cours) { sansTaux.add(o.devise); return null; }
     const fois = o.baseFrais === "un" ? nbVoyageurs * nbTrajets : 1;
     const affiche = prix * (o.base === "un" ? nbVoyageurs : 1);
     const ajout = ((bagages ?? 0) + (sieges ?? 0)) * fois + (autres ?? 0);
+    if (![affiche, ajout, arrondi(affiche * cours), arrondi((affiche + ajout) * cours)].every(Number.isFinite)) {
+      illisible = true;
+      aide.hidden = false; aide.textContent = t("Montant trop élevé : réduisez les montants ou le taux de change.");
+      return null;
+    }
     const detail = [t("Affiché {m}", {m: montant(affiche, o.devise)}) + (o.base === "un" && nbVoyageurs > 1 ? t(" ({n} voyageurs)", {n: nbVoyageurs}) : ""),
       t("frais ajoutés {m}", {m: montant(arrondi(ajout), o.devise)}) + (fois > 1 && (bagages || sieges) ? " " + t("(bagages et sièges comptés {n} fois)", {n: fois}) : "")];
     if (o.devise !== vers) detail.push(t("converti à 1 {de} = {taux} {vers}", {de: o.devise, taux: taux[`${o.devise}>${vers}`].trim(), vers}));
@@ -1139,16 +1192,17 @@ function classer(){
   }));
   $("classement").hidden = !offres.length;
   const incompletes = offres.filter(o => o.inconnus.length);
-  $("classement").classList.toggle("incomplet", incompletes.length > 0);
+  const exclues = illisible || sansTaux.size > 0;
+  $("classement").classList.toggle("incomplet", incompletes.length > 0 || exclues);
   const phrases = [];
-  if (illisible) phrases.push(t("Un montant est illisible, son offre n'est pas classée : écrivez par exemple 1250 ou 1250,50."));
+  if (illisible) phrases.push(t("Une offre ne peut pas être calculée. Vérifiez les montants signalés dans les offres."));
   if (sansTaux.size) phrases.push(t("Indiquez le taux de change ({liste}) pour classer toutes les offres.", {liste: [...sansTaux].map(d => t("1 {de} en {vers}", {de: d, vers})).join(LANGUE === "ar" ? "، " : ", ")}));
   if (offres.length > 1) {
     if (incompletes.length) {
       // Pas de verdict tant qu'un frais reste inconnu : le classement ne porte que sur les montants saisis.
       phrases.push(t("Comparaison incomplète : des frais restent à vérifier pour {liste}. Le classement ne porte que sur les montants saisis. Pour conclure, notez le prix des bagages et des sièges, ou choisissez « inclus » ou « pas besoin ».",
         {liste: incompletes.map(o => o.nom).join(LANGUE === "ar" ? "، " : ", ")}));
-    } else {
+    } else if (!exclues) {
       const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
       phrases.push(ecart ? t("{nom} revient le moins cher : {m} de moins que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
       const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
@@ -1161,14 +1215,17 @@ function classer(){
 // Les offres notées sans recherche sont rangées à part de celles d'un trajet.
 const cleOffres = trajet => trajet ? "offres" : "offresLibres";
 function garderOffres(){
-  try { localStorage.setItem(cleOffres(trajetCourant), JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, taux, offres: saisieOffres()})); } catch {}
+  try {
+    localStorage.setItem(cleOffres(trajetCourant), JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, taux, offres: saisieOffres()}));
+    $("stockageOffres").hidden = true;
+  } catch { $("stockageOffres").hidden = false; }
 }
 function chargerOffres(trajet){
   let g;
   try { g = JSON.parse(localStorage.getItem(cleOffres(trajet))); } catch {}
   $("offres").replaceChildren();
   if (g?.trajet === trajet && Array.isArray(g.offres) && g.offres.length) {
-    if (typeof g.monnaie === "string") $("monnaie").value = g.monnaie;
+    if (DEVISES.some(([d]) => d === g.monnaie)) $("monnaie").value = g.monnaie;
     Object.entries(g.taux || {}).forEach(([couple, t]) => { if (typeof t === "string") taux[couple] ??= t; });
     g.offres.slice(0, MAX_OFFRES).forEach(o => ajouterOffre(o));
   } else { ajouterOffre(); ajouterOffre(); }
@@ -1196,6 +1253,10 @@ $("ouvrirCalcul").addEventListener("click", () => {
   $("vraiPrix").hidden = false;
   $("vraiPrix").scrollIntoView({behavior: calme ? "auto" : "smooth"});
 });
+$("modifierCalcul").addEventListener("click", () => {
+  $("recherche").scrollIntoView({behavior: calme ? "auto" : "smooth"});
+  $("de").focus({preventScroll: true});
+});
 // Sans recherche, le calcul suit les voyageurs et les vols saisis dans le formulaire.
 ["click", "change"].forEach(t => $("recherche").addEventListener(t, () => {
   if (!trajetCourant && !$("vraiPrix").hidden) calculSansRecherche();
@@ -1210,7 +1271,7 @@ $("taux").querySelectorAll("label").forEach(l => l.querySelector("input").addEve
   taux[`${l.dataset.devise}>${$("monnaie").value}`] = e.target.value;
 }));
 $("ajouterOffre").addEventListener("click", () => { ajouterOffre(); classer(); garderOffres(); });
-$("vraiPrix").addEventListener("input", () => { classer(); garderOffres(); });
+["input", "change"].forEach(evenement => $("vraiPrix").addEventListener(evenement, () => { classer(); garderOffres(); }));
 
 // Cartes « idées de trajets » : elles remplissent le départ et la destination.
 document.querySelectorAll(".arches button").forEach(b => {

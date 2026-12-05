@@ -11,6 +11,13 @@ const LOCALE = {fr: "fr-FR", en: "en-GB", ar: "ar-MA"}[LANGUE];
 const FLECHE = LANGUE === "ar" ? "←" : "→";
 
 const TRADUCTIONS = {
+  "Une offre ne peut pas être calculée. Vérifiez les montants signalés dans les offres.": ["An offer cannot be calculated. Check the amounts marked in the offers.", "يتعذّر حساب أحد العروض. تحقّق من المبالغ المشار إليها في العروض."],
+  "Modifier les voyageurs ou le trajet": ["Change travellers or route", "تعديل المسافرين أو المسار"],
+  "Enregistrement indisponible : votre trajet risque d’être perdu en quittant la page.": ["Saving is unavailable: your route may be lost when you leave this page.", "الحفظ غير متاح: قد تفقد مسارك عند مغادرة الصفحة."],
+  "Enregistrement indisponible sur cet appareil : gardez une copie de vos montants avant de quitter la page.": ["Saving is unavailable on this device: keep a copy of your amounts before leaving this page.", "الحفظ غير متاح على هذا الجهاز: احتفظ بنسخة من مبالغك قبل مغادرة الصفحة."],
+  "Écrivez un montant valide, par exemple 1250 ou 1250,50.": ["Enter a valid amount, for example 1250 or 1250.50.", "أدخل مبلغاً صالحاً، مثل 1250 أو 1250٫50."],
+  "Montant trop élevé : réduisez les montants ou le taux de change.": ["Amount too large: reduce the amounts or the exchange rate.", "المبلغ كبير جداً: خفّض المبالغ أو سعر الصرف."],
+  "Indiquez le prix affiché pour cette offre.": ["Enter the advertised price for this offer.", "أدخل السعر المعروض لهذا العرض."],
   "Compagnies citées dans nos guides": ["Airlines mentioned in our guides", "شركات الطيران المذكورة في أدلتنا"],
   "Pour ce trajet, commencez par ces compagnies. Vérifiez les vols à vos dates : cette sélection issue de nos guides ne couvre pas toutes les compagnies.": ["For this route, start with these airlines. Check flights for your dates: this selection from our guides does not cover every airline.", "ابدأ بهذه الشركات لهذا المسار. تحقّق من الرحلات في تواريخك: هذا الاختيار مستند إلى أدلتنا ولا يشمل جميع الشركات."],
   "Guides associés :": ["Related guides:", "الأدلة ذات الصلة:"],
