@@ -1,6 +1,7 @@
 // Liens sans commission, générés à partir de la saisie ; rien n'est enregistré.
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
 // Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
+// distance=1000 (moins de 1 km du centre) vérifié par le propriétaire le même jour : à La Mecque le centre est la Kaaba, à Médine la mosquée du Prophète.
 (function () {
   const form = document.getElementById("hotels");
   if (!form) return;
@@ -108,7 +109,7 @@
     else if (chambres === null) probleme = erreur([champ("chambres")], texte.chambres);
     if (alerte) { alerte.textContent = probleme; alerte.hidden = !probleme; }
     // Seul Booking reçoit les préférences ; les autres liens restent inchangés.
-    const filtres = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1"].filter(Boolean);
+    const filtres = [champ("annulation")?.checked && "fc=2", champ("petitdej")?.checked && "mealplan=1", champ("proche")?.checked && "distance=1000"].filter(Boolean);
     const suite = filtres.length ? " " + (arrivee ? texte.prefs : texte.prefsSansDates) : "";
     if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {

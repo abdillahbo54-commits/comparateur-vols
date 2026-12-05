@@ -18,7 +18,7 @@ function element(value = '') {
 }
 function fixture(values = {}, lang = 'fr') {
   const fields = Object.fromEntries(Object.entries({ville:'mecque', arrivee:'', depart:'', adultes:'2', chambres:'1', ...values}).map(([k,v]) => [k,element(v)]));
-  for (const n of ['annulation','petitdej']) fields[n] = Object.assign(element(), {checked: Boolean(values[n])});
+  for (const n of ['annulation','petitdej','proche']) fields[n] = Object.assign(element(), {checked: Boolean(values[n])});
   const links = Object.fromEntries(['booking','agoda','trip','carte'].map(k => [k, Object.assign(element(), {dataset:{site:k}})]));
   const alert = Object.assign(element(), {id:'erreurHotels'}), status = Object.assign(element(), {id:'etatHotels'});
   const form = Object.assign(element(), {
@@ -77,6 +77,12 @@ test('preferences reach Booking only and are announced', () => {
   both.change();
   assert.equal(new URL(both.links.booking.href).searchParams.get('nflt'), 'fc=2');
   assert.match(fixture({annulation:true}).status.textContent, /sans dates, vérifiez/);
+});
+test('the distance preference reaches Booking only', () => {
+  const plain = fixture(), near = fixture({proche:true}), all = fixture({annulation:true,petitdej:true,proche:true,ville:'medine'});
+  assert.equal(new URL(near.links.booking.href).searchParams.get('nflt'), 'distance=1000');
+  assert.equal(new URL(all.links.booking.href).searchParams.get('nflt'), 'fc=2;mealplan=1;distance=1000');
+  for (const k of ['agoda','trip','carte']) assert.equal(near.links[k].href, plain.links[k].href);
 });
 test('partial dates never silently downgrade a dated stay to city-only search', () => {
   for (const values of [{arrivee:'2027-02-10'}, {depart:'2027-02-17'}]) blocked(fixture(values));
