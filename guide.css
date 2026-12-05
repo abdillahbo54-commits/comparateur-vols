@@ -243,6 +243,15 @@ table.zamzam td.source{min-width:11em}
 .liens-hotels a:hover{border-color:var(--bleu);text-decoration:underline}
 .liens-hotels a[aria-disabled=true]{color:var(--gris);border-style:dashed;background:var(--ciel);cursor:not-allowed}
 .carte-hotels{flex-basis:100%;margin:0}
+.repere-hotels{display:grid;grid-template-columns:80px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:16px;border:1.5px solid var(--bord);border-radius:14px;background:var(--ciel);color:var(--nuit);text-decoration:none}
+.repere-hotels:hover{border-color:var(--bleu);background:#fff}
+.repere-hotels-dessin{display:block;width:80px;height:80px}
+.repere-hotels-texte{min-width:0;text-align:start}
+.repere-hotels-titre{display:block;font-size:1rem;font-weight:700;line-height:1.45;text-decoration:underline;text-underline-offset:3px}
+.repere-hotels-conseil{display:block;margin-top:6px;color:var(--gris);font-size:.9rem;font-weight:400;line-height:1.5}
+.repere-hotels-fleche{display:block}
+[dir=rtl] .repere-hotels-fleche{transform:scaleX(-1)}
+@media(max-width:600px){.repere-hotels{grid-template-columns:64px minmax(0,1fr);gap:12px;padding:14px}.repere-hotels-dessin{width:64px;height:64px}.repere-hotels-fleche{display:none}}
 .omra-hotel>.prefs-hotel{flex:0 0 100%;border:1.5px solid var(--bord);border-radius:10px;background:#fff;padding:0 14px}
 .prefs-hotel summary{min-height:48px;padding-block:12px;cursor:pointer;font-weight:700;color:var(--nuit)}
 .prefs-hotel label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
