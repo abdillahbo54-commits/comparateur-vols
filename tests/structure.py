@@ -73,7 +73,7 @@ for page in pages.values():
 for lang in ('fr', 'en', 'ar'):
     folder = ROOT if lang == 'fr' else ROOT / lang
     omra = pages[(folder / 'omra.html').resolve()]
-    assert {'contenu', 'hotels', 'etatHotels', 'erreurHotels', 'budget', 'etatBudget'} <= omra.ids
+    assert {'contenu', 'visa', 'hotels', 'etatHotels', 'erreurHotels', 'budget', 'etatBudget'} <= omra.ids
     assert next(tag for tag, attrs in omra.elements if attrs.get('id') == 'hotels') == 'form'
     check_faq(omra.path)
     guides = pages[(folder / 'guides.html').resolve()]
@@ -81,6 +81,17 @@ for lang in ('fr', 'en', 'ar'):
     assert sum(tag == 'h1' for tag, _ in guides.elements) == 1
     assert len([1 for tag, attrs in guides.elements if tag == 'link' and attrs.get('hreflang')]) == 4
     assert any(tag == 'link' and attrs.get('rel') == 'canonical' and attrs.get('href', '').endswith('/guides') for tag, attrs in guides.elements)
+    omra_url = '/omra' if lang == 'fr' else f'/{lang}/omra'
+    expected_links = [f'{omra_url}#{anchor}' for anchor in ('visa', 'hotels', 'budget')]
+    omra_guides = sorted(folder.glob('vol-omra-*.html'))
+    assert omra_guides, f'Missing Umrah flight guides: {lang}'
+    for guide in omra_guides:
+        html = guide.read_text(encoding='utf-8')
+        paragraph = re.search(r'<p id="apres-le-vol">(.*?)</p>', html, re.S)
+        assert paragraph, f'Missing After the flight paragraph: {guide}'
+        links = re.findall(r'<a\b[^>]*\bhref="([^"]+)"', paragraph[1])
+        assert links == expected_links, f'Unexpected Umrah tool links: {guide}: {links}'
+    print(f'OK: {lang.upper()} {len(omra_guides)} Umrah flight guides link to visa, hotels and budget.')
 
 tree = ET.parse(ROOT / 'sitemap.xml')
 urls = {node.text for node in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}

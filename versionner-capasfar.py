@@ -1,5 +1,6 @@
-"""Generate CapAsfar's localized homepages, FAQ metadata and asset versions."""
+"""Generate CapAsfar's localized homepages, FAQ metadata, guide links and asset versions."""
 
+from html import escape
 from html.parser import HTMLParser
 import hashlib
 import json
@@ -11,6 +12,15 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 ASSETS = ('langues.js', 'aeroports.js', 'guide.css', 'consent.js', 'accueil.css', 'compagnies-trajets.js')
 FAQ_SCRIPT = re.compile(r'<script type="application/ld\+json" id="schema-faq">\n.*?</script>\n', re.S)
+GUIDE_LINKS = re.compile(r'^    <p id="apres-le-vol">[^\n]*</p>\n', re.M)
+AFTER_FLIGHT = {
+    'fr': ('Après le vol', 'Vérifier les formalités de visa', 'chercher un hôtel près de la mosquée',
+           'calculer le budget', ', ', ' et '),
+    'en': ('After the flight', 'Check the visa requirements', 'find a hotel near the mosque',
+           'calculate the budget', ', ', ' and '),
+    'ar': ('بعد الرحلة', 'تحقّق من إجراءات التأشيرة', 'ابحث عن فندق قريب من المسجد',
+           'احسب ميزانيتك', '، ', '، ثم '),
+}
 
 
 def visible_text(parts):
@@ -80,6 +90,18 @@ def generate_faq(page):
     return head + script + sep + body
 
 
+def generate_guide_links(page, lang):
+    heading, visa, hotel, budget, comma, conjunction = AFTER_FLIGHT[lang]
+    omra = '/omra' if lang == 'fr' else f'/{lang}/omra'
+    links = [f'<a href="{omra}#{anchor}">{escape(label)}</a>'
+             for anchor, label in zip(('visa', 'hotels', 'budget'), (visa, hotel, budget))]
+    paragraph = f'    <p id="apres-le-vol"><strong>{escape(heading)}</strong> — {links[0]}{comma}{links[1]}{conjunction}{links[2]}.</p>\n'
+    content, closing, footer = GUIDE_LINKS.sub('', page).rpartition('  </section>\n</main>')
+    if not closing:
+        raise ValueError('Missing final content section in the Umrah guide')
+    return content + paragraph + closing + footer
+
+
 def main():
     subprocess.run(['node', str(ROOT / 'scripts/generer-accueils.cjs')], cwd=ROOT, check=True)
     versions = {
@@ -92,6 +114,9 @@ def main():
     for path in pages:
         original = path.read_text(encoding='utf-8')
         page = generate_faq(original) if path.name == 'omra.html' else original
+        if path.name.startswith('vol-omra-'):
+            lang = 'fr' if path.parent == ROOT else path.parent.name
+            page = generate_guide_links(page, lang)
         for name, version in versions.items():
             pattern = rf'((?:src|href)="(?:\.\./|/)?){re.escape(name)}(?:\?v=[0-9a-f]+)?"'
             page, count = re.subn(pattern, rf'\g<1>{name}?v={version}"', page)
