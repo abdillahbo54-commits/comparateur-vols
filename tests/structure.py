@@ -1,10 +1,37 @@
 """Check local navigation, metadata and DOM contracts without a browser."""
 from pathlib import Path
+from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
+import json
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def text_content(fragment):
+    with_block_spacing = re.sub(r'</?(?:p|br|div|li)\b[^>]*>', ' ', fragment)
+    plain = unescape(re.sub(r'<[^>]*>', '', with_block_spacing))
+    return re.sub(r'[ \t\r\n\f]+', ' ', plain).strip(' ')
+
+
+def check_faq(path):
+    html = path.read_text(encoding='utf-8')
+    scripts = re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)
+    blocks = [json.loads(script) for script in scripts]
+    faqs = [block for block in blocks if block.get('@type') == 'FAQPage']
+    assert len(faqs) == 1, f'Expected one FAQPage: {path}'
+    section = re.search(r'<section\b[^>]*\bid="questions"[^>]*>(.*?)</section>', html, re.S)
+    assert section, f'Missing visible FAQ: {path}'
+    shown = []
+    for details in re.findall(r'<details\b[^>]*>(.*?)</details>', section[1], re.S):
+        summary = re.search(r'<summary\b[^>]*>(.*?)</summary>', details, re.S)
+        assert summary, f'Disclosure without a question: {path}'
+        shown.append((text_content(summary[1]), text_content(details[summary.end():])))
+    marked_up = [(question['name'], question['acceptedAnswer']['text']) for question in faqs[0]['mainEntity']]
+    assert shown and shown == marked_up, f'FAQ differs from its visible questions or answers: {path}'
+    print(f'OK: {path.relative_to(ROOT).as_posix()} FAQPage matches {len(shown)} visible questions and answers.')
 
 class Page(HTMLParser):
     def __init__(self, path):
@@ -48,6 +75,7 @@ for lang in ('fr', 'en', 'ar'):
     omra = pages[(folder / 'omra.html').resolve()]
     assert {'contenu', 'hotels', 'etatHotels', 'erreurHotels', 'budget', 'etatBudget'} <= omra.ids
     assert next(tag for tag, attrs in omra.elements if attrs.get('id') == 'hotels') == 'form'
+    check_faq(omra.path)
     guides = pages[(folder / 'guides.html').resolve()]
     assert any(tag == 'html' and attrs.get('lang') == lang for tag, attrs in guides.elements)
     assert sum(tag == 'h1' for tag, _ in guides.elements) == 1

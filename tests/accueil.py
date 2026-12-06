@@ -1,6 +1,7 @@
 """Structural homepage regressions; browser checks remain separate."""
 from pathlib import Path
 from html.parser import HTMLParser
+import json
 import re
 import subprocess
 
@@ -30,10 +31,20 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     if lang != 'fr':
         assert 'Préparer sa Omra' not in image['alt']
     assert any(a.get('href','').startswith('/accueil.css?v=') for _,a in page.elements)
-    for index, script in enumerate(re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>', text)):
+    scripts = re.findall(r'<script\b([^>]*)>([\s\S]*?)</script>', text)
+    for index, (attrs, script) in enumerate(scripts):
+        if 'type="application/ld+json"' in attrs:
+            schema = json.loads(script)
+            if 'id="schema-identite"' in attrs:
+                organization, website = schema['@graph']
+                assert organization['@type'] == 'Organization' and website['@type'] == 'WebSite'
+                assert website['publisher'] == {'@id': organization['@id']}
+                assert website['inLanguage'] == lang and website['description']
+            continue
         if script.strip():
             result = subprocess.run(['node', '-e', 'new(require("node:vm").Script)(require("node:fs").readFileSync(0,"utf8"))'], input=script, text=True, encoding='utf-8', capture_output=True)
             assert result.returncode == 0, f'{rel}, script {index}: {result.stderr}'
+    assert sum('id="schema-identite"' in attrs for attrs, _ in scripts) == 1, rel
 
 # Behaviour is covered by fiabilite-accueil.test.cjs, rather than requiring
 # known-buggy historical implementations to stay byte-for-byte identical.

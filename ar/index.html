@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061c47">
-<title>CapAsfar · رحلات فرنسا وبلجيكا والمغرب العربي: حضّر وقارن</title>
-<meta name="description" content="CapAsfar، للمسافرين من فرنسا وبلجيكا، وللمغاربيين المقيمين بالخارج ولكل المسافرين إلى المغرب أو الجزائر أو تونس: حضّر رحلتك، افتح مواقع الأسعار وقارن التكلفة الحقيقية مع الأمتعة والرسوم.">
+<title>CapAsfar · رحلات فرنسا وبلجيكا والمغرب العربي بسعرها الحقيقي</title>
+<meta name="description" content="خطط لرحلتك إلى المغرب أو الجزائر أو تونس، وافتح مواقع مقارنة الأسعار واحسب التكلفة الحقيقية، بما فيها الأمتعة والرسوم.">
 <!-- Aperçu affiché quand le lien est partagé (WhatsApp, Facebook, X). Ces adresses changent avec le nom de domaine. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_MA">
@@ -342,6 +342,37 @@
 </script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
 <link rel="stylesheet" href="/accueil.css?v=512d9221">
+<script type="application/ld+json" id="schema-identite">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://capasfar.com/#organisation",
+      "name": "CapAsfar",
+      "url": "https://capasfar.com/",
+      "email": "contact@capasfar.com",
+      "image": "https://capasfar.com/apercu.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Casablanca",
+        "addressCountry": "MA"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://capasfar.com/#site",
+      "url": "https://capasfar.com/",
+      "name": "CapAsfar",
+      "inLanguage": "ar",
+      "description": "خطط لرحلة إلى المغرب أو الجزائر أو تونس واحسب تكلفتها الحقيقية، بما فيها الأمتعة والرسوم.",
+      "publisher": {
+        "@id": "https://capasfar.com/#organisation"
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">انتقل إلى المحتوى</a>
@@ -579,7 +610,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=20ff68ad"></script>
+<script src="../langues.js?v=e995e997"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>

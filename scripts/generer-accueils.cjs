@@ -46,6 +46,14 @@ function produire(langue) {
   t = remplacer(t, /(<meta property="og:url" content=")[^"]*/, `$1${adresse}`);
   t = remplacer(t, /(<link rel="canonical" href=")[^"]*/, `$1${adresse}`);
   t = remplacer(t, /src="consent\.js/, 'src="../consent.js');
+  t = remplacer(t, /(<script type="application\/ld\+json" id="schema-identite">)\s*([\s\S]*?)\s*(<\/script>)/,
+    (m, ouverture, json, fermeture) => {
+      const identite = JSON.parse(json);
+      const siteWeb = identite['@graph'].find(element => element['@type'] === 'WebSite');
+      siteWeb.inLanguage = langue;
+      siteWeb.description = exiger(siteWeb.description);
+      return `${ouverture}\n${JSON.stringify(identite, null, 2).replace(/</g, '\\u003c')}\n${fermeture}`;
+    });
 
   // Corps : les textes et les attributs lus par les visiteurs, modèles compris. Scripts, styles et commentaires restent tels quels.
   const morceaux = corps.split(/(<!--[\s\S]*?-->|<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<[^>]+>)/);
