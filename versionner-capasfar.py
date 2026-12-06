@@ -18,7 +18,7 @@ AFTER_FLIGHT = {
            'calculer le budget', ', ', ' et '),
     'en': ('After the flight', 'Check the visa requirements', 'find a hotel near the mosque',
            'calculate the budget', ', ', ' and '),
-    'ar': ('بعد الرحلة', 'تحقّق من إجراءات التأشيرة', 'ابحث عن فندق قريب من المسجد',
+    'ar': ('بعد حجز الطيران', 'تحقّق من إجراءات التأشيرة', 'ابحث عن فندق قريب من الحرم',
            'احسب ميزانيتك', '، ', '، ثم '),
 }
 
