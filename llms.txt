@@ -1,0 +1,43 @@
+# CapAsfar
+
+> Site gratuit pour préparer un vol et comparer son vrai prix, bagages et frais compris.
+> Pour les voyageurs de France et de Belgique, les Marocains résidant à l'étranger
+> et tous ceux qui partent vers le Maroc, l'Algérie ou la Tunisie. En français, anglais et arabe.
+
+## Ce que fait le site
+- Prépare une recherche de vols une seule fois et ouvre les sites de prix ; certains reçoivent le trajet déjà rempli.
+- Calcule le coût total d'une offre à partir des montants saisis par le voyageur (valise, siège, frais de paiement).
+- Publie des guides par trajet : compagnies, bagages compris, points à vérifier, avec la source et la date de chaque relevé.
+- Explique comment préparer la Omra : visa, Nusuk et Rawdah, vols vers Djeddah et Médine, logement, eau de Zamzam, dates 2027, avec les sources officielles.
+
+## Ce que le site ne fait pas
+- Ne vend aucun billet, aucun hôtel, aucun visa ni aucun forfait.
+- N'encaisse aucun paiement sur le site.
+- Ne propose aucune assurance.
+- Les règles de bagages changent : le billet et le site de la compagnie font foi.
+
+## Financement
+Certains boutons sont des liens partenaires (Aviasales et Airalo, programme Travelpayouts)
+qui peuvent rapporter une commission à CapAsfar.
+CapAsfar vend aussi un kit Omra à imprimer (guide PDF et classeur Excel), sur Gumroad et Etsy.
+
+## Pages principales
+- Accueil et comparateur : https://capasfar.com/
+- Préparer sa Omra : https://capasfar.com/omra
+- Tous les guides : https://capasfar.com/guides
+- Vol Casablanca – Paris : https://capasfar.com/vol-casablanca-paris
+- Vol Paris – Marrakech : https://capasfar.com/vol-paris-marrakech
+- Vol Casablanca – Istanbul : https://capasfar.com/vol-casablanca-istanbul
+- Vol Casablanca – Dubaï : https://capasfar.com/vol-casablanca-dubai
+- Vol Omra depuis Casablanca : https://capasfar.com/vol-omra-casablanca-djeddah-medine
+- Vol Omra depuis Paris : https://capasfar.com/vol-omra-paris-djeddah-medine
+- Vol Omra depuis Bruxelles : https://capasfar.com/vol-omra-bruxelles-djeddah-medine
+- Vol Omra depuis Lyon : https://capasfar.com/vol-omra-lyon-djeddah-medine
+- Vol Omra depuis Marseille : https://capasfar.com/vol-omra-marseille-djeddah-medine
+
+## Autres langues
+- English: https://capasfar.com/en/
+- العربية: https://capasfar.com/ar/
+
+## Contact
+contact@capasfar.com · éditeur basé à Casablanca, Maroc

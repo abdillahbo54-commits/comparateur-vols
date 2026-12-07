@@ -7,11 +7,14 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ('langues.js', 'aeroports.js', 'guide.css', 'consent.js', 'accueil.css', 'compagnies-trajets.js')
 FAQ_SCRIPT = re.compile(r'<script type="application/ld\+json" id="schema-faq">\n.*?</script>\n', re.S)
+ASSET_VERSION = re.compile(r'((?:src|href)="[^"\n]+\.(?:css|js))\?v=[0-9a-f]+"')
+SITEMAP_LOC = re.compile(r'^(    <loc>([^<]+)</loc>)(?:\n    <lastmod>[^<]+</lastmod>)?$', re.M)
 GUIDE_LINKS = re.compile(r'^    <p id="apres-le-vol">[^\n]*</p>\n', re.M)
 AFTER_FLIGHT = {
     'fr': ('Après le vol', 'Vérifier les formalités de visa', 'chercher un hôtel près de la mosquée',
@@ -102,6 +105,47 @@ def generate_guide_links(page, lang):
     return content + paragraph + closing + footer
 
 
+def git_output(*args):
+    return subprocess.run(
+        ['git', *args], cwd=ROOT, check=True, capture_output=True, encoding='utf-8',
+    ).stdout
+
+
+def page_lastmod(path):
+    """Date the last committed HTML change, ignoring asset version parameters."""
+    revisions = git_output('log', '--first-parent', '--format=%H %as', '--', path)
+    current = changed = None
+    for entry in revisions.splitlines():
+        revision, date = entry.split()
+        page = ASSET_VERSION.sub(r'\g<1>"', git_output('show', f'{revision}:{path}'))
+        if current is not None and page != current:
+            return changed
+        current, changed = page, date
+    if changed is None:
+        raise ValueError(f'No committed history for {path}')
+    return changed
+
+
+def generate_sitemap_lastmod():
+    """Run on committed pages, then amend the content commit with the sitemap."""
+    if not (ROOT / '.git').exists():
+        return
+    sitemap_path = ROOT / 'sitemap.xml'
+    sitemap = sitemap_path.read_text(encoding='utf-8')
+
+    def add_date(match):
+        path = urlsplit(match[2]).path.lstrip('/')
+        filename = path + ('index.html' if not path or path.endswith('/') else '.html')
+        return f'{match[1]}\n    <lastmod>{page_lastmod(filename)}</lastmod>'
+
+    generated, count = SITEMAP_LOC.subn(add_date, sitemap)
+    if not count:
+        raise ValueError('No URLs found in sitemap.xml')
+    if generated != sitemap:
+        sitemap_path.write_text(generated, encoding='utf-8', newline='\n')
+        print('Mis à jour : sitemap.xml')
+
+
 def main():
     subprocess.run(['node', str(ROOT / 'scripts/generer-accueils.cjs')], cwd=ROOT, check=True)
     versions = {
@@ -133,6 +177,8 @@ def main():
         raise ValueError(f'Références introuvables : {sorted(missing)}')
     if incomplete:
         print('Passages à compléter avant publication :', ', '.join(incomplete))
+
+    generate_sitemap_lastmod()
 
 
 if __name__ == '__main__':

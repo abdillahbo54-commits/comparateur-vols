@@ -79,7 +79,12 @@ function produire(langue) {
   for (const nom of ["langues.js", "aeroports.js"]) c = remplacer(c, new RegExp(`src="${nom.replace(".", "\\.")}`), `src="../${nom}`);
 
   fs.mkdirSync(path.join(site, langue), {recursive: true});
-  fs.writeFileSync(path.join(site, langue, "index.html"), t + "</head>" + c);
+  const destination = path.join(site, langue, "index.html");
+  const accueil = t + "</head>" + c;
+  if (!fs.existsSync(destination) ||
+      fs.readFileSync(destination, "utf8").replace(/\r\n/g, "\n") !== accueil.replace(/\r\n/g, "\n")) {
+    fs.writeFileSync(destination, accueil);
+  }
 
   // Textes français restés dans la page produite : à relire.
   const restes = morceaux.filter((m, i) => i % 2 === 0 && /\p{L}{3}/u.test(m) && traduire(decoder(m)) === null).map(m => m.trim());
