@@ -62,6 +62,7 @@ const TRADUCTIONS = {
   "Outils pour la Omra": ["Umrah tools", "أدوات التحضير للعمرة"],
   "Vols Djeddah / Médine": ["Jeddah / Medina flights", "رحلات جدة / المدينة المنورة"],
   "Comparer les hôtels": ["Compare hotels", "قارن الفنادق"],
+  "Hôtels": ["Hotels", "الفنادق"],
   "Préparer mon budget": ["Plan my budget", "خطط لميزانيتي"],
   "Eau de Zamzam": ["Zamzam water", "ماء زمزم"],
   "Tous les guides": ["All guides", "جميع الأدلة"],
