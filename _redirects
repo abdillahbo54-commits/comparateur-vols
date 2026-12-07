@@ -2,3 +2,4 @@
 /vol-casablanca-paris-en.html /en/vol-casablanca-paris 301
 /vol-casablanca-paris-ar /ar/vol-casablanca-paris 301
 /vol-casablanca-paris-ar.html /ar/vol-casablanca-paris 301
+/hotels/hotel/* /hotels/hotel/[id] 200

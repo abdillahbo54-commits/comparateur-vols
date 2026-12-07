@@ -249,6 +249,10 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/omra"/>
   </url>
   <url>
+    <loc>https://capasfar.com/hotels/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://capasfar.com/en/omra</loc>
     <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/omra"/>
