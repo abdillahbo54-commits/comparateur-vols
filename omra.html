@@ -27,6 +27,7 @@
 {"@type":"ListItem","position":2,"name":"Préparer sa Omra","item":"https://capasfar.com/omra"}]}
 </script>
 <link rel="stylesheet" href="guide.css?v=8c889622">
+<style>.choix-hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 6px}.choix-hotel{display:flex;flex-direction:column;gap:6px;padding:16px;border:1.5px solid var(--bord);border-radius:14px;background:#fff;color:var(--texte);text-decoration:none}.choix-hotel:hover,.choix-hotel:focus-visible{border-color:var(--bleu)}.choix-titre{font-weight:800;font-size:1.08rem;color:var(--nuit)}.choix-action{margin-top:auto;padding-top:6px;font-weight:700;color:var(--bleu)}.choix-action::after{content:" →"}</style>
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
 <script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
@@ -259,10 +260,11 @@
       <li>l'accès en fauteuil roulant, pour les personnes âgées ;</li>
       <li>les repas sur place ou à proximité, et l'existence d'une navette.</li>
     </ul>
-    <p class="lien-hotels-distance"><a href="/hotels/">Trouver un hôtel près des mosquées</a> : hôtels de Médine et de La Mecque classés par distance à pied jusqu’à une entrée de la mosquée, mesurée sur carte.</p>
-    <h3>Comparer les hôtels</h3>
-    <p>Choisissez votre ville et vos critères, puis consultez les sites proposés. Vous pouvez aussi explorer les hôtels sans dates. Chaque site s’ouvre dans un nouvel onglet.</p>
-    <p class="aide-hotels" id="aideHotels">Ce formulaire concerne les adultes. Si vous voyagez avec des enfants, ajoutez-les avec leur âge sur le site choisi. Les sites peuvent modifier les critères transmis : vérifiez la ville, les dates, les voyageurs et le prix total avant de réserver.</p>
+    <div class="choix-hotels">
+      <a class="choix-hotel" href="/hotels/"><span class="choix-titre">Par distance à pied</span><span>Liste et carte des hôtels de Médine et de La Mecque, classés par distance jusqu’à une porte de la mosquée, avec les étoiles.</span><span class="choix-action">Voir les hôtels près des mosquées</span></a>
+      <a class="choix-hotel" href="#hotels"><span class="choix-titre">Par dates et par prix</span><span>Choisissez la ville et vos dates, puis comparez les prix sur Booking.com, Agoda ou Trip.com.</span><span class="choix-action">Remplir le formulaire</span></a>
+    </div>
+    <p class="aide-hotels" id="aideHotels">Formulaire pour adultes : ajoutez les enfants et leur âge sur le site choisi. Vérifiez la ville, les dates et le prix total avant de réserver.</p>
     <form class="omra-hotel" id="hotels" aria-describedby="aideHotels">
       <p class="etat-hotels" id="etatHotels" role="status" aria-live="polite"></p>
       <label class="omra-depart"><span>Ville</span>
