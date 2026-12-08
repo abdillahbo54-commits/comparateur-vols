@@ -105,6 +105,7 @@
   ]
 }
 </script>
+<style>.choix-hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 6px}.choix-hotel{display:flex;flex-direction:column;gap:6px;padding:16px;border:1.5px solid var(--bord);border-radius:14px;background:#fff;color:var(--texte);text-decoration:none}.choix-hotel:hover,.choix-hotel:focus-visible{border-color:var(--bleu)}.choix-titre{font-weight:800;font-size:1.08rem;color:var(--nuit)}.choix-action{margin-top:auto;padding-top:6px;font-weight:700;color:var(--bleu)}.choix-action::after{content:" ←"}</style>
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">انتقل إلى المحتوى</a>
@@ -259,6 +260,10 @@
       <li>الولوج بالكرسي المتحرك، لكبار السن؛</li>
       <li>الوجبات في الفندق أو بالقرب منه، ووجود حافلة نقل.</li>
     </ul>
+    <div class="choix-hotels">
+      <a class="choix-hotel" href="/ar/hotels/"><span class="choix-titre">حسب المسافة سيراً</span><span>قائمة وخريطة لفنادق المدينة المنورة ومكة المكرمة، مرتبة حسب المسافة حتى أحد أبواب المسجد، مع النجوم.</span><span class="choix-action">عرض الفنادق القريبة من المسجدين</span></a>
+      <a class="choix-hotel" href="#hotels"><span class="choix-titre">حسب التواريخ والسعر</span><span>اختر المدينة وتواريخك، ثم قارن الأسعار على Booking.com أو Agoda أو Trip.com.</span><span class="choix-action">املأ النموذج</span></a>
+    </div>
     <h3>قارن الفنادق</h3>
     <p>اختر المدينة ومعايير البحث ثم افتح المواقع المقترحة. يمكنك أيضاً تصفح الفنادق دون تواريخ. يُفتح كل موقع في علامة تبويب جديدة.</p>
     <p class="aide-hotels" id="aideHotels">هذا النموذج للبالغين. إذا كنت تسافر مع أطفال، فأضفهم مع أعمارهم في الموقع المختار. قد تغيّر المواقع معايير البحث المرسلة: تحقّق من المدينة والتواريخ والنزلاء والسعر الإجمالي قبل الحجز.</p>

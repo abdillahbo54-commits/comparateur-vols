@@ -250,7 +250,27 @@
   </url>
   <url>
     <loc>https://capasfar.com/hotels/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/hotels/"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/en/hotels/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/hotels/"/>
+  </url>
+  <url>
+    <loc>https://capasfar.com/ar/hotels/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://capasfar.com/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://capasfar.com/en/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://capasfar.com/ar/hotels/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://capasfar.com/hotels/"/>
   </url>
   <url>
     <loc>https://capasfar.com/en/omra</loc>
