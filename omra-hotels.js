@@ -1,4 +1,8 @@
-// Liens sans commission, générés à partir de la saisie ; rien n'est enregistré.
+// Liens générés à partir de la saisie ; rien n'est enregistré.
+// Expedia est le seul lien partenaire (programme Expedia Group Travel Creator, accepté le 11 décembre 2026) :
+// format relevé dans le Link builder le 11 décembre 2026, la page expedia.fr d'arrivée est passée dans landingPage.
+// Recherche « La Mecque, Arabie saoudite » avec dates et adultes vérifiée par le propriétaire le 11 décembre 2026.
+// Booking.com, Agoda et Trip.com restent des liens simples, sans commission.
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
 // Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
 // Booking : destinations landmark 19036 et 21157 relevées dans le formulaire officiel le 5 décembre 2026.
@@ -12,10 +16,10 @@
   const form = document.getElementById("hotels");
   if (!form) return;
   const VILLES = {
-    mecque: {booking: "Makkah, Saudi Arabia", agoda: 78591, trip: 3744, carte: "hotels near Masjid al-Haram, Makkah",
+    mecque: {expedia: "La Mecque, Arabie saoudite", booking: "Makkah, Saudi Arabia", agoda: 78591, trip: 3744, carte: "hotels near Masjid al-Haram, Makkah",
       bookingProche: {id: "21157", nom: "Masjid Al Haram, La Mecque, Province de La Mecque, Arabie Saoudite"}, agodaProche: "128886",
       tripProche: "50~50~6780027*50*21.423658~39.8253597~Masjid al-Haram~6780027~1,14~1*14*1.0"},
-    medine: {booking: "Medina, Saudi Arabia", agoda: 23028, trip: 19744, carte: "hotels near Al-Masjid an-Nabawi, Medina",
+    medine: {expedia: "Médine, Arabie saoudite", booking: "Medina, Saudi Arabia", agoda: 23028, trip: 19744, carte: "hotels near Al-Masjid an-Nabawi, Medina",
       bookingProche: {id: "19036", nom: "Mosquée Masjid al-Nabawi, Médine, Province de Médine, Arabie Saoudite"}, agodaProche: "135486",
       tripProche: "50~50~6786502*50*24.4674061~39.6110589~Al Masjid-e-Nabawi~6786502~1,14~1*14*1.0"},
   };
@@ -24,7 +28,7 @@
   form.querySelectorAll("a[data-site]").forEach(a => { liens[a.dataset.site] = a; });
   const alerte = form.querySelector(".alerte-dates");
   const etat = form.querySelector(".etat-hotels");
-  const recherches = [liens.booking, liens.agoda, liens.trip];
+  const recherches = [liens.expedia, liens.booking, liens.agoda, liens.trip].filter(Boolean);
   const TEXTES = {
     fr: {
       sansDates: "Sans dates : les liens recherchent uniquement la destination, les adultes et les chambres. Choisissez vos dates pour comparer un même séjour.",
@@ -40,6 +44,7 @@
       petitdej: "Le petit-déjeuner est ajouté au lien Booking.com : sélectionnez-le sur Agoda et Trip.com.",
       verifier: "Sans dates, vérifiez que vos préférences sont bien cochées.",
       distance: "Proximité : 1 km depuis la mosquée demandé à Booking.com et Trip.com ; recherche autour de la mosquée sur Agoda, sans rayon de 1 km garanti.",
+      expedia: "Expedia reçoit la ville, les dates et les voyageurs, sans vos préférences : choisissez-les sur le site.",
     },
     en: {
       sansDates: "No dates: links search by destination, adults and rooms only. Choose dates to compare the same stay.",
@@ -55,6 +60,7 @@
       petitdej: "Breakfast is added to the Booking.com link: select it on Agoda and Trip.com.",
       verifier: "Without dates, check that your preferences are ticked.",
       distance: "Nearby: 1 km from the mosque requested on Booking.com and Trip.com; Agoda searches around the mosque, without a guaranteed 1 km radius.",
+      expedia: "Expedia receives the city, dates and travellers, but not your preferences: choose them on the site.",
     },
     ar: {
       sansDates: "بدون تواريخ: تبحث الروابط حسب الوجهة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
@@ -70,6 +76,7 @@
       petitdej: "أُضيف الفطور إلى رابط Booking.com: اختره داخل Agoda وTrip.com.",
       verifier: "بدون تواريخ، تأكّد من أن تفضيلاتك محددة.",
       distance: "القرب: يُطلب نطاق 1 كم من المسجد في Booking.com وTrip.com؛ أما Agoda فيبحث حول المسجد دون ضمان نطاق 1 كم.",
+      expedia: "يتلقى Expedia المدينة والتواريخ وعدد المسافرين دون تفضيلاتك: اخترها داخل الموقع.",
     },
   };
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -130,7 +137,8 @@
     const proche = Boolean(champ("proche")?.checked);
     const filtres = [annulation && "fc=2", petitdej && "mealplan=1", proche && "distance=1000"].filter(Boolean);
     const suite = [annulation && texte.annulation, petitdej && texte.petitdej,
-      (annulation || petitdej) && !arrivee && texte.verifier, proche && texte.distance]
+      (annulation || petitdej) && !arrivee && texte.verifier, proche && texte.distance,
+      liens.expedia && (annulation || petitdej || proche) && texte.expedia]
       .filter(Boolean).map(m => " " + m).join("");
     if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {
@@ -169,6 +177,14 @@
     const filtresTrip = [proche && v.tripProche, annulation && "23~10*23*10"].filter(Boolean);
     if (filtresTrip.length) t.set("listFilters", filtresTrip.join(","));
     liens.trip.href = "https://www.trip.com/hotels/list?" + t;
+
+    if (liens.expedia) {
+      const x = new URLSearchParams({destination: v.expedia, adults: adultes, rooms: chambres});
+      if (arrivee) { x.set("startDate", arrivee); x.set("endDate", depart); }
+      const e = new URLSearchParams({siteid: 1, landingPage: "https://www.expedia.fr/Hotel-Search?" + x,
+        camref: "1100l6AMgY", creativeref: "1100l86768", adref: "PZz13pyVXe"});
+      liens.expedia.href = "https://expedia.com/affiliate?" + e;
+    }
 
   }
   for (const a of recherches) {

@@ -19,7 +19,7 @@ function element(value = '') {
 function fixture(values = {}, lang = 'fr') {
   const fields = Object.fromEntries(Object.entries({ville:'mecque', arrivee:'', depart:'', adultes:'2', chambres:'1', ...values}).map(([k,v]) => [k,element(v)]));
   for (const n of ['annulation','petitdej','proche']) fields[n] = Object.assign(element(), {checked: Boolean(values[n])});
-  const links = Object.fromEntries(['booking','agoda','trip','carte'].map(k => [k, Object.assign(element(), {dataset:{site:k}})]));
+  const links = Object.fromEntries(['expedia','booking','agoda','trip','carte'].map(k => [k, Object.assign(element(), {dataset:{site:k}})]));
   const alert = Object.assign(element(), {id:'erreurHotels'}), status = Object.assign(element(), {id:'etatHotels'});
   const form = Object.assign(element(), {
     elements: fields,
@@ -34,7 +34,7 @@ function fixture(values = {}, lang = 'fr') {
   return {fields, links, alert, status, change() { form.events.input(); }};
 }
 function blocked(f) {
-  for (const k of ['booking','agoda','trip']) {
+  for (const k of ['expedia','booking','agoda','trip']) {
     assert.equal(f.links[k].href, undefined, k + ' must not navigate');
     assert.equal(f.links[k].attributes['aria-disabled'], 'true');
   }
@@ -210,4 +210,27 @@ test('messages are localised and links reference the accessible feedback', () =>
   assert.equal(en.links.booking.attributes['aria-describedby'], 'etatHotels erreurHotels');
   const ar = fixture({arrivee:'2027-02-10'}, 'ar');
   assert.match(ar.alert.textContent, /تاريخ الوصول/);
+});
+
+test('Expedia is a partner link wrapping an expedia.fr search with city, dates and travellers', () => {
+  const f = fixture({ville:'medine',arrivee:'2027-02-10',depart:'2027-02-17',adultes:'4',chambres:'2'});
+  const e = new URL(f.links.expedia.href);
+  assert.equal(e.origin + e.pathname, 'https://expedia.com/affiliate');
+  assert.equal(e.searchParams.get('camref'), '1100l6AMgY');
+  assert.equal(e.searchParams.get('creativeref'), '1100l86768');
+  assert.equal(e.searchParams.get('adref'), 'PZz13pyVXe');
+  const l = new URL(e.searchParams.get('landingPage'));
+  assert.equal(l.origin + l.pathname, 'https://www.expedia.fr/Hotel-Search');
+  assert.equal(l.searchParams.get('destination'), 'Médine, Arabie saoudite');
+  assert.equal(l.searchParams.get('startDate'), '2027-02-10');
+  assert.equal(l.searchParams.get('endDate'), '2027-02-17');
+  assert.equal(l.searchParams.get('adults'), '4');
+  assert.equal(l.searchParams.get('rooms'), '2');
+  const sans = new URL(new URL(fixture().links.expedia.href).searchParams.get('landingPage')).searchParams;
+  assert.equal(sans.get('destination'), 'La Mecque, Arabie saoudite');
+  assert.equal(sans.has('startDate'), false);
+});
+test('preferences are announced as not passed to Expedia', () => {
+  assert.match(fixture({annulation:true}).status.textContent, /Expedia reçoit la ville/);
+  assert.doesNotMatch(fixture().status.textContent, /Expedia/);
 });
