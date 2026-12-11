@@ -1,7 +1,8 @@
 // Liens générés à partir de la saisie ; rien n'est enregistré.
 // Expedia est le seul lien partenaire (programme Expedia Group Travel Creator, accepté le 11 décembre 2026) :
 // format relevé dans le Link builder le 11 décembre 2026, la page expedia.fr d'arrivée est passée dans landingPage.
-// Recherche « La Mecque, Arabie saoudite » avec dates et adultes vérifiée par le propriétaire le 11 décembre 2026.
+// Recherches « La Mecque » et « Médine, Arabie saoudite » avec dates et adultes vérifiées par le propriétaire le 11 décembre 2026.
+// Le paramètre rooms=2 n'a pas été pris en compte (1 chambre affichée) : le nombre de chambres n'est pas transmis.
 // Booking.com, Agoda et Trip.com restent des liens simples, sans commission.
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
 // Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
@@ -44,7 +45,8 @@
       petitdej: "Le petit-déjeuner est ajouté au lien Booking.com : sélectionnez-le sur Agoda et Trip.com.",
       verifier: "Sans dates, vérifiez que vos préférences sont bien cochées.",
       distance: "Proximité : 1 km depuis la mosquée demandé à Booking.com et Trip.com ; recherche autour de la mosquée sur Agoda, sans rayon de 1 km garanti.",
-      expedia: "Expedia reçoit la ville, les dates et les voyageurs, sans vos préférences : choisissez-les sur le site.",
+      expedia: "Expedia reçoit la ville, les dates et les adultes, sans vos préférences : choisissez-les sur le site.",
+      expediaChambres: "Sur Expedia, choisissez le nombre de chambres sur le site : il n'est pas transmis.",
     },
     en: {
       sansDates: "No dates: links search by destination, adults and rooms only. Choose dates to compare the same stay.",
@@ -60,7 +62,8 @@
       petitdej: "Breakfast is added to the Booking.com link: select it on Agoda and Trip.com.",
       verifier: "Without dates, check that your preferences are ticked.",
       distance: "Nearby: 1 km from the mosque requested on Booking.com and Trip.com; Agoda searches around the mosque, without a guaranteed 1 km radius.",
-      expedia: "Expedia receives the city, dates and travellers, but not your preferences: choose them on the site.",
+      expedia: "Expedia receives the city, dates and adults, but not your preferences: choose them on the site.",
+      expediaChambres: "On Expedia, choose the number of rooms on the site: it is not passed on.",
     },
     ar: {
       sansDates: "بدون تواريخ: تبحث الروابط حسب الوجهة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
@@ -76,7 +79,8 @@
       petitdej: "أُضيف الفطور إلى رابط Booking.com: اختره داخل Agoda وTrip.com.",
       verifier: "بدون تواريخ، تأكّد من أن تفضيلاتك محددة.",
       distance: "القرب: يُطلب نطاق 1 كم من المسجد في Booking.com وTrip.com؛ أما Agoda فيبحث حول المسجد دون ضمان نطاق 1 كم.",
-      expedia: "يتلقى Expedia المدينة والتواريخ وعدد المسافرين دون تفضيلاتك: اخترها داخل الموقع.",
+      expedia: "يتلقى Expedia المدينة والتواريخ وعدد البالغين دون تفضيلاتك: اخترها داخل الموقع.",
+      expediaChambres: "في Expedia، اختر عدد الغرف داخل الموقع: لا يُنقل إليه.",
     },
   };
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -138,7 +142,8 @@
     const filtres = [annulation && "fc=2", petitdej && "mealplan=1", proche && "distance=1000"].filter(Boolean);
     const suite = [annulation && texte.annulation, petitdej && texte.petitdej,
       (annulation || petitdej) && !arrivee && texte.verifier, proche && texte.distance,
-      liens.expedia && (annulation || petitdej || proche) && texte.expedia]
+      liens.expedia && (annulation || petitdej || proche) && texte.expedia,
+      liens.expedia && chambres > 1 && texte.expediaChambres]
       .filter(Boolean).map(m => " " + m).join("");
     if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
     for (const a of recherches) {
@@ -179,7 +184,7 @@
     liens.trip.href = "https://www.trip.com/hotels/list?" + t;
 
     if (liens.expedia) {
-      const x = new URLSearchParams({destination: v.expedia, adults: adultes, rooms: chambres});
+      const x = new URLSearchParams({destination: v.expedia, adults: adultes});
       if (arrivee) { x.set("startDate", arrivee); x.set("endDate", depart); }
       const e = new URLSearchParams({siteid: 1, landingPage: "https://www.expedia.fr/Hotel-Search?" + x,
         camref: "1100l6AMgY", creativeref: "1100l86768", adref: "PZz13pyVXe"});

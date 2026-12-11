@@ -225,12 +225,13 @@ test('Expedia is a partner link wrapping an expedia.fr search with city, dates a
   assert.equal(l.searchParams.get('startDate'), '2027-02-10');
   assert.equal(l.searchParams.get('endDate'), '2027-02-17');
   assert.equal(l.searchParams.get('adults'), '4');
-  assert.equal(l.searchParams.get('rooms'), '2');
+  assert.equal(l.searchParams.has('rooms'), false);
   const sans = new URL(new URL(fixture().links.expedia.href).searchParams.get('landingPage')).searchParams;
   assert.equal(sans.get('destination'), 'La Mecque, Arabie saoudite');
   assert.equal(sans.has('startDate'), false);
 });
-test('preferences are announced as not passed to Expedia', () => {
+test('preferences and extra rooms are announced as not passed to Expedia', () => {
   assert.match(fixture({annulation:true}).status.textContent, /Expedia reçoit la ville/);
+  assert.match(fixture({chambres:'2'}).status.textContent, /nombre de chambres/);
   assert.doesNotMatch(fixture().status.textContent, /Expedia/);
 });
