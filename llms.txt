@@ -1,43 +1,54 @@
 # CapAsfar
 
-> Site gratuit pour préparer un vol et comparer son vrai prix, bagages et frais compris.
-> Pour les voyageurs de France et de Belgique, les Marocains résidant à l'étranger
-> et tous ceux qui partent vers le Maroc, l'Algérie ou la Tunisie. En français, anglais et arabe.
+> Site gratuit pour préparer un vol et comparer son vrai prix, bagages et frais compris, et pour préparer sa Omra. Pour les voyageurs de France et de Belgique, les Marocains résidant à l'étranger et tous ceux qui partent vers le Maroc, l'Algérie ou la Tunisie. En français, anglais et arabe.
 
-## Ce que fait le site
+Ce que fait le site :
+
 - Prépare une recherche de vols une seule fois et ouvre les sites de prix ; certains reçoivent le trajet déjà rempli.
 - Calcule le coût total d'une offre à partir des montants saisis par le voyageur (valise, siège, frais de paiement).
 - Publie des guides par trajet : compagnies, bagages compris, points à vérifier, avec la source et la date de chaque relevé.
 - Explique comment préparer la Omra : visa, Nusuk et Rawdah, vols vers Djeddah et Médine, logement, eau de Zamzam, dates 2027, avec les sources officielles.
+- Classe les hôtels de Médine et de La Mecque par distance à pied mesurée sur carte jusqu'aux mosquées. Aucun hôtel ne paie sa place.
 
-## Ce que le site ne fait pas
+Ce que le site ne fait pas :
+
 - Ne vend aucun billet, aucun hôtel, aucun visa ni aucun forfait.
 - N'encaisse aucun paiement sur le site.
 - Ne propose aucune assurance.
 - Les règles de bagages changent : le billet et le site de la compagnie font foi.
 
-## Financement
-Certains boutons sont des liens partenaires (Aviasales et Airalo, programme Travelpayouts)
-qui peuvent rapporter une commission à CapAsfar.
-CapAsfar vend aussi un kit Omra à imprimer (guide PDF et classeur Excel), sur Gumroad et Etsy.
+Financement : certains boutons sont des liens partenaires (Aviasales et Airalo, programme Travelpayouts) qui peuvent rapporter une commission à CapAsfar. CapAsfar vend aussi un kit Omra à imprimer (guide PDF et classeur Excel), sur Gumroad et Etsy.
+
+Contact : contact@capasfar.com · éditeur basé à Casablanca, Maroc.
 
 ## Pages principales
-- Accueil et comparateur : https://capasfar.com/
-- Préparer sa Omra : https://capasfar.com/omra
-- Tous les guides : https://capasfar.com/guides
-- Vol Casablanca – Paris : https://capasfar.com/vol-casablanca-paris
-- Vol Paris – Marrakech : https://capasfar.com/vol-paris-marrakech
-- Vol Casablanca – Istanbul : https://capasfar.com/vol-casablanca-istanbul
-- Vol Casablanca – Dubaï : https://capasfar.com/vol-casablanca-dubai
-- Vol Omra depuis Casablanca : https://capasfar.com/vol-omra-casablanca-djeddah-medine
-- Vol Omra depuis Paris : https://capasfar.com/vol-omra-paris-djeddah-medine
-- Vol Omra depuis Bruxelles : https://capasfar.com/vol-omra-bruxelles-djeddah-medine
-- Vol Omra depuis Lyon : https://capasfar.com/vol-omra-lyon-djeddah-medine
-- Vol Omra depuis Marseille : https://capasfar.com/vol-omra-marseille-djeddah-medine
+
+- [Accueil et comparateur](https://capasfar.com/): préparer une recherche de vols et calculer le vrai prix d'une offre
+- [Préparer sa Omra](https://capasfar.com/omra): le parcours en 6 étapes, du visa au retour, avec les sources officielles
+- [Hôtels près des mosquées](https://capasfar.com/hotels/): hôtels de Médine et de La Mecque classés par distance à pied
+- [Comment nous mesurons les distances](https://capasfar.com/hotels/methode): méthode et limites des mesures des hôtels
+- [Aéroport de Djeddah – La Mecque](https://capasfar.com/omra#aeroport): les moyens de transport depuis l'aéroport, dans le guide Omra
+- [Internet sur place : une eSIM](https://capasfar.com/omra#internet): avoir des données mobiles pendant la Omra, dans le guide Omra
+- [Tous les guides](https://capasfar.com/guides): la liste des guides par trajet
+
+## Guides par trajet
+
+- [Vol Casablanca – Paris](https://capasfar.com/vol-casablanca-paris): compagnies, bagages et vrai prix
+- [Vol Paris – Marrakech](https://capasfar.com/vol-paris-marrakech): compagnies, bagages et vrai prix
+- [Vol Casablanca – Istanbul](https://capasfar.com/vol-casablanca-istanbul): compagnies, bagages et vrai prix
+- [Vol Casablanca – Dubaï](https://capasfar.com/vol-casablanca-dubai): compagnies, bagages et vrai prix
+- [Vol Omra depuis Casablanca](https://capasfar.com/vol-omra-casablanca-djeddah-medine): Djeddah ou Médine, bagages et Zamzam
+- [Vol Omra depuis Paris](https://capasfar.com/vol-omra-paris-djeddah-medine): Djeddah ou Médine, bagages et Zamzam
+- [Vol Omra depuis Bruxelles](https://capasfar.com/vol-omra-bruxelles-djeddah-medine): Djeddah ou Médine, bagages et Zamzam
+- [Vol Omra depuis Lyon](https://capasfar.com/vol-omra-lyon-djeddah-medine): Djeddah ou Médine, bagages et Zamzam
+- [Vol Omra depuis Marseille](https://capasfar.com/vol-omra-marseille-djeddah-medine): Djeddah ou Médine, bagages et Zamzam
 
 ## Autres langues
-- English: https://capasfar.com/en/
-- العربية: https://capasfar.com/ar/
 
-## Contact
-contact@capasfar.com · éditeur basé à Casablanca, Maroc
+- [English](https://capasfar.com/en/): the site in English, with the [Umrah guide](https://capasfar.com/en/omra) and the [hotels near the mosques](https://capasfar.com/en/hotels/)
+- [العربية](https://capasfar.com/ar/): الموقع بالعربية، مع [دليل العمرة](https://capasfar.com/ar/omra) و[الفنادق قرب الحرمين](https://capasfar.com/ar/hotels/)
+
+## Optional
+
+- [Mentions légales](https://capasfar.com/mentions-legales): éditeur et hébergement
+- [Confidentialité](https://capasfar.com/confidentialite): données, cookies et partenaires
