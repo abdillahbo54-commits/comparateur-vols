@@ -115,6 +115,13 @@
 .etape-illustree{display:flex;align-items:center;gap:10px}
 .etape-illustree>.icone-etape{box-sizing:content-box;padding:7px;border-radius:10px;background:var(--ciel)}
 .etape-illustree>span{min-width:0}
+/* Photos des deux mosquées : réelles (équipe CapAsfar ou licence libre), crédit affiché. */
+.deux-mosquees{display:grid;gap:20px;grid-template-columns:1fr}
+@media (min-width:700px){.deux-mosquees{grid-template-columns:1fr 1fr}}
+.deux-mosquees figure{margin:0}
+.deux-mosquees img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--ciel)}
+.deux-mosquees figcaption{margin-top:8px;font-size:.95rem;font-weight:600;line-height:1.45}
+.deux-mosquees .credit{display:block;margin-top:4px;font-size:.875rem;font-weight:400;line-height:1.55;color:var(--gris)}
 </style>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
 </head>
@@ -145,6 +152,21 @@
     </ol>
     <nav class="outils-omra" aria-label="Quick access to tools"><a href="./?de=PAR&amp;vers=JED">Flights to Jeddah</a><a href="#hotels">Hotels</a><a href="#budget">Budget</a><a href="#liste">Checklist</a></nav>
     <p class="lien-questions"><a href="#questions">Frequently asked questions</a></p>
+  </section>
+
+  <section class="carte" id="mosquees" aria-labelledby="titre-mosquees">
+    <h2 id="titre-mosquees">The two mosques</h2>
+    <p>Makkah and Medina, the two cities of your stay.</p>
+    <div class="deux-mosquees">
+      <figure>
+        <img src="/assets/omra/mecque-2025-960.webp" srcset="/assets/omra/mecque-2025-480.webp 480w, /assets/omra/mecque-2025-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="lazy" decoding="async" alt="The Kaaba and the courtyard of the Haram mosque, with worshippers at prayer.">
+        <figcaption>Makkah: the Kaaba and the Haram mosque (2025).<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:%D8%B5%D8%AD%D9%86_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D9%81_%D8%AE%D9%84%D8%A7%D9%84_%D8%A5%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg" rel="noopener">Saudi Press Agency (SPA)</a>, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" rel="license noopener">CC BY-SA 4.0</a>, cropped</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/omra/medine-capasfar-960.webp" srcset="/assets/omra/medine-capasfar-480.webp 480w, /assets/omra/medine-capasfar-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="lazy" decoding="async" alt="The Prophet’s Mosque in Medina, with the green dome and the minarets, under a blue sky.">
+        <figcaption>Medina: the Prophet’s Mosque and the green dome.<span class="credit">Photo: CapAsfar team</span></figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="carte" id="quand">
