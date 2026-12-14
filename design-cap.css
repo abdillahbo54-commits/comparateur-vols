@@ -1,5 +1,5 @@
-/* Proposition de direction visuelle CapAsfar — accueil et parcours Omra uniquement. */
-.design-accueil,.design-omra{
+/* Proposition de direction visuelle CapAsfar — accueil, parcours Omra, guides et pages d’information. */
+.design-accueil,.design-omra,.design-guide{
   --fond-page:#f5f7fa;
   --encre:#061c47;
   --nuit:#0b2e6f;
@@ -11,30 +11,30 @@
   --bord:#d9e2ef;
   background:var(--fond-page);
 }
-.design-accueil>header,.design-omra>header.simple{
+.design-accueil>header,.design-guide>header,:is(.design-omra,.design-guide)>header.simple{
   color:#fff;
   background:linear-gradient(155deg,var(--encre) 8%,var(--nuit) 100%);
   border-bottom:0;
   padding:16px 24px 36px;
   text-align:start;
 }
-.design-accueil>header::before,.design-omra>header::before{
+.design-accueil>header::before,:is(.design-omra,.design-guide)>header::before{
   opacity:.65;
 }
-.design-accueil .horizon,.design-omra .horizon{
+.design-accueil .horizon,:is(.design-omra,.design-guide) .horizon{
   display:block;
   height:24px;
   fill:var(--fond-page);
 }
 .design-accueil .decor{opacity:.4}
-.design-accueil .barre,.design-omra .barre{
+.design-accueil .barre,:is(.design-omra,.design-guide) .barre{
   max-width:1072px;
   margin:0 auto 32px;
   padding-bottom:14px;
   border-bottom:1px solid rgba(207,224,255,.25);
   gap:10px 22px;
 }
-.design-accueil .marque,.design-omra .marque{
+.design-accueil .marque,:is(.design-omra,.design-guide) .marque{
   background:transparent;
   color:#fff;
   padding:0;
@@ -42,28 +42,28 @@
   font-size:1.25rem;
   white-space:nowrap;
 }
-.design-accueil .marque svg,.design-omra .marque svg{width:30px;height:30px}
-.design-accueil .langues a,.design-omra .langues a{
+.design-accueil .marque svg,:is(.design-omra,.design-guide) .marque svg{width:30px;height:30px}
+.design-accueil .langues a,:is(.design-omra,.design-guide) .langues a{
   color:#fff;
   border:1px solid rgba(207,224,255,.45);
   background:transparent;
   min-height:40px;
 }
-.design-accueil .langues a[aria-current],.design-omra .langues a[aria-current]{
+.design-accueil .langues a[aria-current],:is(.design-omra,.design-guide) .langues a[aria-current]{
   background:var(--soleil);
   border-color:var(--soleil);
   color:var(--encre);
 }
-.design-accueil .langues a:hover,.design-omra .langues a:hover{
+.design-accueil .langues a:hover,:is(.design-omra,.design-guide) .langues a:hover{
   border-color:var(--soleil);
 }
 .design-accueil .navigation-accueil a,.design-accueil .navigation-accueil button,
-.design-omra .navigation-outils a{
+:is(.design-omra,.design-guide) .navigation-outils a{
   color:#fff;
   text-decoration:none;
 }
 .design-accueil .navigation-accueil [aria-current],
-.design-omra .navigation-outils [aria-current]{
+:is(.design-omra,.design-guide) .navigation-outils [aria-current]{
   color:var(--soleil);
   text-decoration:underline;
   text-decoration-color:var(--soleil);
@@ -71,14 +71,14 @@
   text-underline-offset:6px;
 }
 .design-accueil .navigation-accueil a:hover,.design-accueil .navigation-accueil button:hover,
-.design-omra .navigation-outils a:hover{background:rgba(255,255,255,.1);color:#fff}
-.design-accueil header :focus-visible,.design-omra header :focus-visible{outline-color:var(--soleil)}
-.design-accueil header h1,.design-omra header h1{
+:is(.design-omra,.design-guide) .navigation-outils a:hover{background:rgba(255,255,255,.1);color:#fff}
+.design-accueil header :focus-visible,:is(.design-omra,.design-guide) header :focus-visible{outline-color:var(--soleil)}
+.design-accueil header h1,:is(.design-omra,.design-guide) header h1{
   color:#fff;
   line-height:1.12;
   letter-spacing:-.035em;
 }
-.design-accueil header .introduction-texte>p,.design-omra header>p{
+.design-accueil header .introduction-texte>p,:is(.design-omra,.design-guide) header>p{
   color:var(--brume);
   line-height:1.6;
 }
@@ -136,23 +136,23 @@
 .design-accueil .omra-intro .principal:hover{background:#ffd67e}
 
 /* Parcours Omra : repères visuels du lot 1 conservés, mise en page plus compacte. */
-.design-omra>header.simple{
+:is(.design-omra,.design-guide)>header.simple{
   padding-bottom:26px;
 }
-.design-omra header .barre:has(+ .navigation-outils){
+:is(.design-omra,.design-guide) header .barre:has(+ .navigation-outils){
   margin-bottom:10px;
 }
-.design-omra .navigation-outils{
+:is(.design-omra,.design-guide) .navigation-outils{
   max-width:1072px;
   justify-content:flex-start;
   margin:0 auto 26px;
   gap:4px 14px;
 }
-.design-omra header h1,.design-omra header>p{
+:is(.design-omra,.design-guide) header h1,:is(.design-omra,.design-guide) header>p{
   max-width:1072px;
   margin-inline:auto;
 }
-.design-omra header>p{
+:is(.design-omra,.design-guide) header>p{
   margin-top:10px;
 }
 .design-omra main{
@@ -160,11 +160,11 @@
   padding:0 24px 44px;
   gap:24px;
 }
-.design-omra .carte{
+:is(.design-omra,.design-guide) .carte{
   border-radius:16px;
   box-shadow:none;
 }
-.design-omra .carte.depart{
+:is(.design-omra,.design-guide) .carte.depart{
   margin-top:18px;
   box-shadow:0 12px 30px -26px rgba(6,28,71,.3);
 }
@@ -203,16 +203,16 @@
 .design-omra section.carte[id]{
   scroll-margin-top:16px;
 }
-.design-omra .carte h2{
+:is(.design-omra,.design-guide) .carte h2{
   color:var(--encre);
 }
-.design-omra .carte h3{
+:is(.design-omra,.design-guide) .carte h3{
   color:var(--nuit);
 }
-.design-omra .carte .defile{
+:is(.design-omra,.design-guide) .carte .defile{
   border-radius:8px;
 }
-.design-omra thead{
+:is(.design-omra,.design-guide) thead{
   background:#f1f5fb;
 }
 .design-omra .choix-hotel{
@@ -228,23 +228,23 @@
   .design-accueil .introduction .borne{font-size:1.75rem}
 }
 @media(max-width:760px){
-  .design-accueil>header,.design-omra>header.simple{padding:12px 16px 22px}
-  .design-accueil .barre,.design-omra .barre{margin-bottom:20px;padding-bottom:8px;gap:8px 10px}
-  .design-accueil .marque,.design-omra .marque{font-size:1.12rem;padding:0}
-  .design-accueil .horizon,.design-omra .horizon{height:16px}
-  .design-accueil .marque svg,.design-omra .marque svg{width:26px;height:26px}
-  .design-accueil .langues a,.design-omra .langues a{min-height:40px;padding:4px 7px;font-size:.76rem}
-  .design-accueil header h1,.design-omra header h1{font-size:clamp(1.7rem,6vw,2.25rem)}
-  .design-accueil header .introduction-texte>p,.design-omra header>p{font-size:.94rem;margin-top:10px;line-height:1.5}
+  .design-accueil>header,.design-guide>header,:is(.design-omra,.design-guide)>header.simple{padding:12px 16px 22px}
+  .design-accueil .barre,:is(.design-omra,.design-guide) .barre{margin-bottom:20px;padding-bottom:8px;gap:8px 10px}
+  .design-accueil .marque,:is(.design-omra,.design-guide) .marque{font-size:1.12rem;padding:0}
+  .design-accueil .horizon,:is(.design-omra,.design-guide) .horizon{height:16px}
+  .design-accueil .marque svg,:is(.design-omra,.design-guide) .marque svg{width:26px;height:26px}
+  .design-accueil .langues a,:is(.design-omra,.design-guide) .langues a{min-height:40px;padding:4px 7px;font-size:.76rem}
+  .design-accueil header h1,:is(.design-omra,.design-guide) header h1{font-size:clamp(1.7rem,6vw,2.25rem)}
+  .design-accueil header .introduction-texte>p,:is(.design-omra,.design-guide) header>p{font-size:.94rem;margin-top:10px;line-height:1.5}
   .design-accueil header .introduction-texte>.promesse{margin-top:10px;font-size:.82rem}
   .design-accueil .introduction .pastille{font-size:.84rem;margin-top:10px;padding:8px 10px}
-  .design-accueil main,.design-omra main{padding-inline:14px;gap:20px}
+  .design-accueil main,:is(.design-omra,.design-guide) main{padding-inline:14px;gap:20px}
   .design-accueil form.carte{margin-top:12px;padding:18px 15px}
   .design-accueil .tete-recherche{padding-bottom:10px;margin-bottom:12px}
-  .design-omra .navigation-outils{gap:0 8px;margin-bottom:16px;justify-content:space-between}
-  .design-omra .navigation-outils a{padding-inline:4px;font-size:.84rem}
-  .design-omra .carte.depart{margin-top:12px}
-  .design-omra .carte{padding:16px}
+  :is(.design-omra,.design-guide) .navigation-outils{gap:0 8px;margin-bottom:16px;justify-content:space-between}
+  :is(.design-omra,.design-guide) .navigation-outils a{padding-inline:4px;font-size:.84rem}
+  :is(.design-omra,.design-guide) .carte.depart{margin-top:12px}
+  :is(.design-omra,.design-guide) .carte{padding:16px}
   .design-omra .sommaire{grid-template-columns:minmax(0,1fr);gap:8px}
   .design-omra .sommaire a{
     display:flex;
@@ -256,6 +256,16 @@
   }
   .design-omra .sommaire a span{line-height:1.4;overflow-wrap:normal;word-break:normal}
 }
+
+/* Guides et informations : conserver le schéma de trajet et la largeur de lecture. */
+.design-guide main{gap:24px}
+.design-guide header .trajet{margin-block:18px 8px}
+.design-guide .decor{opacity:.4}
+@media(max-width:760px){
+  .design-guide header .trajet{margin-block:12px 4px}
+  .design-guide main{gap:20px}
+}
+
 @media print{
-  .design-accueil,.design-omra{background:#fff}
+  .design-accueil,.design-omra,.design-guide{background:#fff}
 }
