@@ -115,6 +115,13 @@
 .etape-illustree{display:flex;align-items:center;gap:10px}
 .etape-illustree>.icone-etape{box-sizing:content-box;padding:7px;border-radius:10px;background:var(--ciel)}
 .etape-illustree>span{min-width:0}
+/* Photos des deux mosquées : réelles, sous licence libre, auteur et licence affichés. */
+.deux-mosquees{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:700px){.deux-mosquees{grid-template-columns:1fr 1fr}}
+.deux-mosquees figure{margin:0}
+.deux-mosquees img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--ciel)}
+.deux-mosquees figcaption{margin-top:6px;font-size:.92rem}
+.deux-mosquees .credit{display:block;font-size:.8rem;opacity:.8}
 </style>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
 </head>
@@ -145,6 +152,21 @@
     </ol>
     <nav class="outils-omra" aria-label="وصول سريع إلى الأدوات"><a href="./?de=PAR&amp;vers=JED">رحلات إلى جدة</a><a href="#hotels">الفنادق</a><a href="#budget">الميزانية</a><a href="#liste">قائمة التحقق</a></nav>
     <p class="lien-questions"><a href="#questions">الأسئلة الشائعة</a></p>
+  </section>
+
+  <section class="carte" id="mosquees" aria-labelledby="titre-mosquees">
+    <h2 id="titre-mosquees">الحرمان الشريفان</h2>
+    <p>مكة المكرمة والمدينة المنورة، مدينتا رحلتكم.</p>
+    <div class="deux-mosquees">
+      <figure>
+        <img src="/assets/omra/mecque-960.webp" srcset="/assets/omra/mecque-480.webp 480w, /assets/omra/mecque-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="674" loading="lazy" decoding="async" alt="الكعبة المشرفة في وسط المسجد الحرام يحيط بها المصلون، من أحد طوابق المسجد.">
+        <figcaption>مكة المكرمة: الكعبة المشرفة والمسجد الحرام.<span class="credit">الصورة: <a href="https://commons.wikimedia.org/wiki/File:The_Kaaba_during_Hajj_-_edited.jpg" rel="noopener">Adli Wahid</a> (تعديل: Basile Morin)، ويكيميديا كومنز، الترخيص <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" rel="license noopener">CC BY-SA 4.0</a>، صورة مصغّرة</span></figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/omra/medine-960.webp" srcset="/assets/omra/medine-480.webp 480w, /assets/omra/medine-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="lazy" decoding="async" alt="ساحة المسجد النبوي في المدينة المنورة، مع القبة الخضراء والمآذن.">
+        <figcaption>المدينة المنورة: المسجد النبوي.<span class="credit">الصورة: <a href="https://commons.wikimedia.org/wiki/File:Masjid_Nabawi_(Umroh_Ramadhan_2023)-1.jpg" rel="noopener">Indonesiagood</a>، ويكيميديا كومنز، الترخيص <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" rel="license noopener">CC BY 4.0</a>، صورة مصغّرة</span></figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="carte" id="quand">
