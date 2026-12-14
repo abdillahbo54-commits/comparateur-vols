@@ -3,8 +3,13 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const {selectionCompagnies} = require("../compagnies-trajets.js");
 const root = path.resolve(__dirname, "..");
+// Charger le script comme le navigateur le fait (script classique), sans passer par require :
+// un package.json parent en "type": "module" ferait lire le fichier comme un module ES, sans module.exports.
+const moduleScript = {exports: {}};
+// Même contexte que le test (runInThisContext), pour que les tableaux renvoyés se comparent avec deepEqual.
+vm.runInThisContext("(function (module) {\n" + fs.readFileSync(path.join(root, "compagnies-trajets.js"), "utf8") + "\n})", {filename: "compagnies-trajets.js"})(moduleScript);
+const {selectionCompagnies} = moduleScript.exports;
 const vol = (de, vers) => ({de: {iata: de}, vers: {iata: vers}});
 
 test("city-level selection cites the local guide and uses existing airline names", () => {
