@@ -106,6 +106,16 @@
 }
 </script>
 <style>.choix-hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 6px}.choix-hotel{display:flex;flex-direction:column;gap:6px;padding:16px;border:1.5px solid var(--bord);border-radius:14px;background:#fff;color:var(--texte);text-decoration:none}.choix-hotel:hover,.choix-hotel:focus-visible{border-color:var(--bleu)}.choix-titre{font-weight:800;font-size:1.08rem;color:var(--nuit)}.choix-action{margin-top:auto;padding-top:6px;font-weight:700;color:var(--bleu)}.choix-action::after{content:" →"}</style>
+
+<style>
+/* Pictogrammes du parcours Omra : décoratifs, dessinés dans la page. */
+.sommaire a{gap:10px;padding-block:8px;min-height:48px}
+.icone-etape{display:block;flex:0 0 24px;color:var(--nuit)}
+.sommaire a::before{width:30px;height:30px}
+.etape-illustree{display:flex;align-items:center;gap:10px}
+.etape-illustree>.icone-etape{box-sizing:content-box;padding:7px;border-radius:10px;background:var(--ciel)}
+.etape-illustree>span{min-width:0}
+</style>
 </head>
 <body>
 <a class="acces-contenu" href="#contenu">Skip to content</a>
@@ -125,19 +135,19 @@
     <h2>The journey in 6 steps</h2>
     <p>CapAsfar sells no tickets, hotels, visas or packages. It helps you compare and points you to the official sites. For the rites, rely on recognised religious sources.</p>
     <ol class="sommaire">
-      <li><a href="#quand">When to go</a></li>
-      <li><a href="#visa">The visa</a></li>
-      <li><a href="#vol">The flight</a></li>
-      <li><a href="#logement">Accommodation</a></li>
-      <li><a href="#sur-place">On site</a></li>
-      <li><a href="#retour">The return trip</a></li>
+      <li><a href="#quand"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>When to go</span></a></li>
+      <li><a href="#visa"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6m-3-3c-1.4 1.6-1.4 4.4 0 6M9 17h6"/></svg><span>The visa</span></a></li>
+      <li><a href="#vol"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg><span>The flight</span></a></li>
+      <li><a href="#logement"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-7M3 15h18M3 18h18M3 11h6v4m0-4h9a3 3 0 0 1 3 3v1M3 18v2m18-2v2"/></svg><span>Accommodation</span></a></li>
+      <li><a href="#sur-place"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>On site</span></a></li>
+      <li><a href="#retour"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg><span>The return trip</span></a></li>
     </ol>
     <nav class="outils-omra" aria-label="Quick access to tools"><a href="./?de=PAR&amp;vers=JED">Flights to Jeddah</a><a href="#hotels">Hotels</a><a href="#budget">Budget</a><a href="#liste">Checklist</a></nav>
     <p class="lien-questions"><a href="#questions">Frequently asked questions</a></p>
   </section>
 
   <section class="carte" id="quand">
-    <h2>1. When to go</h2>
+    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>1. When to go</span></h2>
     <p>Umrah can be performed all year round, except during the Hajj period. The 2026-2027 Umrah visa season has deadlines set by the Saudi Ministry of Hajj and Umrah.</p>
     <div class="defile">
       <table>
@@ -171,7 +181,7 @@
   </section>
 
   <section class="carte" id="visa">
-    <h2>2. The visa</h2>
+    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6m-3-3c-1.4 1.6-1.4 4.4 0 6M9 17h6"/></svg><span>2. The visa</span></h2>
     <p>There are two routes. Choose yours before booking anything else.</p>
     <div class="chemins">
       <article class="chemin">
@@ -207,7 +217,7 @@
   </section>
 
   <section class="carte" id="vol">
-    <h2>3. The flight</h2>
+    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg><span>3. The flight</span></h2>
     <p>You can land in Jeddah (JED) or Medina (MED). Arriving at one and leaving from the other saves a journey between the two cities at the end of your stay.</p>
     <form class="omra-vol" action="./" method="get">
       <input type="hidden" name="vers" value="JED">
@@ -251,7 +261,7 @@
   </section>
 
   <section class="carte" id="logement">
-    <h2>4. Accommodation</h2>
+    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-7M3 15h18M3 18h18M3 11h6v4m0-4h9a3 3 0 0 1 3 3v1M3 18v2m18-2v2"/></svg><span>4. Accommodation</span></h2>
     <p>With an Umrah visa, accommodation is part of the package bought on Nusuk. With the tourist eVisa, you choose your hotel. Before booking, check:</p>
     <ul>
       <li>the <b>walking</b> distance to the Sacred Mosque or the Prophet's Mosque, and how steep the way is;</li>
@@ -301,7 +311,7 @@
   </section>
 
   <section class="carte" id="sur-place">
-    <h2>5. On site</h2>
+    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>5. On site</span></h2>
     <h3>Bookings in the Nusuk app</h3>
     <ul>
       <li><b>The Umrah permit</b>: free, in the Nusuk app or website, with a date and time slot depending on availability.</li>
@@ -386,7 +396,7 @@
   </section>
 
   <section class="carte" id="retour">
-    <h2>6. The return trip</h2>
+    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg><span>6. The return trip</span></h2>
     <p>Before returning, ask the airport where to buy Zamzam and how it must be packaged. Separately check your airline’s rule: free, counted within your baggage allowance, paid or refused.</p>
     <div class="defile">
       <table class="zamzam">
