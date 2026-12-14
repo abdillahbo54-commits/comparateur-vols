@@ -1,0 +1,261 @@
+/* Proposition de direction visuelle CapAsfar — accueil et parcours Omra uniquement. */
+.design-accueil,.design-omra{
+  --fond-page:#f5f7fa;
+  --encre:#061c47;
+  --nuit:#0b2e6f;
+  --bleu:#1668d6;
+  --ciel:#eaf3ff;
+  --soleil:#ffc857;
+  --texte:#15233b;
+  --gris:#52617c;
+  --bord:#d9e2ef;
+  background:var(--fond-page);
+}
+.design-accueil>header,.design-omra>header.simple{
+  color:#fff;
+  background:linear-gradient(155deg,var(--encre) 8%,var(--nuit) 100%);
+  border-bottom:0;
+  padding:16px 24px 36px;
+  text-align:start;
+}
+.design-accueil>header::before,.design-omra>header::before{
+  opacity:.65;
+}
+.design-accueil .horizon,.design-omra .horizon{
+  display:block;
+  height:24px;
+  fill:var(--fond-page);
+}
+.design-accueil .decor{opacity:.4}
+.design-accueil .barre,.design-omra .barre{
+  max-width:1072px;
+  margin:0 auto 32px;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(207,224,255,.25);
+  gap:10px 22px;
+}
+.design-accueil .marque,.design-omra .marque{
+  background:transparent;
+  color:#fff;
+  padding:0;
+  border-radius:0;
+  font-size:1.25rem;
+  white-space:nowrap;
+}
+.design-accueil .marque svg,.design-omra .marque svg{width:30px;height:30px}
+.design-accueil .langues a,.design-omra .langues a{
+  color:#fff;
+  border:1px solid rgba(207,224,255,.45);
+  background:transparent;
+  min-height:40px;
+}
+.design-accueil .langues a[aria-current],.design-omra .langues a[aria-current]{
+  background:var(--soleil);
+  border-color:var(--soleil);
+  color:var(--encre);
+}
+.design-accueil .langues a:hover,.design-omra .langues a:hover{
+  border-color:var(--soleil);
+}
+.design-accueil .navigation-accueil a,.design-accueil .navigation-accueil button,
+.design-omra .navigation-outils a{
+  color:#fff;
+  text-decoration:none;
+}
+.design-accueil .navigation-accueil [aria-current],
+.design-omra .navigation-outils [aria-current]{
+  color:var(--soleil);
+  text-decoration:underline;
+  text-decoration-color:var(--soleil);
+  text-decoration-thickness:2px;
+  text-underline-offset:6px;
+}
+.design-accueil .navigation-accueil a:hover,.design-accueil .navigation-accueil button:hover,
+.design-omra .navigation-outils a:hover{background:rgba(255,255,255,.1);color:#fff}
+.design-accueil header :focus-visible,.design-omra header :focus-visible{outline-color:var(--soleil)}
+.design-accueil header h1,.design-omra header h1{
+  color:#fff;
+  line-height:1.12;
+  letter-spacing:-.035em;
+}
+.design-accueil header .introduction-texte>p,.design-omra header>p{
+  color:var(--brume);
+  line-height:1.6;
+}
+.design-accueil header .introduction-texte>.promesse{
+  color:var(--brume);
+  margin-top:12px;
+}
+.design-accueil .introduction .pastille{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  max-width:100%;
+  margin-top:14px;
+  padding:8px 14px;
+  background:var(--soleil);
+  border-radius:8px;
+  color:var(--encre);
+  font-weight:750;
+  text-decoration:none;
+}
+.design-accueil .introduction .pastille:hover{
+  text-decoration:underline;
+  background:#ffd67e;
+}
+.design-accueil .introduction .trajet{
+  background:rgba(6,28,71,.32);
+  border:1px solid rgba(207,224,255,.24);
+  color:#fff;
+  border-radius:16px;
+  padding:28px 22px;
+  min-width:0;
+}
+.design-accueil .introduction .borne{font-size:2.1rem;min-width:0}
+.design-accueil .introduction .borne span{color:var(--brume);font-size:.8rem}
+.design-accueil main{
+  margin-top:0;
+  gap:32px;
+}
+.design-accueil form.carte{
+  margin-top:18px;
+  border-radius:16px;
+  box-shadow:0 12px 32px -24px rgba(6,28,71,.25);
+  border-color:var(--bord);
+}
+.design-accueil .tete-recherche{
+  padding-bottom:14px;
+  border-bottom:1px solid var(--bord);
+}
+.design-accueil .types{background:#f0f4f9}
+.design-accueil .omra-une{
+  background:var(--nuit);
+  border-radius:16px;
+}
+.design-accueil .omra-intro .principal{background:var(--soleil);color:var(--encre)}
+.design-accueil .omra-intro .principal:hover{background:#ffd67e}
+
+/* Parcours Omra : repères visuels du lot 1 conservés, mise en page plus compacte. */
+.design-omra>header.simple{
+  padding-bottom:26px;
+}
+.design-omra header .barre:has(+ .navigation-outils){
+  margin-bottom:10px;
+}
+.design-omra .navigation-outils{
+  max-width:1072px;
+  justify-content:flex-start;
+  margin:0 auto 26px;
+  gap:4px 14px;
+}
+.design-omra header h1,.design-omra header>p{
+  max-width:1072px;
+  margin-inline:auto;
+}
+.design-omra header>p{
+  margin-top:10px;
+}
+.design-omra main{
+  max-width:1072px;
+  padding:0 24px 44px;
+  gap:24px;
+}
+.design-omra .carte{
+  border-radius:16px;
+  box-shadow:none;
+}
+.design-omra .carte.depart{
+  margin-top:18px;
+  box-shadow:0 12px 30px -26px rgba(6,28,71,.3);
+}
+.design-omra .sommaire{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+.design-omra .sommaire a{
+  min-width:0;
+  background:#fff;
+  border:1px solid var(--bord);
+  border-radius:10px;
+  padding:10px 12px;
+  gap:8px;
+  min-height:52px;
+}
+.design-omra .sommaire a:hover{background:var(--ciel)}
+.design-omra .sommaire a::before{
+  width:28px;
+  height:28px;
+  font-size:.9rem;
+}
+.design-omra .sommaire a span{
+  min-width:0;
+  overflow-wrap:normal;
+}
+.design-omra .outils-omra{
+  margin-top:18px;
+  padding-top:16px;
+}
+.design-omra .outils-omra a{
+  background:var(--ciel);
+  border-color:var(--bord);
+  color:var(--nuit);
+}
+.design-omra section.carte[id]{
+  scroll-margin-top:16px;
+}
+.design-omra .carte h2{
+  color:var(--encre);
+}
+.design-omra .carte h3{
+  color:var(--nuit);
+}
+.design-omra .carte .defile{
+  border-radius:8px;
+}
+.design-omra thead{
+  background:#f1f5fb;
+}
+.design-omra .choix-hotel{
+  border-radius:10px;
+}
+.design-omra .choix-hotel:hover,.design-omra .choix-hotel:focus-visible{
+  background:var(--ciel);
+}
+
+@media(max-width:1000px){
+  .design-accueil .introduction{gap:24px}
+  .design-accueil .introduction .trajet{padding:22px 14px}
+  .design-accueil .introduction .borne{font-size:1.75rem}
+}
+@media(max-width:760px){
+  .design-accueil>header,.design-omra>header.simple{padding:12px 16px 22px}
+  .design-accueil .barre,.design-omra .barre{margin-bottom:20px;padding-bottom:8px;gap:8px 10px}
+  .design-accueil .marque,.design-omra .marque{font-size:1.12rem;padding:0}
+  .design-accueil .horizon,.design-omra .horizon{height:16px}
+  .design-accueil .marque svg,.design-omra .marque svg{width:26px;height:26px}
+  .design-accueil .langues a,.design-omra .langues a{min-height:40px;padding:4px 7px;font-size:.76rem}
+  .design-accueil header h1,.design-omra header h1{font-size:clamp(1.7rem,6vw,2.25rem)}
+  .design-accueil header .introduction-texte>p,.design-omra header>p{font-size:.94rem;margin-top:10px;line-height:1.5}
+  .design-accueil header .introduction-texte>.promesse{margin-top:10px;font-size:.82rem}
+  .design-accueil .introduction .pastille{font-size:.84rem;margin-top:10px;padding:8px 10px}
+  .design-accueil main,.design-omra main{padding-inline:14px;gap:20px}
+  .design-accueil form.carte{margin-top:12px;padding:18px 15px}
+  .design-accueil .tete-recherche{padding-bottom:10px;margin-bottom:12px}
+  .design-omra .navigation-outils{gap:0 8px;margin-bottom:16px;justify-content:space-between}
+  .design-omra .navigation-outils a{padding-inline:4px;font-size:.84rem}
+  .design-omra .carte.depart{margin-top:12px}
+  .design-omra .carte{padding:16px}
+  .design-omra .sommaire{grid-template-columns:minmax(0,1fr);gap:8px}
+  .design-omra .sommaire a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 12px;
+    min-height:50px;
+    font-size:1rem;
+  }
+  .design-omra .sommaire a span{line-height:1.4;overflow-wrap:normal;word-break:normal}
+}
+@media print{
+  .design-accueil,.design-omra{background:#fff}
+}
