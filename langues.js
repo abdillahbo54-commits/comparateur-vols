@@ -255,7 +255,7 @@ const TRADUCTIONS = {
   "Déjà des offres ? Comparer le prix total": ["Already found offers? Compare the total price", "لديك عروض؟ قارن السعر الإجمالي"],
   "Les prix s’affichent sur les sites de recherche, pas ici.": ["Prices appear on the search sites, not here.", "تظهر الأسعار في مواقع البحث، وليس هنا."],
   "Vous avez relevé des offres ?": ["Noted some offers?", "هل سجّلت بعض العروض؟"],
-  "Organiser mon Omra": ["Plan my Umrah", "نظّم عمرتك"],
+  "Préparer ma Omra": ["Plan my Umrah", "نظّم عمرتك"],
   "Saisissez le prix vu sur chaque site, puis les bagages et les sièges. Tant qu’un frais reste « à vérifier », le total est provisoire. Ces montants restent sur cet appareil.": ["Enter the price seen on each site, then the bags and seats. While a fee is still “to check”, the total is provisional. These amounts stay on this device.", "أدخل السعر الذي رأيته في كل موقع، ثم الأمتعة والمقاعد. ما دام أحد الرسوم «غير مؤكَّد» يبقى الإجمالي مؤقتاً. تبقى هذه المبالغ على هذا الجهاز."],
   "Essayer un exemple fictif": ["Try a fictional example", "جرّب مثالاً افتراضياً"],
   "Quitter l’exemple": ["Leave the example", "إنهاء المثال"],
