@@ -340,8 +340,8 @@
       document.head.appendChild(script);
   })();
 </script>
-<script src="../consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=dad7cd25">
+<script src="../consent.js?v=74f5f4f5" defer></script>
+<link rel="stylesheet" href="/accueil.css?v=9e4694b9">
 <script type="application/ld+json" id="schema-identite">
 {
   "@context": "https://schema.org",
@@ -380,15 +380,14 @@
 <header>
   <div class="barre">
     <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></div>
-    <nav class="navigation-accueil" aria-label="Main navigation"><a href="#recherche" aria-current="page">Flights</a><button type="button" data-ouvrir-calcul>Compare my offers</button><a href="omra">Umrah</a><a href="guides">Guides</a></nav>
+    <nav class="navigation-accueil" aria-label="Main navigation"><a href="#recherche" aria-current="page">Flights</a><button type="button" data-ouvrir-calcul>Compare the total price</button><a href="omra">Umrah</a><a href="guides">Guides</a></nav>
     <nav class="langues" aria-label="Language"><a data-langue="fr" lang="fr" href="../">Français</a><a data-langue="en" lang="en" href="./" aria-current="true">English</a><a data-langue="ar" lang="ar" href="../ar/">العربية</a></nav>
   </div>
   <div class="introduction">
     <div class="introduction-texte">
-  <h1>The real price of your flight, bags and fees included.</h1>
-  <p>France, Belgium, Morocco, Algeria, Tunisia or beyond: enter your trip once, check the prices on the suggested sites, then note your offers here to compare the total with bags and fees.</p>
+  <h1>The true cost of your flight.</h1>
+  <p>France, Belgium, Morocco, Algeria, Tunisia or beyond: browse the offers, then compare the total with bags and fees.</p>
   <p class="promesse">Free · No account · You book on the site you choose</p>
-  <a class="pastille" href="omra">Umrah 2027: visa, flight, Rawdah, Zamzam water</a>
     </div>
   <div class="trajet" aria-hidden="true">
     <div class="borne vide" id="borneDe"><b>CMN</b><span>From</span></div>
@@ -407,7 +406,8 @@
 
 <main id="contenu" tabindex="-1">
   <form class="carte" id="recherche" aria-labelledby="titreRecherche" novalidate>
-    <div class="tete-recherche"><h2 id="titreRecherche">Your flight search</h2><p>Choose your route, then check prices.</p></div>
+    <div class="tete-recherche"><h2 id="titreRecherche">Your flight search</h2></div>
+    <ol class="etapes-parcours" aria-label="Steps"><li aria-current="step"><span>1</span>Route</li><li><span>2</span>Site prices</li><li><span>3</span>Total price</li></ol>
     <div class="types">
       <label><input type="radio" name="type" value="ar" checked><span>Return</span></label>
       <label><input type="radio" name="type" value="as"><span>One way</span></label>
@@ -431,19 +431,15 @@
       <div class="champ"><span class="titre-champ" id="titreEnfants">Children (2 to 11)</span>
         <div class="compteur" role="group" aria-labelledby="titreEnfants"><button type="button" data-qui="enfants" data-pas="-1" aria-label="Remove a child">−</button><output id="nbEnfants">0</output><button type="button" data-qui="enfants" data-pas="1" aria-label="Add a child">+</button></div></div>
       <div class="ages" id="ages" hidden></div>
-      <button type="submit" class="principal">Prepare my search <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      <button type="submit" class="principal">View the price sites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
     </div>
-    <button type="button" class="raccourci" id="ouvrirCalcul">Already found tickets? Compare their real price</button>
+    <button type="button" class="raccourci" id="ouvrirCalcul">Already found offers? Compare the total price</button>
+    <p class="note note-recherche">Prices appear on the search sites, not here.</p>
     <p id="erreur" role="alert" hidden></p>
     <p id="stockageTrajet" class="note" role="status" hidden>Saving is unavailable: your route may be lost when you leave this page.</p>
     <ul class="suggestions" id="suggestions" role="listbox" aria-label="Suggested cities" hidden></ul>
   </form>
 
-  <ol class="etapes-recherche" aria-label="How to compare">
-    <li><b>Plan your route</b> <span>Enter it once to open the suggested sites.</span></li>
-    <li><b>Check prices</b> <span>Offers appear on the websites you choose.</span></li>
-    <li><b>Compare your offers here</b> <span>Include bags and fees.</span></li>
-  </ol>
 
   <section id="resultats" hidden>
     <h2 class="sr" id="titre"></h2>
@@ -464,7 +460,7 @@
       <h2 id="titreComparer">Compare prices</h2>
       <p class="note" id="noteComparer">Each button opens a new tab. Prices are shown on the site that opens.</p>
       <div class="liens" id="comparateurs"></div>
-      <div class="suite-recherche"><p>Found some offers?</p><button type="button" data-ouvrir-calcul>Compare prices and fees</button></div>
+      <div class="suite-recherche"><p>Noted some offers?</p><button type="button" data-ouvrir-calcul>Compare the total price</button></div>
     </div>
     <details class="vol-par-vol" id="volParVol" hidden>
       <summary>Or search flight by flight, on separate tickets</summary>
@@ -490,35 +486,54 @@
   </details>
 
   <section class="carte" id="vraiPrix" hidden>
-    <h2 tabindex="-1">Cheapest, all included</h2>
-    <p class="note">Note the offers you saw on the sites. Say whether bags and seats are counted in total or per person and per journey. Other fees are counted in total. For bags and seats, enter the price or choose “included” or “not needed”: while a fee stays “to check”, the total is provisional. These amounts are saved on your device.</p>
-    <label class="monnaie">Compare in <select id="monnaie"></select></label>
+    <h2 tabindex="-1">Compare the total price</h2>
+    <ol class="etapes-parcours" aria-label="Steps"><li><span>1</span>Route</li><li><span>2</span>Site prices</li><li aria-current="step"><span>3</span>Total price</li></ol>
+    <p class="note">Enter the price seen on each site, then the bags and seats. While a fee is still “to check”, the total is provisional. These amounts stay on this device.</p>
+    <div class="outils-calcul">
+      <label class="monnaie">Compare in <select id="monnaie"></select></label>
+      <button type="button" id="exemple">Try a fictional example</button>
+      <button type="button" id="modifierCalcul">Change travellers or route</button>
+    </div>
     <p class="pour" id="pour"></p>
-    <button type="button" id="modifierCalcul">Change travellers or route</button>
     <p id="stockageOffres" class="note" role="status" hidden>Saving is unavailable on this device: keep a copy of your amounts before leaving this page.</p>
+    <div id="classement" class="decision" hidden></div>
+    <p id="verdict" role="status"></p>
     <div id="offres"></div>
     <fieldset class="taux" id="taux" hidden>
       <legend>Exchange rate</legend>
       <p>Enter your bank's or card's rate: no rate is filled in for you.</p>
     </fieldset>
     <button type="button" id="ajouterOffre">Add an offer</button>
-    <ol id="classement" aria-label="Offers, from cheapest to most expensive" hidden></ol>
-    <p id="verdict" role="status"></p>
+    <p class="note" id="noteExemple" hidden>Your own offers are kept separately and come back when you leave the example.</p>
+    <p class="avant-payer">Before paying, check on the chosen site: the total price with bags, the seller (airline or agency), the stopovers and the refund conditions.</p>
   </section>
 
 
+  <div class="duo">
   <section class="omra-une" aria-labelledby="titreOmra">
-    <a class="omra-image" href="omra"><img src="/assets/omra/mecque-2025-accueil-960.webp" srcset="/assets/omra/mecque-2025-accueil-480.webp 480w, /assets/omra/mecque-2025-accueil-960.webp 960w" sizes="(min-width:761px) 40vw, 100vw" width="960" height="640" loading="lazy" decoding="async" alt="The Kaaba and the courtyard of the Haram mosque in Makkah, with worshippers at prayer"></a>
+    <a class="omra-image" href="omra"><img src="/assets/omra/mecque-2025-accueil-960.webp" srcset="/assets/omra/mecque-2025-accueil-480.webp 480w, /assets/omra/mecque-2025-accueil-960.webp 960w" sizes="(min-width:761px) 40vw, 100vw" width="960" height="640" loading="lazy" decoding="async" alt="La Kaaba et la cour de la mosquée Al-Haram à La Mecque, avec des fidèles en prière"></a>
     <div class="omra-intro">
       <h2 id="titreOmra">Preparing for Umrah</h2>
       <p>Visa, flight, 2027 calendar, Rawdah, Zamzam water: the whole journey in 6 steps, with official sources.</p>
-      <a class="principal" href="omra">See the Umrah guide</a>
-      <p class="omra-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:%D8%B5%D8%AD%D9%86_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D9%81_%D8%AE%D9%84%D8%A7%D9%84_%D8%A5%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg" target="_blank" rel="noopener noreferrer">Saudi Press Agency (SPA)</a>, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, cropped.</p>
+      <a class="principal" href="omra">Plan my Umrah</a>
+      <p class="omra-credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:%D8%B5%D8%AD%D9%86_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D9%81_%D8%AE%D9%84%D8%A7%D9%84_%D8%A5%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg" target="_blank" rel="noopener noreferrer">Agence de presse saoudienne (SPA)</a>, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, recadrée.</p>
     </div>
     <nav class="omra-outils" aria-label="Umrah tools">
       <a href="omra#vol">Jeddah / Medina flights</a><a href="omra#logement">Umrah hotels</a><a href="omra#budget">Plan my budget</a><a href="omra#retour">Zamzam water</a><a href="omra#liste">Checklist</a>
     </nav>
   </section>
+
+  <section class="carte exemple-prix" aria-labelledby="titreExemple">
+    <h2 id="titreExemple">Two travellers: what is the true price?</h2>
+    <p class="note">Fictional example: tickets, bags and seats included.</p>
+    <dl class="exemple-offres">
+      <div><dt>Offer A</dt><dd><b>340&nbsp;€</b><span>240 + 80 + 20</span></dd></div>
+      <div><dt>Offer B</dt><dd><b>290&nbsp;€</b><span>270 + 0 + 20</span></dd></div>
+    </dl>
+    <p class="exemple-economie"><b>50&nbsp;€</b> saved with offer B</p>
+    <button type="button" id="comparerBillets">Compare the total price</button>
+  </section>
+  </div>
 
   <section class="idees" aria-labelledby="titreIdees">
     <svg class="sr" aria-hidden="true"><clipPath id="arche" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .26 .13 .5 0C.74 .13 1 .2 1 .4V1Z"/></clipPath></svg>
@@ -546,41 +561,26 @@
     </div>
   </section>
 
-  <section class="carte exemple-prix" aria-labelledby="titreExemple">
-    <div>
-      <h2 id="titreExemple">The advertised fare is only part of the cost</h2>
-      <p>In this fictional example, the offer with the cheaper ticket costs more once fees are added.</p>
-      <button type="button" id="comparerBillets">Compare my tickets</button>
-    </div>
-    <div class="exemple-tableau">
-      <table>
-        <caption>Fictional example: two offers for the same return trip, for one person.</caption>
-        <thead><tr><th scope="col">Cost</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Ticket</th><td>120 €</td><td>150 €</td></tr>
-          <tr><th scope="row">Bags</th><td>40 €</td><td>Included</td></tr>
-          <tr><th scope="row">Seats</th><td>10 €</td><td>Included</td></tr>
-          <tr><th scope="row">Other fees</th><td>0 €</td><td>0 €</td></tr>
-          <tr class="total-exemple"><th scope="row">Total</th><td>170 €</td><td>150 €</td></tr>
-        </tbody>
-      </table>
-    </div>
+  <section class="carte faq" aria-labelledby="titreFaq">
+    <h2 id="titreFaq">Frequently asked questions</h2>
+    <details><summary>Is CapAsfar free?</summary><p>Yes. You can use the tools without an account and without paying anything on CapAsfar.</p></details>
+    <details><summary>Why can the fare change?</summary><p>Fares and availability are shown by the search and booking sites. They can change before payment. The calculation only uses the amounts you enter.</p></details>
+    <details><summary>Are bags included?</summary><p>It depends on the offer. Check the chosen fare with the seller, then select “Included”, “Not needed”, “Extra cost” or “To check” in the calculation.</p></details>
+    <details><summary>Who receives my payment?</summary><p>You book and pay on the chosen site, not on CapAsfar. Read its conditions before confirming.</p></details>
+    <details><summary>How does CapAsfar earn money?</summary><p>Some CapAsfar links may be partner links. A booking made through them may earn CapAsfar a commission.</p></details>
   </section>
 
-  <section class="carte verifier">
-    <h2>Before you pay</h2>
-    <p>Check these four points.</p>
-    <ul>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="10" width="20" height="17" rx="3"/><path d="M12 10V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3M12 15v7M20 15v7"/></svg>The total price with bags</li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13l3-7h16l3 7M5 13a3.7 3.7 0 0 0 7.3 0 3.7 3.7 0 0 0 7.4 0 3.7 3.7 0 0 0 7.3 0M7 17v10h18V17M13 27v-6h6v6"/></svg>The seller (airline or agency)</li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="24" r="3"/><circle cx="16" cy="9" r="3"/><circle cx="26" cy="24" r="3"/><path d="M8 21.5l6-10M18 11.500l6 10"/></svg>The stopovers</li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16a10 10 0 1 0 3-7.1L6 12M6 5v7h7M16 11v6l4 2"/></svg>The refund conditions</li>
-    </ul>
+  <section class="carte appel-final" aria-labelledby="titreAppel">
+    <div>
+      <h2 id="titreAppel">Ready to plan your trip?</h2>
+      <p>Choose your route or open the Umrah guide.</p>
+    </div>
+    <div class="appel-boutons"><a class="principal" href="#recherche" id="allerRecherche">View the price sites</a><a class="secondaire" href="omra">Plan my Umrah</a></div>
   </section>
 </main>
 
 <div class="pied">
-<nav class="guides" aria-label="Explore CapAsfar"><a href="guides">All guides</a><a href="omra">Preparing for Umrah</a><button type="button" data-ouvrir-calcul>Compare my offers</button></nav>
+<nav class="guides" aria-label="Explore CapAsfar"><a href="guides">All guides</a><a href="omra">Preparing for Umrah</a><button type="button" data-ouvrir-calcul>Compare the total price</button></nav>
 
 <nav class="infos" aria-label="Information"><a href="about">About</a><a href="contact">Contact</a><a href="legal-notice">Legal notice</a><a href="privacy">Privacy</a></nav>
 
@@ -604,15 +604,18 @@
     <label class="champ">Amounts in<select class="o-devise"></select></label>
     <label class="champ">Shown price<input class="o-prix" inputmode="decimal" autocomplete="off"></label>
     <label class="champ">This price is<select class="o-base"><option value="tous">for everyone</option><option value="un">per person</option></select></label>
-    <div class="champ frais"><span class="titre-champ">Bags</span><div class="frais-ligne"><input class="o-bagages" inputmode="decimal" autocomplete="off" aria-label="Bags"><select class="o-bagagesEtat" aria-label="Bags: status"><option value="">to check</option><option value="inclus">included</option><option value="non">not needed</option><option value="payant">paid</option></select></div></div>
-    <div class="champ frais"><span class="titre-champ">Seats</span><div class="frais-ligne"><input class="o-sieges" inputmode="decimal" autocomplete="off" aria-label="Seats"><select class="o-siegesEtat" aria-label="Seats: status"><option value="">to check</option><option value="inclus">included</option><option value="non">not needed</option><option value="payant">paid</option></select></div></div>
+    <div class="champ frais"><span class="titre-champ">Bags</span><input type="hidden" class="o-bagagesEtat"><div class="choix-frais" role="group" aria-label="Bags: status"><button type="button" data-etat="" aria-pressed="false">To check</button><button type="button" data-etat="inclus" aria-pressed="false">Included</button><button type="button" data-etat="non" aria-pressed="false">Not needed</button><button type="button" data-etat="payant" aria-pressed="false">Extra cost</button></div><label class="montant-frais" hidden>Bag fee<input class="o-bagages" inputmode="decimal" autocomplete="off"></label></div>
+    <div class="champ frais"><span class="titre-champ">Seats</span><input type="hidden" class="o-siegesEtat"><div class="choix-frais" role="group" aria-label="Seats: status"><button type="button" data-etat="" aria-pressed="false">To check</button><button type="button" data-etat="inclus" aria-pressed="false">Included</button><button type="button" data-etat="non" aria-pressed="false">Not needed</button><button type="button" data-etat="payant" aria-pressed="false">Extra cost</button></div><label class="montant-frais" hidden>Seat fee<input class="o-sieges" inputmode="decimal" autocomplete="off"></label></div>
+  </div>
+  <details class="plus-frais"><summary>More fees</summary><div class="offre-champs">
     <label class="champ">Bags and seats<select class="o-baseFrais"><option value="tous">in total</option><option value="un">per person, per journey</option></select></label>
     <label class="champ">Other fees<input class="o-autres" inputmode="decimal" autocomplete="off" placeholder="payment, shuttle"></label>
-  </div>
+  </div></details>
+  <p class="total-offre"><span></span><b></b></p>
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=c09c328d"></script>
+<script src="../langues.js?v=d59b7495"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
@@ -1079,6 +1082,8 @@ const CHAMPS_OFFRE = ["nom", "devise", "prix", "base", "bagages", "bagagesEtat",
 const etatFrais = (somme, choix) => somme !== null ? "payant" : choix === "inclus" || choix === "non" ? choix : "inconnu";
 const MONTANTS = ["prix", "bagages", "sieges", "autres"];
 let trajetCourant = "", nbVoyageurs = 1, nbTrajets = 2;
+// Exemple fictif : jamais enregistré, les offres de la personne reviennent quand on le quitte.
+let modeExemple = false, avantExemple = null;
 // [signe affiché, code ISO]. Le signe sert aussi de clé pour les offres et les taux gardés sur l'appareil.
 const DEVISES = [["DH","MAD"],["€","EUR"],["$","USD"],["£","GBP"],["CHF","CHF"],["$ CA","CAD"],["FCFA","XOF"],["FCFA CEMAC","XAF"],
   ["DA","DZD"],["DT","TND"],["EGP","EGP"],["AED","AED"],["SAR","SAR"],["QAR","QAR"],["KWD","KWD"],["OMR","OMR"],["TRY","TRY"]];
@@ -1129,24 +1134,37 @@ function ajouterOffre(o = {}){
   el.querySelector(".o-devise").value = $("monnaie").value;
   CHAMPS_OFFRE.forEach(c => {
     const champ = el.querySelector(".o-" + c);
-    if (typeof o[c] === "string" && (!champ.options || [...champ.options].some(option => option.value === o[c]))) champ.value = o[c];
+    const permis = champ.options ? [...champ.options].map(option => option.value) : /Etat$/.test(c) ? ETATS_FRAIS : null;
+    if (typeof o[c] === "string" && (!permis || permis.includes(o[c]))) champ.value = o[c];
   });
   const aide = document.createElement("p");
   aide.className = "o-erreur"; aide.hidden = true;
   aide.id = "erreur-offre-" + (++ajouterOffre.sequence);
   el.append(aide);
   el.querySelector(".retirer").addEventListener("click", () => { el.remove(); numeroterOffres(); classer(); garderOffres(); });
-  // Un montant saisi passe l'état à « payant » ; « inclus », « pas besoin » ou « à vérifier » effacent le montant.
+  // Quatre boutons par frais. « Payant » montre le montant ; « inclus », « pas besoin » ou « à vérifier » l'effacent.
   ["bagages", "sieges"].forEach(c => {
     const somme = el.querySelector(".o-" + c), etat = el.querySelector(".o-" + c + "Etat");
     if (somme.value.trim()) etat.value = "payant";
-    somme.addEventListener("input", () => { if (somme.value.trim()) etat.value = "payant"; });
-    etat.addEventListener("change", () => { if (etat.value !== "payant") somme.value = ""; });
+    reglerFrais(el, c);
+    el.querySelectorAll(`.o-${c}Etat + .choix-frais button`).forEach(b => b.addEventListener("click", () => {
+      etat.value = b.dataset.etat;
+      if (etat.value !== "payant") somme.value = "";
+      reglerFrais(el, c);
+      if (etat.value === "payant") somme.focus();
+      etat.dispatchEvent(new Event("change", {bubbles: true}));
+    }));
   });
   $("offres").append(el);
   numeroterOffres();
 }
 ajouterOffre.sequence = 0;
+const ETATS_FRAIS = ["", "inclus", "non", "payant"];
+function reglerFrais(el, c){
+  const etat = el.querySelector(".o-" + c + "Etat").value;
+  el.querySelectorAll(`.o-${c}Etat + .choix-frais button`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.etat === etat)));
+  el.querySelector(".o-" + c).closest(".montant-frais").hidden = etat !== "payant";
+}
 // Une ligne de taux par monnaie différente de celle de la comparaison.
 function montrerTaux(){
   const vers = $("monnaie").value, utiles = saisieOffres().map(o => o.devise);
@@ -1201,21 +1219,26 @@ function classer(){
     if (etats.bagages === "inclus") detail.push(t("bagages inclus"));
     if (etats.sieges === "inclus") detail.push(t("sièges inclus"));
     if (inconnus.length) detail.push(t(inconnus.length === 2 ? "bagages et sièges à vérifier" : inconnus[0] === "bagages" ? "bagages à vérifier" : "sièges à vérifier"));
-    return {nom: o.nom.trim() || t("Offre {n}", {n: i + 1}), affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
+    const resultat = {nom: o.nom.trim() || t("Offre {n}", {n: i + 1}), rang: i, affiche: arrondi(affiche * cours), total: arrondi((affiche + ajout) * cours),
       converti: o.devise !== vers, inconnus, detail: detail.join(" · ")};
+    // Sous chaque offre, son total dans la monnaie de la comparaison.
+    const pied = el.querySelector(".total-offre");
+    if (pied) {
+      pied.querySelector("span").textContent = t(inconnus.length ? "Total provisoire" : "Tous les frais renseignés");
+      pied.querySelector("b").textContent = prixAffiche(resultat);
+      pied.title = resultat.detail;
+    }
+    return resultat;
   }).filter(Boolean).sort((a, b) => a.total - b.total);
-  $("classement").replaceChildren(...offres.map(o => {
-    const li = document.createElement("li");
-    const nom = document.createElement("strong"); nom.textContent = o.nom;
-    const total = document.createElement("b"); total.textContent = (o.converti ? "≈ " : "") + montant(o.total);
-    const detail = document.createElement("span"); detail.textContent = o.detail;
-    if (o.inconnus.length) { const p = document.createElement("em"); p.textContent = t("Total provisoire") + " · "; detail.prepend(p); }
-    li.append(nom, total, detail);
-    return li;
-  }));
-  $("classement").hidden = !offres.length;
+  saisieOffres().forEach((o, i) => {
+    const pied = $("offres").children[i].querySelector(".total-offre");
+    if (pied && !offres.some(r => r.rang === i)) { pied.querySelector("span").textContent = ""; pied.querySelector("b").textContent = ""; }
+  });
   const incompletes = offres.filter(o => o.inconnus.length);
   const exclues = illisible || sansTaux.size > 0;
+  const complet = offres.length > 1 && !incompletes.length && !exclues;
+  $("classement").replaceChildren(...(offres.length ? tableauOffres(offres, complet) : []));
+  $("classement").hidden = !offres.length;
   $("classement").classList.toggle("incomplet", incompletes.length > 0 || exclues);
   const phrases = [];
   if (illisible) phrases.push(t("Une offre ne peut pas être calculée. Vérifiez les montants signalés dans les offres."));
@@ -1226,18 +1249,54 @@ function classer(){
       phrases.push(t("Comparaison incomplète : des frais restent à vérifier pour {liste}. Le classement ne porte que sur les montants saisis. Pour conclure, notez le prix des bagages et des sièges, ou choisissez « inclus » ou « pas besoin ».",
         {liste: incompletes.map(o => o.nom).join(LANGUE === "ar" ? "، " : ", ")}));
     } else if (!exclues) {
-      const [un, deux] = offres, ecart = arrondi(deux.total - un.total);
-      phrases.push(ecart ? t("{nom} revient le moins cher : {m} de moins que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
+      // L'économie se mesure contre l'offre la plus chère.
+      const un = offres[0], deux = offres[offres.length - 1], ecart = arrondi(deux.total - un.total);
+      phrases.push(ecart ? t("Économie : {m} en choisissant {nom} plutôt que {autre}.", {nom: un.nom, m: montant(ecart), autre: deux.nom}) : t("{a} et {b} reviennent au même prix.", {a: un.nom, b: deux.nom}));
       const piege = offres.find(o => o.affiche < un.affiche && o.total > un.total);
       if (piege) phrases.push(t("{nom} affichait un prix plus bas, mais coûte plus cher avec les frais.", {nom: piege.nom}));
     }
   }
   $("verdict").textContent = phrases.join(" ");
-  $("pour").textContent = t("Calcul pour {voyageurs} et {trajets}, d'après votre saisie.", {voyageurs: compte(nbVoyageurs, "voyageur"), trajets: compte(nbTrajets, "trajet")});
+  $("pour").textContent = modeExemple ? t("Exemple fictif pour {voyageurs} et {trajets}.", {voyageurs: compte(nbVoyageurs, "voyageur"), trajets: compte(nbTrajets, "trajet")})
+    : t("Calcul pour {voyageurs} et {trajets}, d'après votre saisie.", {voyageurs: compte(nbVoyageurs, "voyageur"), trajets: compte(nbTrajets, "trajet")});
+}
+// Un montant, suivi de « + à vérifier » tant qu'un frais reste inconnu.
+function prixAffiche(o, valeur = o.total){
+  return (o.converti ? "≈ " : "") + montant(arrondi(valeur)) + (o.inconnus.length ? " " + t("+ à vérifier") : "");
+}
+// Le tableau garde l'ordre de saisie des offres ; la moins chère n'est mise en avant que si tout est renseigné.
+function tableauOffres(offres, complet){
+  const titre = document.createElement("p");
+  titre.className = "decision-titre";
+  const egalite = complet && offres[0].total === offres[offres.length - 1].total;
+  titre.textContent = complet ? (egalite ? t("Les offres reviennent au même prix") : t("Offre la moins chère : {nom}", {nom: offres[0].nom}))
+    : offres.length > 1 ? t("Total provisoire") : t("Ajoutez une deuxième offre pour comparer.");
+  const tableau = document.createElement("table"), tete = document.createElement("thead"), corps = document.createElement("tbody");
+  const ligne = (entete, cellules) => {
+    const tr = document.createElement("tr"), th = document.createElement("th");
+    th.scope = "row"; th.textContent = entete;
+    tr.append(th, ...cellules);
+    return tr;
+  };
+  const colonnes = [...offres].sort((a, b) => a.rang - b.rang);
+  const gagnant = complet && !egalite ? offres[0] : null;
+  const enTete = colonnes.map(o => { const th = document.createElement("th"); th.scope = "col"; th.textContent = o.nom; if (o === gagnant) th.className = "gagnant"; return th; });
+  const coin = document.createElement("td");
+  const rangee = document.createElement("tr"); rangee.append(coin, ...enTete); tete.append(rangee);
+  const cellule = (o, valeur) => { const td = document.createElement("td"); td.textContent = prixAffiche(o, valeur); if (o === gagnant) td.className = "gagnant"; return td; };
+  corps.append(ligne(t("Prix total"), colonnes.map(o => cellule(o, o.total))),
+    ligne(t("Prix moyen par voyageur"), colonnes.map(o => cellule(o, o.total / nbVoyageurs))));
+  tableau.append(tete, corps);
+  const defile = document.createElement("div");
+  defile.className = "tableau-offres"; defile.tabIndex = 0; defile.setAttribute("role", "region"); defile.setAttribute("aria-label", t("Comparaison des offres"));
+  defile.append(tableau);
+  $("classement").classList.toggle("complet", complet);
+  return [titre, defile];
 }
 // Les offres notées sans recherche sont rangées à part de celles d'un trajet.
 const cleOffres = trajet => trajet ? "offres" : "offresLibres";
 function garderOffres(){
+  if (modeExemple) return;
   try {
     localStorage.setItem(cleOffres(trajetCourant), JSON.stringify({trajet: trajetCourant, monnaie: $("monnaie").value, taux, offres: saisieOffres()}));
     $("stockageOffres").hidden = true;
@@ -1255,6 +1314,7 @@ function chargerOffres(trajet){
 }
 // Les offres notées reviennent seulement pour le même trajet et les mêmes voyageurs.
 function preparerOffres(trajet, voyageurs, trajets){
+  if (modeExemple) quitterExemple(false);
   nbVoyageurs = voyageurs;
   nbTrajets = trajets;
   const dejaNotees = !trajetCourant && saisieOffres().some(o => o.prix.trim());
@@ -1274,6 +1334,7 @@ function trajetDuFormulaire(){
   return JSON.stringify([vols.map(v => v.de.iata + v.vers.iata + v.date), ar ? $("retour").value : "", Number($("adultes").value), agesEnfants.map(Number)]);
 }
 function calculSansRecherche(){
+  if (modeExemple) { classer(); return; }
   nbVoyageurs = Number($("adultes").value) + agesEnfants.length;
   nbTrajets = genre() === "ar" ? 2 : genre() === "as" ? 1 : 1 + $("etapes").children.length;
   if (!$("offres").children.length) {
@@ -1297,7 +1358,7 @@ $("modifierCalcul").addEventListener("click", () => {
 });
 // Sans recherche, le calcul suit les voyageurs et les vols saisis dans le formulaire.
 ["click", "change"].forEach(t => $("recherche").addEventListener(t, () => {
-  if (!trajetCourant && !$("vraiPrix").hidden) calculSansRecherche();
+  if (!trajetCourant && !$("vraiPrix").hidden && !modeExemple) calculSansRecherche();
 }));
 // Ces deux écouteurs passent avant le recalcul fait par le bloc entier.
 $("monnaie").addEventListener("input", () => {
@@ -1322,7 +1383,37 @@ document.querySelectorAll(".arches button").forEach(b => {
     $("aller").focus({preventScroll: true});
   });
 });
-$("comparerBillets").addEventListener("click", () => $("ouvrirCalcul").click());
+$("comparerBillets").addEventListener("click", () => {
+  $("ouvrirCalcul").click();
+  $("vraiPrix").querySelector("h2").focus({preventScroll: true});
+});
+$("allerRecherche").addEventListener("click", () => $("de").focus({preventScroll: true}));
+// Exemple fictif : deux voyageurs, aller-retour, montants en euros.
+const EXEMPLE = [
+  {nom: t("Site A"), devise: "€", prix: "240", base: "tous", bagages: "80", bagagesEtat: "payant", sieges: "20", siegesEtat: "payant", baseFrais: "tous", autres: ""},
+  {nom: t("Site B"), devise: "€", prix: "270", base: "tous", bagages: "", bagagesEtat: "inclus", sieges: "20", siegesEtat: "payant", baseFrais: "tous", autres: ""}];
+function quitterExemple(recharger = true){
+  modeExemple = false;
+  $("monnaie").value = avantExemple.monnaie;
+  nbVoyageurs = avantExemple.voyageurs; nbTrajets = avantExemple.trajets;
+  $("exemple").textContent = t("Essayer un exemple fictif");
+  $("noteExemple").hidden = true;
+  $("offres").replaceChildren();
+  if (!recharger) return;
+  if (trajetCourant) { chargerOffres(trajetCourant); classer(); } else calculSansRecherche();
+}
+$("exemple").addEventListener("click", () => {
+  if (modeExemple) { quitterExemple(); return; }
+  avantExemple = {monnaie: $("monnaie").value, voyageurs: nbVoyageurs, trajets: nbTrajets};
+  modeExemple = true;
+  nbVoyageurs = 2; nbTrajets = 2;
+  $("monnaie").value = "€";
+  $("offres").replaceChildren();
+  EXEMPLE.forEach(o => ajouterOffre(o));
+  $("exemple").textContent = t("Quitter l’exemple");
+  $("noteExemple").hidden = false;
+  classer();
+});
 document.querySelectorAll("[data-ouvrir-calcul]").forEach(b => b.addEventListener("click", () => {
   $("ouvrirCalcul").click();
   $("vraiPrix").querySelector("h2").focus({preventScroll: true});
@@ -1422,6 +1513,8 @@ $("recherche").addEventListener("submit", e => {
   if (!message && agesEnfants.includes("")) { message = t("Choisissez l'âge de chaque enfant."); champ = $("ages").querySelectorAll("select")[agesEnfants.indexOf("")]; }
   if (message) signaler(champ, message);
   $("resultats").hidden = $("compagnies").hidden = !!message;
+  document.querySelectorAll("#recherche .etapes-parcours li").forEach((li, n) => li.toggleAttribute("aria-current", n === (message ? 0 : 1)));
+  document.querySelectorAll("#recherche .etapes-parcours li[aria-current]").forEach(li => li.setAttribute("aria-current", "step"));
   // Le calcul ouvert sans recherche reste visible malgré une erreur de saisie.
   if (!message || trajetCourant) $("vraiPrix").hidden = !!message;
   if (message) return;

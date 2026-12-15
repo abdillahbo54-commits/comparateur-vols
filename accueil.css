@@ -257,3 +257,128 @@ form.carte{margin-top:-64px;padding:clamp(20px,3vw,32px);border-color:#c7d7ed;bo
 .exemple-tableau tbody th{font-weight:600}
 .exemple-tableau .total-exemple th,.exemple-tableau .total-exemple td{border-top:2px solid var(--nuit);border-bottom:0;color:var(--nuit);font-weight:800}
 @media(max-width:760px){.exemple-prix{grid-template-columns:minmax(0,1fr);padding:28px 0;gap:22px}.exemple-prix button{width:100%}.exemple-tableau th,.exemple-tableau td{padding:11px 6px}}
+
+/* Lots B et C (15 décembre 2026) : parcours en 3 étapes, calcul du prix total, accueil mobile.
+   « body.design-accueil » passe devant les règles de design-cap.css, chargé après ce fichier. */
+body.design-accueil header h1{font-size:clamp(1.9rem,4.2vw,2.7rem)}
+body.design-accueil .etapes-parcours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;list-style:none}
+body.design-accueil .etapes-parcours li{display:flex;align-items:center;gap:8px;min-width:0;padding:0 0 10px;border-bottom:3px solid var(--bord);color:var(--gris);font-size:.86rem;font-weight:600;line-height:1.25}
+body.design-accueil .etapes-parcours li span{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--ciel);color:var(--nuit);font-size:.8rem;font-weight:800}
+body.design-accueil .etapes-parcours li[aria-current]{border-color:var(--bleu);color:var(--nuit);font-weight:800}
+body.design-accueil .etapes-parcours li[aria-current] span{background:var(--nuit);color:#fff}
+body.design-accueil .note-recherche{margin:4px 0 0;text-align:center;font-size:.86rem}
+
+/* Calcul du prix total */
+body.design-accueil .outils-calcul{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:14px 0 6px}
+body.design-accueil .outils-calcul .monnaie{margin:0}
+body.design-accueil .outils-calcul button{min-height:44px;padding:8px 16px;border:1.5px solid var(--bord);border-radius:10px;background:var(--ciel);color:var(--nuit);font:inherit;font-weight:700;cursor:pointer}
+body.design-accueil .outils-calcul button:hover{border-color:var(--bleu)}
+body.design-accueil .decision{margin:16px 0 0;padding:14px 16px 6px;border:1.5px solid #f2c46b;border-radius:14px;background:#fff8e6}
+body.design-accueil .decision.complet{border-color:#9fd3b4;background:#eef9f2}
+body.design-accueil .decision-titre{margin:0 0 10px;font-weight:800;color:#77500a}
+body.design-accueil .decision.complet .decision-titre{color:#19633e}
+body.design-accueil .tableau-offres{overflow-x:auto;margin:0 -4px;padding:0 4px 8px}
+body.design-accueil .tableau-offres table{width:100%;min-width:max-content;border-collapse:collapse;font-variant-numeric:tabular-nums}
+body.design-accueil .tableau-offres th,body.design-accueil .tableau-offres td{padding:9px 10px;border-bottom:1px solid rgba(6,28,71,.1);text-align:end;white-space:nowrap;font-size:.92rem}
+body.design-accueil .tableau-offres tbody th{text-align:start;font-weight:700;color:var(--nuit);white-space:normal}
+body.design-accueil .tableau-offres thead th{font-size:.84rem;color:var(--gris);overflow-wrap:anywhere;white-space:normal}
+body.design-accueil .tableau-offres .gagnant{color:#19633e;font-weight:800}
+body.design-accueil .tableau-offres td.gagnant{background:rgba(25,99,62,.08)}
+body.design-accueil .decision + #verdict{margin-top:0;border-radius:0 0 14px 14px}
+body.design-accueil .decision:not([hidden]) + #verdict{margin:-6px 0 0;padding:4px 16px 14px;border:1.5px solid #f2c46b;border-top:0;background:#fff8e6}
+body.design-accueil .decision.complet:not([hidden]) + #verdict{border-color:#9fd3b4;background:#eef9f2;color:#19633e;font-weight:800}
+body.design-accueil .decision:not([hidden]):has(+ #verdict:not(:empty)){border-bottom:0;border-radius:14px 14px 0 0}
+body.design-accueil .choix-frais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+body.design-accueil .choix-frais button{min-height:44px;padding:6px 4px;border:1.5px solid var(--bord);border-radius:10px;background:#fff;color:var(--nuit);font:inherit;font-size:.88rem;font-weight:700;line-height:1.2;cursor:pointer}
+body.design-accueil .choix-frais button:hover{border-color:var(--bleu)}
+body.design-accueil .choix-frais button[aria-pressed=true]{border-color:var(--nuit);background:var(--nuit);color:#fff}
+body.design-accueil .montant-frais{display:grid;gap:6px;margin-top:8px;font-size:.86rem}
+body.design-accueil .montant-frais[hidden]{display:none}
+body.design-accueil .offre-champs .frais{grid-column:span 2}
+body.design-accueil .plus-frais{margin-top:12px;border-top:1px dashed var(--bord)}
+body.design-accueil .plus-frais summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:700;color:var(--nuit);cursor:pointer;list-style:none}
+body.design-accueil .plus-frais summary::-webkit-details-marker{display:none}
+body.design-accueil .plus-frais summary::after{content:"+";font-size:1.2rem}
+body.design-accueil .plus-frais[open] summary::after{content:"−"}
+body.design-accueil .plus-frais .offre-champs{padding-bottom:6px}
+body.design-accueil .total-offre{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--ciel);color:var(--gris);font-size:.88rem}
+body.design-accueil .total-offre:has(b:empty){display:none}
+body.design-accueil .total-offre b{color:var(--nuit);font-size:1.1rem;text-align:end;font-variant-numeric:tabular-nums}
+body.design-accueil .avant-payer{margin:18px 0 0;color:var(--gris);font-size:.9rem;line-height:1.55}
+
+/* Bloc Omra et exemple côte à côte */
+body.design-accueil .duo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:stretch}
+body.design-accueil .duo .omra-une{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-content:start;gap:18px 24px;padding:24px;border:1px solid rgba(207,220,240,.8);background:#fff;color:var(--texte)}
+body.design-accueil .duo .omra-image{aspect-ratio:16/9}
+body.design-accueil .duo .omra-intro h2{margin-bottom:8px;color:var(--nuit);font-size:1.6rem}
+body.design-accueil .duo .omra-intro p{color:var(--gris)}
+body.design-accueil .duo .omra-intro .principal{margin-top:16px;background:var(--nuit);color:#fff}
+body.design-accueil .duo .omra-intro .principal:hover{background:var(--encre)}
+body.design-accueil .duo .omra-credit,body.design-accueil .duo .omra-credit a{color:var(--gris)}
+body.design-accueil .duo .omra-outils{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 20px;border-color:var(--bord)}
+body.design-accueil .duo .omra-outils a{min-height:44px;border-color:var(--bord);color:var(--bleu);font-size:.93rem;text-decoration:underline}
+body.design-accueil .duo .omra-outils a:hover{color:var(--nuit)}
+body.design-accueil .exemple-prix{display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:start;gap:0;padding:26px 24px;border:0;border-radius:18px;background:var(--nuit);color:#fff}
+body.design-accueil .exemple-prix h2{max-width:none;margin:0 0 6px;color:#fff;font-size:1.4rem;line-height:1.25}
+body.design-accueil .exemple-prix>*{text-align:start;margin-inline:0;max-width:none}
+body.design-accueil .exemple-prix .note{margin:0 0 14px;color:var(--brume)}
+body.design-accueil .exemple-offres{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 12px}
+body.design-accueil .exemple-offres div{padding-bottom:10px;border-bottom:1px solid rgba(207,224,255,.35)}
+body.design-accueil .exemple-offres dt{color:var(--brume);font-size:.85rem}
+body.design-accueil .exemple-offres dd{margin:0}
+body.design-accueil .exemple-offres b{display:block;font-size:1.7rem;line-height:1.2}
+body.design-accueil .exemple-offres span{color:var(--brume);font-size:.82rem}
+body.design-accueil .exemple-economie{margin:0 0 16px;color:var(--soleil);font-weight:800}
+body.design-accueil .exemple-economie b{font-size:1.6rem;margin-inline-end:6px}
+body.design-accueil .exemple-prix button{width:fit-content;min-height:44px;padding:10px 18px;border:1.5px solid var(--soleil);border-radius:10px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+body.design-accueil .exemple-prix button:hover{background:rgba(255,200,87,.15)}
+
+/* Questions fréquentes et appel final */
+body.design-accueil .faq h2{margin:0 0 8px}
+body.design-accueil .faq details{border-bottom:1px solid var(--bord)}
+body.design-accueil .faq details:last-child{border-bottom:0}
+body.design-accueil .faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:8px 0;color:var(--nuit);font-weight:700;cursor:pointer;list-style:none}
+body.design-accueil .faq summary::-webkit-details-marker{display:none}
+body.design-accueil .faq summary::after{content:"+";flex:none;font-size:1.3rem;color:var(--bleu)}
+body.design-accueil .faq details[open] summary::after{content:"−"}
+body.design-accueil .faq details p{margin:0 0 14px;color:var(--gris);line-height:1.6;max-width:70ch}
+body.design-accueil .appel-final{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;border:0;background:var(--nuit);color:#fff}
+body.design-accueil .appel-final h2{margin:0 0 4px;color:#fff}
+body.design-accueil .appel-final p{margin:0;color:var(--brume)}
+body.design-accueil .appel-boutons{display:flex;flex-wrap:wrap;gap:10px}
+body.design-accueil .appel-boutons a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:10px;font-weight:800;text-decoration:none}
+body.design-accueil .appel-boutons a{width:auto;flex:1 1 auto}
+body.design-accueil .appel-boutons .principal{margin:0;background:var(--soleil);color:var(--encre)}
+body.design-accueil .appel-boutons .secondaire{border:1.5px solid rgba(207,224,255,.6);color:#fff}
+body.design-accueil .appel-boutons .secondaire:hover{background:rgba(255,255,255,.1)}
+
+@media(max-width:860px){
+  body.design-accueil .duo{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  body.design-accueil .duo .omra-une{grid-template-columns:minmax(0,1fr);padding:16px}
+  body.design-accueil .duo .omra-intro .principal{width:100%;text-align:center;justify-content:center}
+}
+@media(max-width:600px){
+  /* Bouton principal plus tôt : villes côte à côte, champs moins hauts, promesse reprise dans la FAQ. */
+  body.design-accueil header .introduction-texte>.promesse{display:none}
+  body.design-accueil .tete-recherche{margin-bottom:10px;padding-bottom:0}
+  body.design-accueil .etapes-parcours{margin-bottom:12px}
+  body.design-accueil .grille{gap:10px}
+  body.design-accueil .grille:not(.multi)>.ville{grid-column:auto}
+  body.design-accueil .grille:not(.multi) .tete button{font-size:0;gap:0;width:32px;height:24px;justify-content:center}
+  body.design-accueil .grille:not(.multi) .tete button svg{width:18px;height:18px}
+  body.design-accueil #recherche .champ input,body.design-accueil #recherche .champ select,body.design-accueil #recherche .compteur{height:48px}
+  body.design-accueil #recherche .compteur button{width:38px;height:38px}
+  body.design-accueil #recherche .champ{gap:4px}
+  body.design-accueil #recherche .champ label,body.design-accueil #recherche .tete{margin-bottom:0}
+  body.design-accueil .etapes-parcours li{padding-bottom:6px}
+  body.design-accueil #recherche .types{margin-bottom:12px}
+  body.design-accueil header h1{font-size:1.75rem}
+  body.design-accueil .etapes-parcours li{font-size:.78rem;gap:6px}
+  body.design-accueil .choix-frais{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.design-accueil .offre-champs .frais{grid-column:1/-1}
+  body.design-accueil .outils-calcul button{flex:1 1 auto}
+  body.design-accueil .exemple-prix{padding:22px 18px}
+  body.design-accueil .exemple-prix button,body.design-accueil .appel-boutons,body.design-accueil .appel-boutons a{width:100%}
+}

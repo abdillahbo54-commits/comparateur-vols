@@ -33,7 +33,7 @@ function calculator(offers, rates = {}, people = 2) {
   }
   const context = vm.createContext({$: id => ids[id], document: {createElement: () => new Element()}, t, compte: (n, word) => n + ' ' + word,
     MONTANTS: ['prix', 'bagages', 'sieges', 'autres'], saisieOffres: () => offers, montrerTaux() {}, taux: rates,
-    nbVoyageurs: people, nbTrajets: 2, LOCALE: 'fr-FR', LANGUE: 'fr',
+    nbVoyageurs: people, nbTrajets: 2, modeExemple: false, LOCALE: 'fr-FR', LANGUE: 'fr',
     etatFrais: (sum, state) => sum !== null ? 'payant' : ['inclus', 'non'].includes(state) ? state : 'inconnu'});
   vm.runInContext(section('const chiffres = ', 'const saisieOffres = ') + section('function classer(){', '// Les offres notées sans recherche') + '\nclasser();', context);
   return {...ids, context};
@@ -41,16 +41,16 @@ function calculator(offers, rates = {}, people = 2) {
 
 test('complete offers give a winner, but an offer missing its exchange rate suspends it', () => {
   const complete = calculator([offer('100'), offer('120')]);
-  assert.match(complete.verdict.textContent, /Offre 1 revient le moins cher/);
+  assert.match(complete.verdict.textContent, /Économie : 20 DH en choisissant Offre 1 plutôt que Offre 2/);
   const partial = calculator([offer('100'), offer('120'), offer('80', {devise: '€'})]);
   assert.match(partial.verdict.textContent, /Indiquez le taux/);
-  assert.doesNotMatch(partial.verdict.textContent, /revient le moins cher/);
+  assert.doesNotMatch(partial.verdict.textContent, /Économie/);
   assert.ok(partial.classement.classes.has('incomplet'));
 });
 test('invalid and missing advertised amounts suspend the winner and identify the field', () => {
   for (const data of [offer('abc'), offer('', {nom: 'Offre relevée'})]) {
     const c = calculator([offer('100'), offer('120'), data]);
-    assert.doesNotMatch(c.verdict.textContent, /revient le moins cher/);
+    assert.doesNotMatch(c.verdict.textContent, /Économie/);
     const row = c.offres.children[2];
     assert.equal(row.fields['.o-prix'].attributes['aria-invalid'], 'true');
     assert.equal(row.fields['.o-prix'].attributes['aria-describedby'], row.fields['.o-erreur'].id);
@@ -60,24 +60,50 @@ test('invalid and missing advertised amounts suspend the winner and identify the
 test('unknown fees retain the provisional comparison and a blank extra offer is ignored', () => {
   const c = calculator([offer('100', {bagagesEtat: 'inconnu'}), offer('120')]);
   assert.match(c.verdict.textContent, /Comparaison incomplète/);
-  assert.doesNotMatch(c.verdict.textContent, /revient le moins cher/);
+  assert.doesNotMatch(c.verdict.textContent, /Économie/);
   const blank = calculator([offer('100'), offer('120'), offer('')]);
-  assert.match(blank.verdict.textContent, /revient le moins cher/);
+  assert.match(blank.verdict.textContent, /Économie/);
 });
 test('Arabic and Persian digits work, while non-finite values and arithmetic overflow are refused', () => {
   const c = calculator([offer('١٬٢٥٠٫٥٠'), offer('۱۲۶۰٫۵۰')]);
-  assert.match(c.verdict.textContent, /10 DH de moins/);
+  assert.match(c.verdict.textContent, /Économie : 10 DH/);
   assert.equal(vm.runInContext('nombre("1 250,50")', c.context), 1250.5);
   assert.ok(Number.isNaN(vm.runInContext('nombre("9".repeat(309))', c.context)));
   assert.ok(Number.isNaN(vm.runInContext('nombreTaux("9".repeat(309))', c.context)));
   const huge = calculator([offer('9'.repeat(307), {base: 'un'}), offer('120')], {}, 6);
-  assert.doesNotMatch(huge.verdict.textContent, /revient le moins cher|∞/);
+  assert.doesNotMatch(huge.verdict.textContent, /Économie|∞/);
   assert.match(huge.offres.children[0].fields['.o-erreur'].textContent, /trop élevé/);
 });
 test('a supplied exchange rate restores a complete comparison', () => {
   const c = calculator([offer('100'), offer('120'), offer('8', {devise: '€'})], {'€>DH': '10'});
-  assert.match(c.verdict.textContent, /Offre 3 revient le moins cher/);
+  assert.match(c.verdict.textContent, /en choisissant Offre 3/);
   assert.ok(!c.classement.classes.has('incomplet'));
+});
+
+// Lots B et C (15 décembre 2026) : tableau des offres, prix moyen par voyageur et économie.
+const cells = c => {
+  const [title, scroller] = c.classement.children, [head, body] = scroller.children[0].children;
+  return {title: title.textContent, heads: head.children[0].children.slice(1).map(th => th.textContent),
+    rows: body.children.map(tr => tr.children.map(td => td.textContent))};
+};
+test('the table keeps the entry order and shows the average price per traveller', () => {
+  const c = calculator([offer('340'), offer('290')]);
+  const table = cells(c);
+  assert.equal(table.title, 'Offre la moins chère : Offre 2');
+  assert.deepEqual(table.heads, ['Offre 1', 'Offre 2']);
+  assert.deepEqual(table.rows, [['Prix total', '340 DH', '290 DH'], ['Prix moyen par voyageur', '170 DH', '145 DH']]);
+  assert.match(c.verdict.textContent, /Économie : 50 DH en choisissant Offre 2 plutôt que Offre 1/);
+});
+test('the saving is measured against the most expensive offer', () => {
+  const c = calculator([offer('300'), offer('250'), offer('400')]);
+  assert.match(c.verdict.textContent, /Économie : 150 DH en choisissant Offre 2 plutôt que Offre 3/);
+});
+test('an unknown fee marks the amount and hides the saving and the winner', () => {
+  const c = calculator([offer('260', {bagagesEtat: ''}), offer('290')]);
+  const table = cells(c);
+  assert.equal(table.title, 'Total provisoire');
+  assert.deepEqual(table.rows[0], ['Prix total', '260 DH + à vérifier', '290 DH']);
+  assert.doesNotMatch(c.verdict.textContent, /Économie/);
 });
 
 function trip(stored, query = '') {
