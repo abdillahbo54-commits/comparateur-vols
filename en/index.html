@@ -341,7 +341,7 @@
   })();
 </script>
 <script src="../consent.js?v=8b1a0f19" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=512d9221">
+<link rel="stylesheet" href="/accueil.css?v=dad7cd25">
 <script type="application/ld+json" id="schema-identite">
 {
   "@context": "https://schema.org",
@@ -508,11 +508,12 @@
 
 
   <section class="omra-une" aria-labelledby="titreOmra">
-    <a class="omra-image" href="omra"><img src="/assets/omra-guide.webp" width="960" height="640" loading="lazy" decoding="async" alt="Prepare for Umrah: illustration of the Kaaba"></a>
+    <a class="omra-image" href="omra"><img src="/assets/omra/mecque-2025-accueil-960.webp" srcset="/assets/omra/mecque-2025-accueil-480.webp 480w, /assets/omra/mecque-2025-accueil-960.webp 960w" sizes="(min-width:761px) 40vw, 100vw" width="960" height="640" loading="lazy" decoding="async" alt="The Kaaba and the courtyard of the Haram mosque in Makkah, with worshippers at prayer"></a>
     <div class="omra-intro">
       <h2 id="titreOmra">Preparing for Umrah</h2>
       <p>Visa, flight, 2027 calendar, Rawdah, Zamzam water: the whole journey in 6 steps, with official sources.</p>
       <a class="principal" href="omra">See the Umrah guide</a>
+      <p class="omra-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:%D8%B5%D8%AD%D9%86_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D9%81_%D8%AE%D9%84%D8%A7%D9%84_%D8%A5%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg" target="_blank" rel="noopener noreferrer">Saudi Press Agency (SPA)</a>, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.en" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, cropped.</p>
     </div>
     <nav class="omra-outils" aria-label="Umrah tools">
       <a href="omra#vol">Jeddah / Medina flights</a><a href="omra#logement">Umrah hotels</a><a href="omra#budget">Plan my budget</a><a href="omra#retour">Zamzam water</a><a href="omra#liste">Checklist</a>
@@ -1264,10 +1265,25 @@ function preparerOffres(trajet, voyageurs, trajets){
   classer();
   if (dejaNotees) { garderOffres(); try { localStorage.removeItem("offresLibres"); } catch {} }
 }
+// La clé d'un trajet, faite comme à la recherche (voir preparerOffres), d'après le formulaire tel qu'il est.
+function trajetDuFormulaire(){
+  const ar = genre() === "ar", md = genre() === "md";
+  const vols = [{de: $("de").value, vers: $("vers").value, date: $("aller").value}, ...(md ? saisieVols() : [])]
+    .map(v => ({de: ville(v.de), vers: ville(v.vers), date: v.date}));
+  if (vols.some(v => !v.de || !v.vers || !v.date)) return "";
+  return JSON.stringify([vols.map(v => v.de.iata + v.vers.iata + v.date), ar ? $("retour").value : "", Number($("adultes").value), agesEnfants.map(Number)]);
+}
 function calculSansRecherche(){
   nbVoyageurs = Number($("adultes").value) + agesEnfants.length;
   nbTrajets = genre() === "ar" ? 2 : genre() === "as" ? 1 : 1 + $("etapes").children.length;
-  if (!$("offres").children.length) chargerOffres("");
+  if (!$("offres").children.length) {
+    // Après un rechargement, le formulaire revient : les offres notées pour ce même trajet reviennent aussi.
+    const cle = trajetDuFormulaire();
+    let g;
+    try { g = JSON.parse(localStorage.getItem("offres")); } catch {}
+    if (cle && g?.trajet === cle && Array.isArray(g.offres) && g.offres.length) { trajetCourant = cle; chargerOffres(cle); }
+    else chargerOffres("");
+  }
   classer();
 }
 $("ouvrirCalcul").addEventListener("click", () => {

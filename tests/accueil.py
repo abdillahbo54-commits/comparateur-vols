@@ -26,7 +26,7 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     assert sum(t == 'h1' for t,_ in page.elements) == 1
     assert all(a.get('type') == 'button' for t,a in page.elements if 'data-ouvrir-calcul' in a)
     assert sum('data-ouvrir-calcul' in a for _,a in page.elements) == 3
-    image = next(a for t,a in page.elements if t == 'img' and a.get('src') == '/assets/omra-guide.webp')
+    image = next(a for t,a in page.elements if t == 'img' and a.get('src') == '/assets/omra/mecque-2025-accueil-960.webp')
     assert image['alt'] and image.get('width') == '960' and image.get('height') == '640'
     if lang != 'fr':
         assert 'Préparer sa Omra' not in image['alt']
