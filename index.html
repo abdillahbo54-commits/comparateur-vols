@@ -627,7 +627,7 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=a8dea8d8"></script>
+<script src="langues.js?v=b6296606"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
@@ -702,6 +702,24 @@ const COMPAGNIES = [
 // Lien partenaire créé dans le compte Travelpayouts (il contient l'identifiant partenaire).
 // Vide : pas de carte Aviasales.
 const LIEN_AFFILIE = "https://aviasales.tpx.lv/9b84v4qj";
+// Aviasales avec le trajet déjà rempli, par le relais /vers/aviasales (voir functions/vers/aviasales.js).
+// À passer à true seulement une fois TP_TOKEN et TP_TRS réglés dans Cloudflare.
+const AVIASALES_PREREMPLI = false;
+// Code de recherche Aviasales : IATA + JJMM, segments non contigus séparés par « - »,
+// dernière ville retirée si elle est la première, puis adultes et enfants (aide Travelpayouts).
+function codeAviasales(vols, retour, adultes, enfants){
+  const jm = d => d.slice(8, 10) + d.slice(5, 7);
+  let code = vols[0].de.iata;
+  if (retour) code += jm(vols[0].date) + vols[0].vers.iata + jm(retour);
+  else {
+    vols.forEach((v, i) => {
+      if (i && v.de.iata !== vols[i - 1].vers.iata) code += "-" + v.de.iata;
+      code += jm(v.date) + v.vers.iata;
+    });
+    if (vols.length > 1 && vols[vols.length - 1].vers.iata === vols[0].de.iata) code = code.slice(0, -3);
+  }
+  return code + adultes + (enfants ? enfants : "");
+}
 // Bouton Skyscanner retiré le 4 décembre 2026, dans l'attente de leur réponse commerciale.
 // true : il revient à côté d'Aviasales (remettre aussi sa phrase sur les pages Confidentialité).
 const AVEC_SKYSCANNER = false;
@@ -1536,7 +1554,9 @@ $("recherche").addEventListener("submit", e => {
   const enfants = ages.length ? t(ages.length > 1 ? "enfants : {ages} ans" : "enfant : {ages} ans", {ages: ages.join(", ")}) : "";
   const voyageurs = adultes + (enfants ? " · " + enfants : "");
   const {de, vers, date: aller} = vols[0];
-  const affilie = LIEN_AFFILIE ? [carte("Aviasales", t("Lien partenaire · site en anglais, trajet à saisir"), LIEN_AFFILIE, "sponsored noopener")] : [];
+  const affilie = !LIEN_AFFILIE ? [] : AVIASALES_PREREMPLI
+    ? [carte("Aviasales", t("Lien partenaire · site en anglais, trajet prérempli"), "/vers/aviasales?p=" + encodeURIComponent(codeAviasales(vols, ar ? retour : "", n, ages.length)), "sponsored noopener")]
+    : [carte("Aviasales", t("Lien partenaire · site en anglais, trajet à saisir"), LIEN_AFFILIE, "sponsored noopener")];
   $("billet").hidden = md;
   $("volParVol").hidden = !md;
 

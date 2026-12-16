@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /vers/
 
 Sitemap: https://capasfar.com/sitemap.xml

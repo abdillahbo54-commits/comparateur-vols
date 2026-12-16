@@ -186,6 +186,7 @@ const TRADUCTIONS = {
   "{n} ans": ["{n} years", "{n} سنوات"],
   "Âge de l'enfant {n}": ["Age of child {n}", "عمر الطفل {n}"],
   "Lien partenaire · site en anglais, trajet à saisir": ["Partner link · copy your trip, then type it in", "رابط شريك · الموقع بالإنجليزية، أدخل رحلتك"],
+  "Lien partenaire · site en anglais, trajet prérempli": ["Partner link · English site, trip already filled in", "رابط شريك · الموقع بالإنجليزية، الرحلة معبأة مسبقاً"],
   "Vols préremplis": ["Prefilled flights", "رحلات معبأة مسبقاً"],
   "{nom} : vols préremplis sur Google Flights": ["{nom}: prefilled flights on Google Flights", "{nom}: رحلات معبأة مسبقاً في Google Flights"],
   "Site officiel": ["Official site", "الموقع الرسمي"],
