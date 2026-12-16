@@ -10,7 +10,7 @@ const v = (de, vers, date) => ({de: {iata: de}, vers: {iata: vers}, date});
 
 for (const page of ["index.html", "en/index.html", "ar/index.html"]) {
   const html = fs.readFileSync(path.join(root, page), "utf8");
-  const source = html.match(/function codeAviasales[\s\S]*?\n}\n/)[0];
+  const source = html.replace(/\r\n/g, "\n").match(/function codeAviasales[\s\S]*?\n}\n/)[0];
   const codeAviasales = new Function(source + "return codeAviasales;")();
 
   test(`${page} : code Aviasales au format de l'aide Travelpayouts`, () => {
