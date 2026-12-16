@@ -704,7 +704,7 @@ const COMPAGNIES = [
 const LIEN_AFFILIE = "https://aviasales.tpx.lv/9b84v4qj";
 // Aviasales avec le trajet déjà rempli, par le relais /vers/aviasales (voir functions/vers/aviasales.js).
 // À passer à true seulement une fois TP_TOKEN et TP_TRS réglés dans Cloudflare.
-const AVIASALES_PREREMPLI = false;
+const AVIASALES_PREREMPLI = true;
 // Code de recherche Aviasales : IATA + JJMM, segments non contigus séparés par « - »,
 // dernière ville retirée si elle est la première, puis adultes et enfants (aide Travelpayouts).
 function codeAviasales(vols, retour, adultes, enfants){
