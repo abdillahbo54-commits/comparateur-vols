@@ -1,5 +1,6 @@
 """Generate CapAsfar's localized homepages, FAQ metadata, guide links and asset versions."""
 
+import argparse
 from html import escape
 from html.parser import HTMLParser
 import hashlib
@@ -126,10 +127,10 @@ def page_lastmod(path):
     return changed
 
 
-def generate_sitemap_lastmod():
-    """Run on committed pages, then amend the content commit with the sitemap."""
+def generate_sitemap_lastmod(*, check=False):
+    """Update the sitemap from committed pages, or check it without writing."""
     if not (ROOT / '.git').exists():
-        return
+        return True
     sitemap_path = ROOT / 'sitemap.xml'
     sitemap = sitemap_path.read_text(encoding='utf-8')
 
@@ -141,12 +142,29 @@ def generate_sitemap_lastmod():
     generated, count = SITEMAP_LOC.subn(add_date, sitemap)
     if not count:
         raise ValueError('No URLs found in sitemap.xml')
-    if generated != sitemap:
-        sitemap_path.write_text(generated, encoding='utf-8', newline='\n')
-        print('Mis à jour : sitemap.xml')
+    if generated == sitemap:
+        return True
+    if check:
+        print('sitemap.xml a des dates obsolètes. Lancez python versionner-capasfar.py --sitemap-only.')
+        return False
+    sitemap_path.write_text(generated, encoding='utf-8', newline='\n')
+    print('Mis à jour : sitemap.xml')
+    return True
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--sitemap-only', action='store_true',
+                      help='Mettre à jour uniquement les dates du sitemap après avoir commité les pages.')
+    mode.add_argument('--check-sitemap', action='store_true',
+                      help='Vérifier les dates du sitemap sans écrire. Code 1 si elles sont obsolètes.')
+    args = parser.parse_args()
+    if args.sitemap_only or args.check_sitemap:
+        if not (ROOT / '.git').exists():
+            parser.error('Le sitemap nécessite un dépôt avec l’historique Git des pages.')
+        return 0 if generate_sitemap_lastmod(check=args.check_sitemap) else 1
+
     subprocess.run(['node', str(ROOT / 'scripts/generer-accueils.cjs')], cwd=ROOT, check=True)
     versions = {
         name: hashlib.sha1((ROOT / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8]
@@ -182,4 +200,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
