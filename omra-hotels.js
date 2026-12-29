@@ -3,7 +3,9 @@
 // format relevé dans le Link builder le 11 décembre 2026, la page expedia.fr d'arrivée est passée dans landingPage.
 // Recherches « La Mecque » et « Médine, Arabie saoudite » avec dates et adultes vérifiées par le propriétaire le 11 décembre 2026.
 // Le paramètre rooms=2 n'a pas été pris en compte (1 chambre affichée) : le nombre de chambres n'est pas transmis.
-// Booking.com, Agoda et Trip.com restent des liens simples, sans commission.
+// Booking.com est aussi un lien partenaire (programme Booking.com France via CJ, accepté le 23 décembre 2026,
+// lien de suivi 101950986-15734710 créé dans CJ le 29 décembre 2026) : l'adresse Booking est passée dans url.
+// Agoda et Trip.com restent des liens simples, sans commission.
 // Codes de destination et paramètres conservés depuis le relevé du 4 décembre 2026.
 // Filtres Booking (nflt : annulation gratuite, petit-déjeuner) vérifiés avec dates par le propriétaire le 5 décembre 2026.
 // Booking : destinations landmark 19036 et 21157 relevées dans le formulaire officiel le 5 décembre 2026.
@@ -167,7 +169,7 @@
     if (proche) { b.set("dest_type", "landmark"); b.set("dest_id", v.bookingProche.id); }
     if (arrivee) { b.set("checkin", arrivee); b.set("checkout", depart); }
     if (filtres.length) b.set("nflt", filtres.join(";"));
-    liens.booking.href = "https://www.booking.com/searchresults.html?" + b;
+    liens.booking.href = "https://www.jdoqocy.com/click-101950986-15734710?url=" + encodeURIComponent("https://www.booking.com/searchresults.html?" + b);
 
     const a = new URLSearchParams({...(proche ? {poi: v.agodaProche} : {city: v.agoda}), adults: adultes, rooms: chambres, children: 0});
     if (arrivee) {

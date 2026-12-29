@@ -33,6 +33,7 @@ function fixture(values = {}, lang = 'fr') {
   vm.runInNewContext(script, {document:{documentElement:{lang},getElementById:() => form}, URLSearchParams, Date:FixedDate});
   return {fields, links, alert, status, change() { form.events.input(); }};
 }
+const bk = l => new URL(new URL(l.href).searchParams.get('url'));
 function blocked(f) {
   for (const k of ['expedia','booking','agoda','trip']) {
     assert.equal(f.links[k].href, undefined, k + ' must not navigate');
@@ -45,12 +46,12 @@ function blocked(f) {
 test('without dates, city-only mode is explicit and all searches remain usable', () => {
   const f = fixture();
   assert.match(f.status.textContent, /^Sans dates/);
-  assert.equal(new URL(f.links.booking.href).searchParams.has('checkin'), false);
+  assert.equal(bk(f.links.booking).searchParams.has('checkin'), false);
   assert.equal(f.alert.hidden, true);
 });
 test('a complete stay passes the same dates and counts to every supported URL', () => {
   const f = fixture({ville:'medine',arrivee:'2027-02-10',depart:'2027-02-17',adultes:'4',chambres:'2'});
-  const b = new URL(f.links.booking.href).searchParams;
+  const b = bk(f.links.booking).searchParams;
   assert.equal(b.get('ss'), 'Medina, Saudi Arabia');
   assert.equal(b.get('checkin'), '2027-02-10');
   assert.equal(b.get('checkout'), '2027-02-17');
@@ -68,7 +69,7 @@ test('a complete stay passes the same dates and counts to every supported URL', 
 test('free cancellation reaches all three sites, breakfast only Booking, and both are announced', () => {
   const stay = {arrivee:'2027-02-10',depart:'2027-02-17'};
   const plain = fixture(stay), both = fixture({...stay,annulation:true,petitdej:true});
-  const param = (f, site, nom) => new URL(f.links[site].href).searchParams.get(nom);
+  const param = (f, site, nom) => (site === 'booking' ? bk(f.links.booking) : new URL(f.links[site].href)).searchParams.get(nom);
   assert.equal(param(plain, 'booking', 'nflt'), null);
   assert.equal(param(plain, 'agoda', 'paymentOptions'), null);
   assert.equal(param(plain, 'trip', 'listFilters'), null);
@@ -109,11 +110,11 @@ test('proximity uses the verified mosque landmarks rather than the city centre',
     ['mecque', '21157', '128886', 'Masjid al-Haram'],
   ]) {
     const plain = fixture({ville}), near = fixture({ville, proche:true});
-    const b = new URL(near.links.booking.href).searchParams;
+    const b = bk(near.links.booking).searchParams;
     assert.equal(b.get('dest_type'), 'landmark');
     assert.equal(b.get('dest_id'), bookingId);
     assert.equal(b.get('nflt'), 'distance=1000');
-    assert.notEqual(b.get('ss'), new URL(plain.links.booking.href).searchParams.get('ss'));
+    assert.notEqual(b.get('ss'), bk(plain.links.booking).searchParams.get('ss'));
     const a = new URL(near.links.agoda.href).searchParams;
     assert.equal(a.get('poi'), agodaId);
     assert.equal(a.has('city'), false);
@@ -128,7 +129,7 @@ test('proximity uses the verified mosque landmarks rather than the city centre',
 
 test('proximity preserves stay and counts and combines Booking cancellation and breakfast filters', () => {
   const f = fixture({ville:'medine', proche:true, annulation:true, petitdej:true, arrivee:'2027-02-10', depart:'2027-02-17', adultes:'4', chambres:'2'});
-  const b = new URL(f.links.booking.href).searchParams;
+  const b = bk(f.links.booking).searchParams;
   assert.equal(b.get('nflt'), 'fc=2;mealplan=1;distance=1000');
   assert.equal(b.get('checkin'), '2027-02-10');
   assert.equal(b.get('checkout'), '2027-02-17');
@@ -147,10 +148,10 @@ test('proximity preserves stay and counts and combines Booking cancellation and 
 test('changing city and clearing proximity cannot retain the previous mosque or radius', () => {
   const f = fixture({ville:'medine', proche:true});
   f.fields.ville.value = 'mecque'; f.change();
-  assert.equal(new URL(f.links.booking.href).searchParams.get('dest_id'), '21157');
+  assert.equal(bk(f.links.booking).searchParams.get('dest_id'), '21157');
   assert.equal(new URL(f.links.agoda.href).searchParams.get('poi'), '128886');
   f.fields.proche.checked = false; f.change();
-  const b = new URL(f.links.booking.href).searchParams, a = new URL(f.links.agoda.href).searchParams;
+  const b = bk(f.links.booking).searchParams, a = new URL(f.links.agoda.href).searchParams;
   assert.equal(b.get('ss'), 'Makkah, Saudi Arabia');
   assert.equal(b.has('dest_id'), false); assert.equal(b.has('dest_type'), false); assert.equal(b.has('nflt'), false);
   assert.equal(a.get('city'), '78591'); assert.equal(a.has('poi'), false);
@@ -193,7 +194,7 @@ test('fixing the invalid field restores the precise search and accessibility sta
   assert.equal(f.fields.depart.attributes['aria-invalid'], 'true');
   f.fields.depart.value = '2027-02-17';
   f.change();
-  assert.equal(new URL(f.links.booking.href).searchParams.get('checkout'), '2027-02-17');
+  assert.equal(bk(f.links.booking).searchParams.get('checkout'), '2027-02-17');
   assert.equal(f.links.booking.getAttribute('aria-disabled'), null);
   assert.equal(f.fields.depart.getAttribute('aria-invalid'), null);
 });
@@ -212,6 +213,12 @@ test('messages are localised and links reference the accessible feedback', () =>
   assert.match(ar.alert.textContent, /تاريخ الوصول/);
 });
 
+test('Booking.com is a CJ partner link wrapping the booking.com search', () => {
+  const f = fixture({ville:'medine',arrivee:'2027-02-10',depart:'2027-02-17'});
+  const u = new URL(f.links.booking.href);
+  assert.equal(u.origin + u.pathname, 'https://www.jdoqocy.com/click-101950986-15734710');
+  assert.equal(bk(f.links.booking).origin + bk(f.links.booking).pathname, 'https://www.booking.com/searchresults.html');
+});
 test('Expedia is a partner link wrapping an expedia.fr search with city, dates and travellers', () => {
   const f = fixture({ville:'medine',arrivee:'2027-02-10',depart:'2027-02-17',adultes:'4',chambres:'2'});
   const e = new URL(f.links.expedia.href);
