@@ -1,4 +1,4 @@
-"""Generate CapAsfar's localized homepages, FAQ metadata, guide links and asset versions."""
+"""Maintain CapAsfar's asset versions, sitemap and Omra content metadata."""
 
 import argparse
 from html import escape
@@ -6,15 +6,21 @@ from html.parser import HTMLParser
 import hashlib
 import json
 from pathlib import Path
+from posixpath import normpath
 import re
 import subprocess
 from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
-ASSETS = ('langues.js', 'aeroports.js', 'guide.css', 'consent.js', 'accueil.css', 'compagnies-trajets.js')
+ASSETS = (
+    'langues.js', 'aeroports.js', 'guide.css', 'consent.js', 'accueil.css',
+    'compagnies-trajets.js', 'design-cap.css', 'omra-budget.js', 'omra-hotels.js',
+    'omra-liste.js',
+)
 FAQ_SCRIPT = re.compile(r'<script type="application/ld\+json" id="schema-faq">\n.*?</script>\n', re.S)
 ASSET_VERSION = re.compile(r'((?:src|href)="[^"\n]+\.(?:css|js))\?v=[0-9a-f]+"')
+ASSET_REFERENCE = re.compile(r'(?<![\w:-])((?:src|href)=")([^"?#\r\n]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
 SITEMAP_LOC = re.compile(r'^(    <loc>([^<]+)</loc>)(?:\n    <lastmod>[^<]+</lastmod>)?$', re.M)
 GUIDE_LINKS = re.compile(r'^    <p id="apres-le-vol">[^\n]*</p>\n', re.M)
 AFTER_FLIGHT = {
@@ -87,7 +93,8 @@ def generate_faq(page):
     schema = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': questions.entries}
     data = json.dumps(schema, ensure_ascii=False, indent=2).replace('<', r'\u003c')
     script = f'<script type="application/ld+json" id="schema-faq">\n{data}\n</script>\n'
-    page = FAQ_SCRIPT.sub('', page)
+    if FAQ_SCRIPT.search(page):
+        return FAQ_SCRIPT.sub(lambda _: script, page, count=1)
     head, sep, body = page.partition('</head>')
     if not sep:
         raise ValueError('Missing </head> on the Umrah page')
@@ -100,7 +107,9 @@ def generate_guide_links(page, lang):
     links = [f'<a href="{omra}#{anchor}">{escape(label)}</a>'
              for anchor, label in zip(('visa', 'hotels', 'budget'), (visa, hotel, budget))]
     paragraph = f'    <p id="apres-le-vol"><strong>{escape(heading)}</strong> — {links[0]}{comma}{links[1]}{conjunction}{links[2]}.</p>\n'
-    content, closing, footer = GUIDE_LINKS.sub('', page).rpartition('  </section>\n</main>')
+    if GUIDE_LINKS.search(page):
+        return GUIDE_LINKS.sub(lambda _: paragraph, page, count=1)
+    content, closing, footer = page.rpartition('  </section>\n</main>')
     if not closing:
         raise ValueError('Missing final content section in the Umrah guide')
     return content + paragraph + closing + footer
@@ -127,7 +136,7 @@ def page_lastmod(path):
     return changed
 
 
-def generate_sitemap_lastmod(*, check=False):
+def generate_sitemap_lastmod(*, check=False, dry_run=False):
     """Update the sitemap from committed pages, or check it without writing."""
     if not (ROOT / '.git').exists():
         return True
@@ -147,9 +156,79 @@ def generate_sitemap_lastmod(*, check=False):
     if check:
         print('sitemap.xml a des dates obsolètes. Lancez python versionner-capasfar.py --sitemap-only.')
         return False
-    sitemap_path.write_text(generated, encoding='utf-8', newline='\n')
-    print('Mis à jour : sitemap.xml')
+    write_update(sitemap_path, generated.encode('utf-8'), dry_run)
     return True
+
+
+def write_update(path, content, dry_run):
+    if not dry_run:
+        path.write_bytes(content)
+    prefix = 'À mettre à jour' if dry_run else 'Mis à jour'
+    print(f'{prefix} : {path.relative_to(ROOT).as_posix()}')
+
+
+def lf(content):
+    return content.replace(b'\r\n', b'\n')
+
+
+def changed_asset_versions():
+    # Start at the common published revision so the command also sees asset
+    # edits already committed on a local branch. A standalone clone uses HEAD.
+    upstream = subprocess.run(
+        ['git', 'merge-base', 'HEAD', 'origin/main'], cwd=ROOT, capture_output=True,
+        encoding='utf-8',
+    )
+    base = upstream.stdout.strip() if upstream.returncode == 0 else 'HEAD'
+    changed = git_output('diff', '--name-only', '-z', '--diff-filter=AM', base, '--', *ASSETS)
+    versions = {}
+    for name in changed.split('\0')[:-1]:
+        path = ROOT / name
+        if not path.is_file():
+            continue
+        original = subprocess.run(['git', 'show', f'{base}:{name}'], cwd=ROOT, capture_output=True)
+        current = lf(path.read_bytes())
+        if original.returncode != 0 or current != lf(original.stdout):
+            versions[name] = hashlib.sha1(current).hexdigest()[:8]
+    return versions
+
+
+def update_asset_versions(dry_run):
+    versions = changed_asset_versions()
+    if not versions:
+        return False
+    updated = False
+    for name in git_output('ls-files', '-z', '--', '*.html').split('\0')[:-1]:
+        path = ROOT / name
+        if not path.is_file():
+            continue
+
+        def replace(match):
+            attribute, url = match.groups()
+            if url.startswith('//') or ':' in url:
+                return match[0]
+            relative = url if url.startswith('/') else f'{path.parent.relative_to(ROOT).as_posix()}/{url}'
+            target = normpath(relative).lstrip('/')
+            version = versions.get(target)
+            return f'{attribute}{url}?v={version}"' if version else match[0]
+
+        original = path.read_bytes()
+        page = ASSET_REFERENCE.sub(replace, original.decode('utf-8')).encode('utf-8')
+        if page != original:
+            write_update(path, page, dry_run)
+            updated = True
+    return updated
+
+
+def update_omra_metadata(dry_run):
+    # Content regeneration is intentional and separate from cache maintenance.
+    for lang, directory in (('fr', ROOT), ('en', ROOT / 'en'), ('ar', ROOT / 'ar')):
+        for path in (directory / 'omra.html', *sorted(directory.glob('vol-omra-*.html'))):
+            original = path.read_bytes()
+            page = lf(original).decode('utf-8')
+            generated = generate_faq(page) if path.name == 'omra.html' else generate_guide_links(page, lang)
+            if generated != page:
+                newline = '\r\n' if b'\r\n' in original else '\n'
+                write_update(path, generated.replace('\n', newline).encode('utf-8'), dry_run)
 
 
 def main():
@@ -159,44 +238,22 @@ def main():
                       help='Mettre à jour uniquement les dates du sitemap après avoir commité les pages.')
     mode.add_argument('--check-sitemap', action='store_true',
                       help='Vérifier les dates du sitemap sans écrire. Code 1 si elles sont obsolètes.')
+    mode.add_argument('--omra-metadata-only', action='store_true',
+                      help='Actualiser explicitement les FAQ et les liens des guides Omra.')
+    parser.add_argument('--dry-run', action='store_true',
+                        help='Lister les fichiers à modifier sans écrire.')
     args = parser.parse_args()
     if args.sitemap_only or args.check_sitemap:
         if not (ROOT / '.git').exists():
             parser.error('Le sitemap nécessite un dépôt avec l’historique Git des pages.')
-        return 0 if generate_sitemap_lastmod(check=args.check_sitemap) else 1
-
-    subprocess.run(['node', str(ROOT / 'scripts/generer-accueils.cjs')], cwd=ROOT, check=True)
-    versions = {
-        name: hashlib.sha1((ROOT / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8]
-        for name in ASSETS if (ROOT / name).is_file()
-    }
-    pages = sorted([*ROOT.glob('*.html'), *ROOT.glob('en/*.html'), *ROOT.glob('ar/*.html')])
-    referenced = set()
-    incomplete = []
-    for path in pages:
-        original = path.read_text(encoding='utf-8')
-        page = generate_faq(original) if path.name == 'omra.html' else original
-        if path.name.startswith('vol-omra-'):
-            lang = 'fr' if path.parent == ROOT else path.parent.name
-            page = generate_guide_links(page, lang)
-        for name, version in versions.items():
-            pattern = rf'((?:src|href)="(?:\.\./|/)?){re.escape(name)}(?:\?v=[0-9a-f]+)?"'
-            page, count = re.subn(pattern, rf'\g<1>{name}?v={version}"', page)
-            if count:
-                referenced.add(name)
-        if page != original:
-            path.write_text(page, encoding='utf-8', newline='\n')
-            print('Mis à jour :', path.relative_to(ROOT).as_posix())
-        if 'class="acompleter"' in page:
-            incomplete.append(path.relative_to(ROOT).as_posix())
-
-    missing = versions.keys() - referenced
-    if missing:
-        raise ValueError(f'Références introuvables : {sorted(missing)}')
-    if incomplete:
-        print('Passages à compléter avant publication :', ', '.join(incomplete))
-
-    generate_sitemap_lastmod()
+        return 0 if generate_sitemap_lastmod(check=args.check_sitemap, dry_run=args.dry_run) else 1
+    if args.omra_metadata_only:
+        update_omra_metadata(args.dry_run)
+    else:
+        if not (ROOT / '.git').exists():
+            parser.error('Le versionnement des ressources nécessite un dépôt Git.')
+        if not update_asset_versions(args.dry_run):
+            print('Aucune modification.')
 
 
 if __name__ == '__main__':
