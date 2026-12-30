@@ -109,6 +109,34 @@ for lang in ('fr', 'en', 'ar'):
         assert links == expected_links, f'Unexpected Umrah tool links: {guide}: {links}'
     print(f'OK: {lang.upper()} {len(omra_guides)} Umrah flight guides link to visa, hotels and budget.')
 
+# Lot 1 de l'audit du 30/12/2026 : lien « Hôtels » dans chaque menu, partenaires cités dans les textes légaux,
+# titres distincts et image de partage dans l'outil hôtels, sans les copies « (tabs) » d'Expo.
+for lang in ('fr', 'en', 'ar'):
+    folder = ROOT if lang == 'fr' else ROOT / lang
+    outil = '/hotels/' if lang == 'fr' else f'/{lang}/hotels/'
+    menus = 0
+    for page in folder.glob('*.html'):
+        for menu in re.findall(r'<nav class="navigation-(?:outils|accueil)".*?</nav>', page.read_text(encoding='utf-8'), re.S):
+            menus += 1
+            assert f'href="{outil}"' in menu, f'Menu without the hotel tool: {page}'
+    assert menus == 13, f'Unexpected number of main menus ({lang}): {menus}'
+    legal = ('mentions-legales', 'a-propos', 'confidentialite') if lang == 'fr' else ('legal-notice', 'about', 'privacy')
+    for name in legal:
+        texte = (folder / f'{name}.html').read_text(encoding='utf-8')
+        assert 'Booking.com' in texte and 'Expedia' in texte, f'Missing hotel partner: {lang}/{name}'
+    hotels = folder / 'hotels'
+    assert not (hotels / '(tabs)').exists(), f'Expo duplicate pages: {hotels}'
+    titres = [re.search(r'<title[^>]*>(.*?)</title>', (hotels / f).read_text(encoding='utf-8'), re.S)[1]
+              for f in ('index.html', 'methode.html', 'preparer.html')]
+    assert len(set(titres)) == 3, f'Duplicate hotel tool titles: {lang}'
+    image = f'apercu-outil-hotels-{lang}.jpg'
+    assert (ROOT / image).is_file(), f'Missing share image: {image}'
+    for page in hotels.rglob('*.html'):
+        html = page.read_text(encoding='utf-8')
+        if 'name="robots"' not in html:
+            assert html.count(f'property="og:image" content="https://capasfar.com/{image}"') == 1, f'Share image: {page}'
+    print(f'OK: {lang.upper()} hotel link in {menus} menus, legal partners, hotel tool titles and share image.')
+
 tree = ET.parse(ROOT / 'sitemap.xml')
 urls = {node.text for node in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 assert {'https://capasfar.com/guides', 'https://capasfar.com/en/guides', 'https://capasfar.com/ar/guides'} <= urls

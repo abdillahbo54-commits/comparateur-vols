@@ -8,13 +8,13 @@
   const GARDES = ["langue", "trajet", "offres", "offresLibres", "omraListe", "omraBudget", "capasfar.etat.v1", CLE];
   const TEXTES = {
     fr: {titre: "Cookies et partenaire",
-      texte: "Avec votre accord, CapAsfar charge un script de son partenaire Travelpayouts. Il dépose un cookie, analyse votre navigation sur le site, peut ajouter des liens affiliés ou en transformer d'existants, et afficher des offres. Sans accord, la recherche et le calcul fonctionnent quand même.",
+      texte: "Avec votre accord, CapAsfar charge un script de son partenaire Travelpayouts : il dépose un cookie, analyse votre navigation et peut ajouter ou modifier des liens affiliés et afficher des offres. Sans accord, le site fonctionne.",
       suite: "En savoir plus", page: "confidentialite", refuser: "Refuser", accepter: "Accepter", changer: "Changer mon choix sur les cookies", oui: "Votre choix actuel : accepté.", non: "Votre choix actuel : refusé."},
     en: {titre: "Cookies and partner",
-      texte: "With your agreement, CapAsfar loads a script from its partner Travelpayouts. It sets a cookie, analyses your browsing on the site, may add affiliate links or turn existing links into affiliate ones, and may show offers. Without it, search and price comparison still work.",
+      texte: "With your agreement, CapAsfar loads a script from its partner Travelpayouts: it sets a cookie, analyses your browsing, may add or change affiliate links and show offers. Without it, the site still works.",
       suite: "Learn more", page: "privacy", refuser: "Refuse", accepter: "Accept", changer: "Change my cookie choice", oui: "Your current choice: accepted.", non: "Your current choice: refused."},
     ar: {titre: "ملفات الارتباط والشريك",
-      texte: "بموافقتك، يحمّل CapAsfar برنامجاً نصياً من شريكه Travelpayouts. يضع ملف ارتباط، ويحلل تصفحك للموقع، وقد يضيف روابط تابعة أو يحوّل روابط موجودة إلى روابط تابعة، وقد يعرض عروضاً. دون موافقتك، يبقى البحث وحساب السعر متاحين.",
+      texte: "بموافقتك، يحمّل CapAsfar برنامجاً نصياً من شريكه Travelpayouts: يضع ملف ارتباط، ويحلل تصفحك، وقد يضيف روابط تابعة أو يعدّلها ويعرض عروضاً. دون موافقتك، يبقى الموقع يعمل.",
       suite: "معرفة المزيد", page: "privacy", refuser: "رفض", accepter: "قبول", changer: "تغيير اختياري بشأن ملفات الارتباط", oui: "اختيارك الحالي: مقبول.", non: "اختيارك الحالي: مرفوض."}
   };
   const T = TEXTES[document.documentElement.lang] || TEXTES.fr;
@@ -69,6 +69,7 @@
 #consentement nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1 1 260px;max-width:340px;margin-inline:auto}
 #consentement button{min-height:46px;padding:0 14px;border:2px solid #0b2e6f;border-radius:12px;background:#0b2e6f;color:#fff;font:inherit;font-weight:800;cursor:pointer}
 #consentement button:hover{background:#061c47}
+@media(max-width:600px){#consentement{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}#consentement div{gap:8px}#consentement p{flex-basis:100%;font-size:.82rem;line-height:1.4}#consentement nav{flex-basis:100%;max-width:none}#consentement button{min-height:44px}}
 .choix-cookies{display:block;margin:12px auto 0;padding:8px;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}`;
   document.head.appendChild(style);
 

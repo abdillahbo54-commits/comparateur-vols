@@ -76,6 +76,8 @@ function produire(langue) {
     const [etiquette, ...liens] = INFOS[langue];
     return `<nav class="infos" aria-label="${etiquette}">${liens.map(([href, nom]) => `<a href="${href}">${nom}</a>`).join("")}</nav>`;
   });
+  // Outil hôtels : chaque langue a sa propre adresse.
+  c = remplacer(c, /href="\/hotels\/"/g, `href="/${langue}/hotels/"`);
   for (const nom of ["langues.js", "aeroports.js"]) c = remplacer(c, new RegExp(`src="${nom.replace(".", "\\.")}`), `src="../${nom}`);
 
   fs.mkdirSync(path.join(site, langue), {recursive: true});
