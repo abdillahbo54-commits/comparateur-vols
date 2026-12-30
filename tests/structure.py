@@ -155,6 +155,20 @@ for name in ('go', 'omra', 'hotels-proches-haram'):
     assert (ROOT / f'{name}.html').is_file(), f'Missing shared page: /{name}'
 print(f'OK: {len(COURTES)} short video addresses and their arrival points.')
 
+# Page des 26 hôtels proches : un lien de prix par hôtel, partenaire et signalé, avant les explications ; même hôtel dans les 3 langues.
+prix = {}
+for lang in ('fr', 'en', 'ar'):
+    html = ((ROOT if lang == 'fr' else ROOT / lang) / 'hotels-proches-haram.html').read_text(encoding='utf-8')
+    rangs = re.findall(r'<tr><th scope="row"><a href="hotels/hotel/([^"]+)">.*?<a class="voir-prix" href="([^"]+)"([^>]*)>', html)
+    assert len(rangs) == 26 == html.count('class="voir-prix"'), f'Price links: {lang} {len(rangs)}'
+    for hotel, url, attrs in rangs:
+        assert url.startswith('https://www.jdoqocy.com/click-101950986-15734710?url=https%3A%2F%2Fwww.booking.com%2F'), url
+        assert 'rel="sponsored noopener noreferrer"' in attrs and 'target="_blank"' in attrs, hotel
+    assert html.index('class="note-prix"') < html.index('class="voir-prix"'), f'Partner notice must come first: {lang}'
+    prix[lang] = [(hotel, url) for hotel, url, _ in rangs]
+assert prix['fr'] == prix['en'] == prix['ar'], 'Price links differ between languages'
+print('OK: 26 nearby hotels with a disclosed Booking.com price link in FR/EN/AR.')
+
 tree = ET.parse(ROOT / 'sitemap.xml')
 urls = {node.text for node in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 assert {'https://capasfar.com/guides', 'https://capasfar.com/en/guides', 'https://capasfar.com/ar/guides'} <= urls
