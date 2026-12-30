@@ -155,6 +155,18 @@ for name in ('go', 'omra', 'hotels-proches-haram'):
     assert (ROOT / f'{name}.html').is_file(), f'Missing shared page: /{name}'
 print(f'OK: {len(COURTES)} short video addresses and their arrival points.')
 
+# Partage (Facebook, WhatsApp) : image Omra dans la langue de la page, et une image pour chaque adresse courte.
+for lang in ('fr', 'en', 'ar'):
+    folder = ROOT if lang == 'fr' else ROOT / lang
+    for page in [folder / 'omra.html', *folder.glob('vol-omra-*.html')]:
+        assert f'property="og:image" content="https://capasfar.com/apercu-accueil-{lang}.jpg"' in page.read_text(encoding='utf-8'), f'Share image: {page}'
+for name in (*COURTES, 'go'):
+    html = (ROOT / f'{name}.html').read_text(encoding='utf-8')
+    image = re.findall(r'property="og:image" content="https://capasfar\.com/([^"]+)"', html)
+    assert len(image) == 1 and (ROOT / image[0]).is_file(), f'Share image of /{name}: {image}'
+    assert f'property="og:url" content="https://capasfar.com/{name}"' in html, f'Share address of /{name}'
+print('OK: share images of the Umrah pages and of the short video addresses.')
+
 # Page des 26 hôtels proches : un lien de prix par hôtel, partenaire et signalé, avant les explications ; même hôtel dans les 3 langues.
 prix = {}
 for lang in ('fr', 'en', 'ar'):
