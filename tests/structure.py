@@ -57,6 +57,18 @@ pages = {
     for p in ROOT.rglob('*.html')
     if p.relative_to(ROOT).parts[0] != 'dist-pages'
 }
+# Chaque page déclare la langue de son dossier, et sa propre adresse canonique reste dans ce dossier
+# (régression du 29/12/2026 : 228 pages hôtels EN/AR exportées comme si elles étaient en français).
+for path in pages:
+    relative = path.relative_to(ROOT.resolve()).as_posix()
+    lang = relative.split('/')[0] if relative.startswith(('en/', 'ar/')) else 'fr'
+    source = path.read_text(encoding='utf-8')
+    tag = re.search(r'<html[^>]*>', source)[0]
+    assert f'lang="{lang}"' in tag, f'{relative}: wrong lang in {tag}'
+    assert ('dir="rtl"' in tag) == (lang == 'ar'), f'{relative}: wrong direction in {tag}'
+    canonical = re.search(r'rel="canonical" href="https://capasfar\.com/([^"]*)', source)
+    if canonical and lang != 'fr':
+        assert canonical[1].startswith(f'{lang}/'), f'{relative}: canonical points to another language'
 for page in pages.values():
     for href in page.refs:
         url = urlsplit(href)
