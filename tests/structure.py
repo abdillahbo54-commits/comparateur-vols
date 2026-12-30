@@ -52,7 +52,11 @@ class Page(HTMLParser):
             if name in attrs:
                 self.refs.append(attrs[name])
 
-pages = {p.resolve(): Page(p) for p in ROOT.rglob('*.html')}
+pages = {
+    p.resolve(): Page(p)
+    for p in ROOT.rglob('*.html')
+    if p.relative_to(ROOT).parts[0] != 'dist-pages'
+}
 for page in pages.values():
     for href in page.refs:
         url = urlsplit(href)
