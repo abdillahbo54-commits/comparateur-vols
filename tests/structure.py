@@ -137,6 +137,24 @@ for lang in ('fr', 'en', 'ar'):
             assert html.count(f'property="og:image" content="https://capasfar.com/{image}"') == 1, f'Share image: {page}'
     print(f'OK: {lang.upper()} hotel link in {menus} menus, legal partners, hotel tool titles and share image.')
 
+# Adresses courtes données dans les vidéos et sur les réseaux : ne jamais les supprimer ni casser leur arrivée.
+COURTES = {
+    'comparateur': '/?calcul=1', 'dates': '/omra#quand', 'esim': '/omra#internet', 'femmes': '/hotels/?entree=femmes',
+    'groupe': '/omra', 'proches': '/hotels-proches-haram', 'ramadan': '/omra#quand', 'rawdah': '/omra#nusuk',
+    'train': '/omra#train', 'transfert': '/omra#aeroport', 'volsomra': '/omra#vol', 'zamzam': '/omra#retour',
+}
+for name, target in COURTES.items():
+    html = (ROOT / f'{name}.html').read_text(encoding='utf-8')
+    assert f"location.replace('{target}')" in html and f'url={target}"' in html, f'Short address changed: /{name}'
+    url = urlsplit(target)
+    page = ROOT / ('index.html' if url.path == '/' else 'hotels/index.html' if url.path == '/hotels/' else url.path[1:] + '.html')
+    assert page.is_file(), f'Broken short address: /{name}'
+    if url.fragment:
+        assert url.fragment in pages[page.resolve()].ids, f'Missing arrival #{url.fragment} for /{name}'
+for name in ('go', 'omra', 'hotels-proches-haram'):
+    assert (ROOT / f'{name}.html').is_file(), f'Missing shared page: /{name}'
+print(f'OK: {len(COURTES)} short video addresses and their arrival points.')
+
 tree = ET.parse(ROOT / 'sitemap.xml')
 urls = {node.text for node in tree.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 assert {'https://capasfar.com/guides', 'https://capasfar.com/en/guides', 'https://capasfar.com/ar/guides'} <= urls

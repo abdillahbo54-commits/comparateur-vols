@@ -43,6 +43,7 @@ function produire(langue) {
   for (const nom of ['name="description"', 'property="og:title"', 'property="og:description"', 'property="og:image:alt"'])
     t = remplacer(t, new RegExp(`(<meta ${nom} content=")([^"]*)(">)`), (m, a, x, b) => a + codeAttribut(exiger(decoder(x))) + b);
   t = remplacer(t, /(<meta property="og:locale" content=")fr_FR/, `$1${langue === "en" ? "en_GB" : "ar_MA"}`);
+  t = remplacer(t, /apercu-accueil-fr\.jpg/, `apercu-accueil-${langue}.jpg`);
   t = remplacer(t, /(<meta property="og:url" content=")[^"]*/, `$1${adresse}`);
   t = remplacer(t, /(<link rel="canonical" href=")[^"]*/, `$1${adresse}`);
   t = remplacer(t, /src="consent\.js/, 'src="../consent.js');
@@ -77,7 +78,7 @@ function produire(langue) {
     return `<nav class="infos" aria-label="${etiquette}">${liens.map(([href, nom]) => `<a href="${href}">${nom}</a>`).join("")}</nav>`;
   });
   // Outil hôtels : chaque langue a sa propre adresse.
-  c = remplacer(c, /href="\/hotels\/"/g, `href="/${langue}/hotels/"`);
+  c = remplacer(c, /href="\/hotels\//g, `href="/${langue}/hotels/`);
   for (const nom of ["langues.js", "aeroports.js"]) c = remplacer(c, new RegExp(`src="${nom.replace(".", "\\.")}`), `src="../${nom}`);
 
   fs.mkdirSync(path.join(site, langue), {recursive: true});

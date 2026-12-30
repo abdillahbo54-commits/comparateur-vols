@@ -26,10 +26,21 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     assert sum(t == 'h1' for t,_ in page.elements) == 1
     assert all(a.get('type') == 'button' for t,a in page.elements if 'data-ouvrir-calcul' in a)
     assert sum('data-ouvrir-calcul' in a for _,a in page.elements) == 3
-    image = next(a for t,a in page.elements if t == 'img' and a.get('src') == '/assets/omra/mecque-2025-accueil-960.webp')
-    assert image['alt'] and image.get('width') == '960' and image.get('height') == '640'
+    image = next(a for t,a in page.elements if t == 'img' and a.get('src') == '/assets/omra/medine-capasfar-960.webp')
+    assert image['alt'] and image.get('width') == '960' and image.get('height') == '720'
     if lang != 'fr':
-        assert 'Préparer sa Omra' not in image['alt']
+        assert 'mosquée' not in image['alt']
+    # Choix du propriétaire (30 décembre 2026) : la Omra d'abord, puis les hôtels, puis la recherche de vol.
+    assert text.index('class="choix-entree"') < text.index('id="titreParcours"') < text.index('id="titreHotels"') < text.index('id="recherche"')
+    assert f'content="https://capasfar.com/apercu-accueil-{lang}.jpg"' in text and (root / f'apercu-accueil-{lang}.jpg').is_file()
+    # Les distances de l'accueil doivent rester celles de la page des hôtels proches.
+    proches = (root / ('' if lang == 'fr' else lang) / 'hotels-proches-haram.html').read_text(encoding='utf-8')
+    hotels = re.findall(r'<li><a href="([^"]*/hotels/hotel/[^"]+)">.*?<span class="marche"><b>([^<]+)</b><small>([^<]+)</small>', text)
+    assert len(hotels) == 4, f'{rel}: {len(hotels)} hotels'
+    for href, minutes, metres in hotels:
+        assert href.startswith('/hotels/' if lang == 'fr' else f'/{lang}/hotels/'), href
+        ligne = re.search(re.escape(href.rsplit('/', 1)[1]) + r'".*?<td>([^<]+)', proches, re.S)
+        assert ligne and ligne[1].strip() == f'{minutes} ({metres})', f'{rel}: {href} {minutes} {metres} / {ligne and ligne[1]}'
     assert any(a.get('href','').startswith('/accueil.css?v=') for _,a in page.elements)
     scripts = re.findall(r'<script\b([^>]*)>([\s\S]*?)</script>', text)
     for index, (attrs, script) in enumerate(scripts):
