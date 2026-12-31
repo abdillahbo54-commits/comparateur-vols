@@ -61,12 +61,20 @@ test('la phrase lue sur Nusuk ne s’affiche que pour les profils réellement lu
 test('les dates 2027 sont celles de la page Omra', () => {
   const omra = fs.readFileSync(path.join(__dirname, '..', 'omra.html'), 'utf8');
   for (const d of ['8 avril 2027', '21 mai 2027', '9 mars 2027', '23 mars 2027', '7 avril 2027']) assert.ok(omra.includes(d), d);
-  assert.match(alerteDate({motif: 'omra', mois: '2027-04'}, true, TEXTES.fr), /8 avril 2027.*7 avril/);
+  for (const mois of ['2027-04', '2027-05']) for (const visa of [true, false]) {
+    const t = alerteDate({motif: 'omra', mois}, visa, TEXTES.fr);
+    assert.match(t, /8 avril au 21 mai 2027/);
+    assert.equal(/9 mars 2027.*23 mars.*7 avril/.test(t), visa);
+  }
   assert.doesNotMatch(alerteDate({motif: 'omra', mois: '2027-04'}, false, TEXTES.fr), /visa Omra/);
   assert.equal(alerteDate({motif: 'tourisme', mois: '2027-02'}, false, TEXTES.fr), '');
 });
 
 test('le lien de l’ambassade suit le pays de résidence', () => {
   assert.equal(cible('ambassade', {residence: 'MA'}, TEXTES.fr, () => 'Maroc').join(' '), 'https://ma.saudiembassy.sa/en/Pages/default.aspx Ambassade saoudienne, Maroc');
-  assert.equal(cible('ambassade', {residence: 'KE'}, TEXTES.fr, () => 'Kenya')[0], ADRESSES.regles);
+  assert.equal(cible('ambassade', {residence: 'CL'}, TEXTES.fr, () => 'Chili')[0], ADRESSES.regles);
+});
+
+test('un Égyptien en tourisme voit le forfait et l’ambassade au même niveau', () => {
+  assert.equal(reponse({passeport: 'EG', residence: 'EG', titre: 'aucun', motif: 'tourisme'}).liens.join(), 'forfait,ambassade');
 });

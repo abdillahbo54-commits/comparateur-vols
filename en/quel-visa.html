@@ -55,7 +55,7 @@
 .discret{color:var(--gris);font-size:.95rem}
 #resultat[hidden]{display:none}
 #resultat h2{font-size:clamp(1.45rem,3.4vw,1.9rem)}
-#resultat h2:focus{outline:none}
+#resultat h2:focus:not(:focus-visible){outline:none}
 #resultat h3{margin:26px 0 8px;color:var(--nuit);font-size:1.08rem;line-height:1.35}
 #resultat ul{margin:0;padding-inline-start:20px;max-width:68ch}
 #resultat li{margin:6px 0}
@@ -64,7 +64,7 @@
 @media(max-width:480px){.outil-visa button,#resultat .actions a{width:100%}}
 </style>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
-<script src="../quel-visa.js?v=24be17f5" defer></script>
+<script src="../quel-visa.js?v=d94f06b7" defer></script>
 </head>
 <body class="design-omra">
 <a class="acces-contenu" href="#contenu">Skip to content</a>
@@ -95,12 +95,12 @@
         <p class="erreur" id="err-residence"></p>
       </div>
       <fieldset class="question" id="q-titre" hidden aria-describedby="err-titre">
-        <legend class="intitule">Do you have one of these documents, still valid?</legend>
+        <legend class="intitule">Do you hold any of these valid documents?</legend>
         <div class="choix">
           <label><input type="radio" name="titre" value="visa"><span>A Schengen, US or UK visit visa</span></label>
           <label><input type="radio" name="titre" value="sejour"><span>A residence permit from the European Union, the Schengen area, the United States or the United Kingdom</span></label>
           <label><input type="radio" name="titre" value="golfe"><span>A residence permit from a Gulf country</span></label>
-          <label><input type="radio" name="titre" value="proche"><span>Not me, but a relative travelling with me has one</span></label>
+          <label><input type="radio" name="titre" value="proche"><span>Not me, but a first-degree relative travelling with me has one</span></label>
           <label><input type="radio" name="titre" value="aucun"><span>None of these documents</span></label>
           <label><input type="radio" name="titre" value="inconnu"><span>I don’t know</span></label>
         </div>
