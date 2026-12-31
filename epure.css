@@ -1,0 +1,154 @@
+/* Accueil épuré (1er janvier 2027) : la photo de Médine, un choix à la fois, la couleur de la pierre.
+   Chargé en dernier, seulement sur les pages body.epure. */
+body.epure{--encre:#0a2350;--nuit:#0b2e6f;--bleu:#1257b8;--ciel:#f7ebe5;--pierre:#f7ebe5;--pierre-forte:#e9d3c7;--texte:#22304a;--gris:#55617a;--bord:#e0e4ec;--fond-page:#fff;
+  background:#fff;color:var(--texte);font-size:1.0625rem;line-height:1.6;overflow-x:clip}
+body.epure h2{color:var(--encre);font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+body.epure .jaune{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border-radius:27px;background:var(--soleil);color:var(--encre);font-weight:750;text-decoration:none;transition:background .16s ease-out}
+body.epure .jaune:hover{background:#ffd884}
+
+/* En-tête */
+body.epure>header{padding:0 24px;background:#fff;color:var(--encre);isolation:auto}
+body.epure>header::before{content:none}
+body.epure>header .barre{display:flex;align-items:center;justify-content:space-between;gap:4px 28px;max-width:1080px;min-height:76px;margin:0 auto;padding:0;border:0}
+body.epure>header .marque{color:var(--encre);font-size:1.35rem;text-decoration:none;min-height:44px}
+body.epure>header .marque b{color:inherit}
+body.epure>header .marque svg{width:34px;height:34px}
+body.epure>header .navigation-accueil{gap:0 28px}
+body.epure>header .navigation-accueil a{padding:0;color:var(--encre);font-size:1.02rem;font-weight:600}
+body.epure>header .navigation-accueil a:hover{background:none;color:var(--encre)}
+body.epure>header .langues{gap:0 16px}
+body.epure>header .langues a{min-height:44px;min-width:24px;padding:0;border:0;border-radius:0;background:none;color:var(--encre);font-size:.95rem;font-weight:600}
+body.epure>header .langues a:hover{text-decoration:underline}
+body.epure>header .langues a[aria-current]{border:0;background:none;color:var(--encre);text-decoration:underline;text-decoration-color:var(--soleil);text-decoration-thickness:3px;text-underline-offset:6px}
+body.epure>header :focus-visible{outline-color:var(--bleu)}
+
+/* Photo et titre, posé dans le ciel entre la lanterne et le minaret */
+body.epure>main{display:block;max-width:1080px;padding:0 0 88px;margin:0 auto;width:min(1080px,100% - 48px)}
+.accueil-photo{position:relative;height:clamp(420px,53vw,760px);width:100vw;margin-inline:calc(50% - 50vw);background:#1a62c4;color:#fff}
+.accueil-photo picture{position:absolute;inset:0}
+.accueil-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.accueil-titre{position:absolute;left:31%;width:43%;top:clamp(30px,4.6vw,72px)}
+[dir=rtl] .accueil-titre{left:28%}
+.accueil-titre h1{margin:0;max-width:14ch;font-size:clamp(2.05rem,3.9vw,3.35rem);line-height:1.08;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+[lang=ar] .accueil-titre h1{line-height:1.3}
+.accueil-titre p{margin:14px 0 0;max-width:30ch;font-size:clamp(1.05rem,1.4vw,1.22rem);line-height:1.5}
+.accueil-titre .jaune{margin-top:22px}
+.accueil-titre :focus-visible{outline-color:#fff}
+
+/* Un choix à la fois */
+.outil{position:relative;margin-top:-68px;padding:14px 32px 28px;border-radius:24px;background:#fff;box-shadow:0 22px 50px -26px rgba(10,35,80,.45);scroll-margin-top:16px}
+.onglets{display:flex;gap:0 30px;margin-bottom:24px;border-bottom:1px solid var(--bord)}
+.onglets button{display:flex;align-items:center;gap:10px;min-height:58px;margin-bottom:-1px;padding:0 2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--gris);font:inherit;font-weight:650;cursor:pointer}
+.onglets button:hover{color:var(--encre)}
+.onglets [aria-selected=true]{color:var(--encre);border-color:var(--soleil)}
+.hp-form{display:grid;grid-template-columns:1.25fr 1.15fr 1.15fr .7fr .7fr;gap:16px 14px;align-items:end}
+.hp-form label{display:grid;gap:6px;min-width:0;color:var(--encre);font-weight:600;font-size:1rem}
+.hp-form select,.hp-form input{width:100%;min-width:0;height:54px;padding:0 14px;border:1.5px solid #7c89a3;border-radius:12px;background:#fff;color:var(--texte);font:inherit;font-weight:400}
+.hp-form [aria-invalid=true]{border-color:#a3261b}
+.hp-form>p,.hp-sites{grid-column:1/-1}
+.hp-form .alerte-dates{margin:0;color:#a3261b;font-weight:600}
+.hp-form .note{margin:0;max-width:78ch;font-size:.96rem}
+.hp-form .note a{color:var(--bleu);font-weight:600}
+.hp-voir{margin:0;color:var(--encre);font-weight:600}
+.hp-sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.hp-sites{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.hp-sites a:not([hidden]){display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px;border-radius:27px;background:var(--pierre);color:var(--encre);font-weight:700;text-decoration:none;transition:background .16s ease-out}
+.hp-sites a:hover{background:var(--pierre-forte)}
+.hp-sites a[aria-disabled=true]{background:#eef0f4;color:var(--gris);cursor:not-allowed}
+.panneau-visa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:4px 0}
+.panneau-visa p{margin:0;max-width:52ch;font-size:1.12rem}
+
+/* Recherche de vols, dans l’onglet */
+body.epure #recherche{position:relative;margin:0}
+body.epure #recherche .types{margin-bottom:18px;background:var(--pierre)}
+body.epure .types span{color:var(--encre)}
+body.epure .types label:hover span{background:var(--pierre-forte)}
+body.epure .types input:checked+span{background:#fff;color:var(--encre);box-shadow:0 1px 4px rgba(10,35,80,.22)}
+body.epure :is(#recherche,#vraiPrix) :is(.champ label,.titre-champ,.tete label){font-weight:600;font-size:1rem;color:var(--encre)}
+body.epure :is(#recherche,#vraiPrix) :is(.champ input,.champ select){border:1.5px solid #7c89a3;border-radius:12px;background:#fff;font-weight:400}
+body.epure #recherche .compteur{border:1.5px solid #7c89a3;border-radius:12px;background:#fff}
+body.epure #recherche .compteur button{border-radius:50%;background:var(--pierre);color:var(--encre)}
+body.epure #recherche .principal{min-height:54px;border-radius:27px;box-shadow:none}
+body.epure #recherche .principal:hover{background:#ffd884;transform:none}
+body.epure #recherche .note-recherche{max-width:none;margin:4px 0 0;text-align:center}
+body.epure .suggestions li:hover,body.epure .suggestions li[aria-selected=true]{background:var(--pierre)}
+#panneauVol .hp-voir{margin:22px 0 10px;padding-top:20px;border-top:1px solid var(--bord)}
+body.epure .idees-vol{display:flex;flex-wrap:wrap;gap:10px}
+body.epure .idees-vol button{display:inline-flex;align-items:center;width:auto;aspect-ratio:auto;min-height:44px;padding:8px 18px;border-radius:22px;background:var(--pierre);color:var(--encre);transition:background .16s ease-out}
+body.epure .idees-vol button:hover{transform:none;filter:none;background:var(--pierre-forte)}
+body.epure .idees-vol b{font-size:1rem;font-weight:600;white-space:nowrap}
+body.epure .idees-vol small{display:none}
+.suite-vol{display:grid;gap:28px;margin-top:40px}
+body.epure .suite-vol .carte,body.epure .suite-vol .billet{border:1px solid var(--bord);border-radius:24px;box-shadow:none}
+body.epure .suite-vol .talon{background:var(--encre)}
+
+/* Les six étapes, reliées comme un trajet */
+.etapes-omra{margin-top:88px;padding:72px 0 64px;background:var(--pierre);box-shadow:0 0 0 100vmax var(--pierre);clip-path:inset(0 -100vmax);scroll-margin-top:0}
+.etapes-omra ol{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 18px;margin:38px 0 0;padding:0;list-style:none}
+.etapes-omra ol::before{content:"";position:absolute;top:29px;inset-inline:29px calc(100%/6 - 32px);border-top:2px dashed #b98e79}
+.etapes-omra li a{position:relative;display:grid;justify-items:start;align-content:start;height:100%;color:var(--texte);text-decoration:none}
+.pas-icone{display:grid;place-items:center;width:58px;height:58px;margin-bottom:16px;border-radius:50%;background:#fff;color:var(--nuit);box-shadow:0 0 0 8px var(--pierre);transition:background .16s ease-out}
+.etapes-omra li a:hover .pas-icone{background:var(--soleil)}
+.etapes-omra li a:hover b{text-decoration:underline;text-underline-offset:4px}
+.etapes-omra b{color:var(--encre);font-size:1.1rem;line-height:1.3}
+.etapes-omra small{margin-top:4px;color:#5d5560;font-size:.96rem;line-height:1.45}
+.liens-suite{display:flex;flex-wrap:wrap;gap:0 30px;margin:30px 0 0}
+.liens-suite a{display:inline-flex;align-items:center;min-height:44px;color:var(--bleu);font-weight:650}
+
+/* Hôtels proches */
+.dormir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center;padding:88px 0}
+.dormir>img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 85%;border-radius:24px}
+.dormir h2{margin:0}
+.dormir h2+p{margin:10px 0 0;max-width:46ch;color:var(--gris)}
+.dormir .lignes{margin:18px 0 26px}
+.dormir .lignes li+li{border:0}
+.dormir .lignes a{justify-content:space-between;min-height:76px;border-bottom:1px solid var(--bord)}
+.dormir .lignes b{color:var(--encre)}
+.dormir .marche{flex:none;text-align:end;font-variant-numeric:tabular-nums}
+.dormir .marche b{font-size:1.35rem;white-space:nowrap}
+.dormir .liens-suite{margin-top:10px}
+
+/* Questions et pied de page */
+body.epure .faq h2{margin-bottom:12px}
+body.epure .faq summary{min-height:66px;color:var(--encre);font-weight:650;font-size:1.08rem}
+body.epure .faq details p{color:var(--texte)}
+body.epure .pied{margin:0;background:var(--encre)}
+
+@media(max-width:900px){
+  .etapes-omra ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}
+  .etapes-omra ol::before{display:none}
+  .hp-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hp-ville{grid-column:1/-1}
+  .dormir{gap:36px}
+  body.epure>header .navigation-accueil{gap:0 18px}
+}
+@media(max-width:680px){
+  body.epure>header{padding:0 18px}
+  body.epure>header .barre{flex-wrap:wrap;padding:8px 0 4px}
+  body.epure>header .marque{font-size:1.2rem;gap:8px}
+  body.epure>header .navigation-accueil{order:3;width:100%;justify-content:space-between}
+  body.epure>header .langues{gap:0 12px}
+  body.epure>header .langues a{font-size:.88rem}
+  body.epure>main{width:calc(100% - 36px);padding-bottom:56px}
+  .accueil-photo{height:min(560px,138vw)}
+  .accueil-titre,[dir=rtl] .accueil-titre{left:18px;top:26px;width:56%}
+  .accueil-titre h1{font-size:clamp(1.8rem,8.6vw,2.4rem)}
+  .accueil-titre .jaune{margin-top:16px;padding-inline:22px;white-space:nowrap}
+  .outil{margin:-56px -6px 0;padding:6px 18px 22px}
+  .onglets{gap:0;justify-content:space-between}
+  .onglets button{gap:7px;font-size:1rem}
+  .onglets svg{width:21px;height:21px}
+  .hp-sites{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hp-form select,.hp-form input{padding:0 10px}
+  .panneau-visa .jaune,.dormir .jaune{width:100%}
+  .etapes-omra{margin-top:56px;padding:52px 0 40px}
+  .etapes-omra ol{grid-template-columns:1fr;gap:0;margin-top:26px}
+  .etapes-omra ol::before{display:block;top:28px;bottom:52px;inset-inline:28px auto;border-top:0;border-inline-start:2px dashed #b98e79}
+  .etapes-omra li a{grid-template-columns:58px 1fr;column-gap:20px;min-height:88px;height:auto}
+  .pas-icone{grid-row:1/3;margin:0}
+  .etapes-omra b{align-self:end;padding-top:4px}
+  .liens-suite{margin-top:12px}
+  .dormir{grid-template-columns:1fr;padding:56px 0}
+  .dormir>img{aspect-ratio:4/3}
+}
+@media(max-width:350px){.onglets svg{display:none}.onglets button{font-size:.96rem}}

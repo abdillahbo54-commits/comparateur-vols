@@ -25,13 +25,20 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     assert text.index('id="compagniesSelection"') < text.index('id="compagnies"') < text.index('id="vraiPrix"')
     assert sum(t == 'h1' for t,_ in page.elements) == 1
     assert all(a.get('type') == 'button' for t,a in page.elements if 'data-ouvrir-calcul' in a)
-    assert sum('data-ouvrir-calcul' in a for _,a in page.elements) == 3
-    image = next(a for t,a in page.elements if t == 'img' and a.get('src') == '/assets/omra/medine-capasfar-960.webp')
-    assert image['alt'] and image.get('width') == '960' and image.get('height') == '720'
+    assert sum('data-ouvrir-calcul' in a for _,a in page.elements) == 2
+    image = next(a for t,a in page.elements if t == 'img' and a.get('src') == '/assets/omra/medine-ciel-1920.webp')
+    assert image['alt'] and image.get('width') == '1920' and image.get('height') == '1152'
+    for nom in ('medine-ciel-1920', 'medine-ciel-1200', 'medine-ciel-mobile', 'medine-esplanade-900'):
+        assert f'/assets/omra/{nom}.webp' in text and (root / f'assets/omra/{nom}.webp').is_file(), nom
     if lang != 'fr':
         assert 'mosquée' not in image['alt']
-    # Choix du propriétaire (30 décembre 2026) : la Omra d'abord, puis les hôtels, puis la recherche de vol.
-    assert text.index('class="choix-entree"') < text.index('id="titreParcours"') < text.index('id="titreHotels"') < text.index('id="recherche"')
+    # Choix du propriétaire (31 décembre 2026) : photo, un choix à la fois (hôtel, vol, visa), les étapes, puis les hôtels.
+    assert text.index('id="titreAccueil"') < text.index('id="outil"') < text.index('id="titreParcours"') < text.index('id="titreHotels"') < text.index('id="titreFaq"')
+    for nom in ('Hotel', 'Vol', 'Visa'):
+        onglet, panneau = byid[f'onglet{nom}'][1], byid[f'panneau{nom}'][1]
+        assert onglet['aria-controls'] == f'panneau{nom}' and panneau['aria-labelledby'] == f'onglet{nom}'
+        assert (onglet['aria-selected'] == 'true') == ('hidden' not in panneau) == (nom == 'Hotel')
+    assert text.index('id="panneauVol"') < text.index('id="recherche"') < text.index('id="panneauVisa"')
     assert f'content="https://capasfar.com/apercu-accueil-{lang}.jpg"' in text and (root / f'apercu-accueil-{lang}.jpg').is_file()
     # Les distances de l'accueil doivent rester celles de la page des hôtels proches.
     proches = (root / ('' if lang == 'fr' else lang) / 'hotels-proches-haram.html').read_text(encoding='utf-8')

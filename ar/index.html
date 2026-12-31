@@ -374,24 +374,27 @@
 }
 </script>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
+<link rel="stylesheet" href="/epure.css?v=00000000">
 </head>
-<body class="design-accueil">
+<body class="design-accueil epure">
 <a class="acces-contenu" href="#contenu">انتقل إلى المحتوى</a>
 <header>
   <div class="barre">
-    <div class="marque"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></div>
-    <nav class="navigation-accueil" aria-label="التنقل الرئيسي"><a href="#recherche">الرحلات</a><button type="button" data-ouvrir-calcul>المقارنة</button><a href="omra">العمرة</a><a href="/ar/hotels/">الفنادق</a><a href="guides">الأدلة</a></nav>
+    <a class="marque" href="./"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></a>
+    <nav class="navigation-accueil" aria-label="التنقل الرئيسي"><a href="omra">العمرة</a><a href="/ar/hotels/">الفنادق</a><a href="#recherche">الرحلات</a><a href="guides">الأدلة</a></nav>
     <nav class="langues" aria-label="اللغة"><a data-langue="fr" lang="fr" href="../">Français</a><a data-langue="en" lang="en" href="../en/">English</a><a data-langue="ar" lang="ar" href="./" aria-current="true">العربية</a></nav>
   </div>
-  <div class="introduction">
-    <div class="introduction-texte">
-  <h1>حضّر عمرتك بنفسك، خطوة بخطوة.</h1>
-  <p>التأشيرة والرحلة والفندق والميزانية: الخطوات بالترتيب، مع المصادر الرسمية.</p>
-  <div class="choix-entree"><a class="principal" href="omra">نظّم عمرتك <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="secondaire" href="#recherche">قارن رحلة جوية</a></div>
-  <p class="promesse">مجاني · بلا حساب · تحجز في الموقع الذي تختاره</p>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <section class="accueil-photo" aria-labelledby="titreAccueil">
+    <picture><source media="(max-width:680px)" srcset="/assets/omra/medine-ciel-mobile.webp" width="800" height="1091"><img src="/assets/omra/medine-ciel-1920.webp" srcset="/assets/omra/medine-ciel-1200.webp 1200w, /assets/omra/medine-ciel-1920.webp 1920w" sizes="100vw" width="1920" height="1152" fetchpriority="high" alt="المسجد النبوي في المدينة المنورة، مع القبة الخضراء والمآذن تحت سماء زرقاء"></picture>
+    <div class="accueil-titre">
+      <h1 id="titreAccueil">حضّر عمرتك بنفسك</h1>
+      <p>التأشيرة والطيران والفندق: نرشدك مجاناً.</p>
+      <a class="jaune" href="#etapes-omra">نظّم عمرتك</a>
     </div>
-  <figure class="photo-entree"><img src="/assets/omra/medine-capasfar-960.webp" srcset="/assets/omra/medine-capasfar-480.webp 480w, /assets/omra/medine-capasfar-960.webp 960w" sizes="(min-width:761px) 440px, 100vw" width="960" height="720" fetchpriority="high" alt="المسجد النبوي في المدينة المنورة، مع القبة الخضراء والمآذن تحت سماء زرقاء"><figcaption>المدينة المنورة، صورة لفريق CapAsfar</figcaption></figure>
-  <div class="trajet" hidden aria-hidden="true">
+    <div class="trajet" hidden aria-hidden="true">
     <div class="borne vide" id="borneDe"><b>CMN</b><span>المغادرة</span></div>
     <svg class="arc" viewBox="0 0 400 96">
       <path class="route" id="route" d="M8 86 Q200 -34 392 86"/>
@@ -400,31 +403,38 @@
     </svg>
     <div class="borne vide" id="borneVers"><b>PAR</b><span>الوجهة</span></div>
   </div>
-  </div>
-  
-  
-  <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
-</header>
-
-<main id="contenu" tabindex="-1">
-  <div class="entree-omra">
-  <section class="carte parcours-omra" aria-labelledby="titreParcours">
-    <h2 id="titreParcours">أين وصلت في التحضير؟</h2>
-    <ul class="lignes"><li><a href="omra#quand"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span><b>متى تسافر</b><small>تأشيرة العمرة متاحة إلى غاية 9 مارس 2027</small></span></a></li><li><a href="omra#visa"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6m-3-3c-1.4 1.6-1.4 4.4 0 6M9 17h6"/></svg><span><b>التأشيرة</b><small>أي تأشيرة تختار وأين تطلبها</small></span></a></li><li><a href="omra#vol"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg><span><b>الرحلة الجوية</b><small>الرحلات المباشرة إلى جدة والمدينة المنورة</small></span></a></li><li><a href="omra#sur-place"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><b>في عين المكان</b><small>القطار وسيارات الأجرة وحجز الروضة</small></span></a></li><li><a href="omra#retour"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg><span><b>العودة</b><small>الأمتعة وماء زمزم</small></span></a></li></ul>
-    <p class="aussi"><a href="omra#budget">احسب ميزانيتي</a><a href="omra#liste">قائمة التحقق الخاصة بي</a></p>
   </section>
-  <section class="carte hotels-une" aria-labelledby="titreHotels">
-    <h2 id="titreHotels">ابحث عن فندق قرب الحرم</h2>
-    <p class="note">الأقرب سيراً في كل مدينة. تقدير على الخريطة، ولا يدفع أي فندق مقابل ترتيبه.</p>
-    <ul class="lignes"><li><a href="/ar/hotels/hotel/mk-w142133165"><span><b>InterContinental Dar Al Tawhid</b><small>مكة المكرمة</small></span><span class="marche"><b>دقيقتان</b><small>129 م</small></span></a></li><li><a href="/ar/hotels/hotel/mk-n6159278110"><span><b>Raffles Makkah Palace</b><small>مكة المكرمة</small></span><span class="marche"><b>3 دقائق</b><small>165 م</small></span></a></li><li><a href="/ar/hotels/hotel/osm-n3808072600"><span><b>Madinah Manazeli</b><small>المدينة المنورة</small></span><span class="marche"><b>4 دقائق</b><small>276 م</small></span></a></li><li><a href="/ar/hotels/hotel/osm-w65541965"><span><b>Taiba Front Hotel</b><small>المدينة المنورة</small></span><span class="marche"><b>4 دقائق</b><small>293 م</small></span></a></li></ul>
-    <a class="principal" href="/ar/hotels/">عرض جميع الفنادق <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    <p class="aussi"><a href="hotels-proches-haram">الفنادق الـ26 على بعد 5 دقائق سيراً</a></p>
-  </section>
-  </div>
 
-  <form class="carte" id="recherche" aria-labelledby="titreRecherche" novalidate>
-    <div class="tete-recherche"><h2 id="titreRecherche">قارن رحلة جوية</h2><p>للعمرة أو لأي سفر آخر.</p></div>
-    <ol class="etapes-parcours" aria-label="الخطوات"><li aria-current="step"><span>1</span>المسار</li><li><span>2</span>أسعار المواقع</li><li><span>3</span>السعر الإجمالي</li></ol>
+  <section class="outil" id="outil" aria-label="عمّ تبحث؟">
+    <div class="onglets" role="tablist" aria-label="عمّ تبحث؟">
+      <button type="button" role="tab" id="ongletHotel" aria-controls="panneauHotel" aria-selected="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg><span>فندق</span></button>
+      <button type="button" role="tab" id="ongletVol" aria-controls="panneauVol" aria-selected="false" tabindex="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg><span>رحلة</span></button>
+      <button type="button" role="tab" id="ongletVisa" aria-controls="panneauVisa" aria-selected="false" tabindex="-1"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg><span>تأشيرتي</span></button>
+    </div>
+    <div role="tabpanel" id="panneauHotel" aria-labelledby="ongletHotel">
+    <form class="hp-form" id="hotels" aria-describedby="aidePrix">
+      <label class="hp-ville"><span>المدينة</span><select name="ville"><option value="mecque">مكة المكرمة</option><option value="medine">المدينة المنورة</option></select></label>
+      <label><span>الوصول</span><input type="date" name="arrivee"></label>
+      <label><span>المغادرة</span><input type="date" name="depart"></label>
+      <label class="hp-nb"><span>البالغون</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="hp-nb"><span>الغرف</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <p class="alerte-dates" id="erreurHotels" role="alert" hidden></p>
+      <p class="hp-sr" id="etatHotels"></p>
+      <p class="hp-voir" id="voirSur">عرض الأسعار على</p>
+      <div class="hp-sites" role="group" aria-labelledby="voirSur">
+        <a data-site="booking" translate="no" href="https://www.jdoqocy.com/click-101950986-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="sponsored noopener noreferrer">Booking.com</a>
+        <a data-site="expedia" translate="no" href="https://www.expedia.fr/" target="_blank" rel="sponsored noopener noreferrer">Expedia</a>
+        <a data-site="agoda" translate="no" href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer">Agoda</a>
+        <a data-site="trip" translate="no" href="https://www.trip.com/hotels/" target="_blank" rel="noopener noreferrer">Trip.com</a>
+        <a data-site="carte" hidden href="https://www.google.com/maps/search/?api=1&amp;query=hotels+near+Masjid+al-Haram%2C+Makkah">Google Maps</a>
+      </div>
+      <p class="note" id="aidePrix">رابطا Booking.com وExpedia رابطا شريك. مع تأشيرة العمرة، يكون الفندق ضمن الباقة المشتراة عبر نسك. <a href="omra#hotels">خيارات أكثر وتفاصيل العمولات</a></p>
+    </form>
+    </div>
+    <div role="tabpanel" id="panneauVol" aria-labelledby="ongletVol" hidden>
+    <form id="recherche" aria-label="قارن رحلة جوية" novalidate>
+    
+    
     <div class="types">
       <label><input type="radio" name="type" value="ar" checked><span>ذهاب وإياب</span></label>
       <label><input type="radio" name="type" value="as"><span>ذهاب فقط</span></label>
@@ -456,8 +466,16 @@
     <p id="stockageTrajet" class="note" role="status" hidden>الحفظ غير متاح: قد تفقد مسارك عند مغادرة الصفحة.</p>
     <ul class="suggestions" id="suggestions" role="listbox" aria-label="المدن المقترحة" hidden></ul>
   </form>
+    <p class="hp-voir">أفكار رحلات</p>
+    <div class="arches idees-vol" role="group" aria-label="أفكار رحلات"><button type="button" data-de="CMN" data-vers="PAR"><b>Casablanca → Paris</b><small dir="ltr">CMN · PAR</small></button><button type="button" data-de="PAR" data-vers="RAK"><b>Paris → Marrakech</b><small dir="ltr">PAR · RAK</small></button><button type="button" data-de="PAR" data-vers="ALG"><b>Paris → Alger</b><small dir="ltr">PAR · ALG</small></button><button type="button" data-de="PAR" data-vers="TUN"><b>Paris → Tunis</b><small dir="ltr">PAR · TUN</small></button><button type="button" data-de="CMN" data-vers="IST"><b>Casablanca → Istanbul</b><small dir="ltr">CMN · IST</small></button><button type="button" data-de="CMN" data-vers="DXB"><b>Casablanca → Dubaï</b><small dir="ltr">CMN · DXB</small></button></div>
+    </div>
+    <div role="tabpanel" id="panneauVisa" aria-labelledby="ongletVisa" class="panneau-visa" hidden>
+      <p>أجب عن بضعة أسئلة حول جواز سفرك: ندلّك على الإجراء الرسمي الذي عليك التحقق منه.</p>
+      <a class="jaune" href="quel-visa">اعثر على تأشيرتي</a>
+    </div>
+  </section>
 
-
+  <div class="suite-vol" id="suiteVol" hidden>
   <section id="resultats" hidden>
     <h2 class="sr" id="titre"></h2>
     <div class="billet" id="billet">
@@ -524,64 +542,32 @@
     <p class="note" id="noteExemple" hidden>عروضك الخاصة محفوظة بشكل منفصل وتعود عند إنهاء المثال.</p>
     <p class="avant-payer">قبل الدفع، تحقّق في الموقع المختار من: السعر الإجمالي مع الأمتعة، والبائع (شركة طيران أو وكالة)، والتوقفات، وشروط الاسترداد.</p>
   </section>
-
-
-  <div class="duo">
-  
-
-  <section class="carte exemple-prix" aria-labelledby="titreExemple">
-    <h2 id="titreExemple">مسافران: ما السعر الحقيقي؟</h2>
-    <p class="note">مثال افتراضي: التذاكر والأمتعة والمقاعد مشمولة.</p>
-    <dl class="exemple-offres">
-      <div><dt>العرض أ</dt><dd><b>340&nbsp;€</b><span>240 + 80 + 20</span></dd></div>
-      <div><dt>العرض ب</dt><dd><b>290&nbsp;€</b><span>270 + 0 + 20</span></dd></div>
-    </dl>
-    <p class="exemple-economie"><b>50&nbsp;€</b> توفير عند اختيار العرض ب</p>
-    <button type="button" id="comparerBillets">قارن السعر الإجمالي</button>
-  </section>
   </div>
 
-  <section class="idees" aria-labelledby="titreIdees">
-    <svg class="sr" aria-hidden="true"><clipPath id="arche" clipPathUnits="objectBoundingBox"><path d="M0 1V.4C0 .2 .26 .13 .5 0C.74 .13 1 .2 1 .4V1Z"/></clipPath></svg>
-    <div class="entete-section"><h2 id="titreIdees">أفكار رحلات</h2><a class="tout-voir" href="guides">جميع الأدلة</a></div>
-    <p class="note">اضغط على بطاقة: يُملأ المسار ولا يبقى إلا التواريخ.</p>
-    <div class="arches">
-      <div class="idee">
-        <button type="button" data-de="CMN" data-vers="PAR"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielParis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241f63"/><stop offset=".5" stop-color="#7457a8"/><stop offset=".82" stop-color="#ffab91"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielParis)"/><circle cx="54" cy="104" r="22" fill="#ffe0b0"/><g fill="#1d1549"><path d="M117 40H119L120.500 74C124 112 134 150 160 196H142C136 178 129 170 118 170S100 178 94 196H76C102 150 112 112 115.500 74Z"/><path d="M99 138H137V144H99ZM107 100H129V105H107Z"/><path d="M0 260V180L10 166H48L56 180V196H84V186L94 174H130V196H146L156 178H192L200 192V260Z"/></g><g fill="#ffc857"><rect x="14" y="184" width="5" height="8" rx="1"/><rect x="27" y="184" width="5" height="8" rx="1"/><rect x="40" y="184" width="5" height="8" rx="1"/><rect x="162" y="192" width="5" height="8" rx="1"/><rect x="175" y="192" width="5" height="8" rx="1"/><rect x="100" y="188" width="5" height="8" rx="1"/><rect x="113" y="188" width="5" height="8" rx="1"/></g></svg></span><span class="legende"><b>Casablanca → Paris</b><small dir="ltr">CMN · PAR</small></span></button>
-        <a href="vol-casablanca-paris" aria-label="دليل الأمتعة: الدار البيضاء – باريس">دليل الأمتعة</a>
-      </div>
-      <div class="idee">
-        <button type="button" data-de="PAR" data-vers="RAK"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielMarrakech" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2553f"/><stop offset=".5" stop-color="#ff9259"/><stop offset=".82" stop-color="#ffd27a"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielMarrakech)"/><circle cx="142" cy="76" r="25" fill="#fff0c2"/><path d="M0 190V132L38 98L70 128L116 84L168 136L200 114V190Z" fill="#b4564a"/><path d="M23 112L38 98L52 112L44 109L38 116L31 108ZM99 100L116 84L134 103L124 99L117 108L109 99Z" fill="#fff1e2"/><g fill="#6b2418"><path d="M0 260V178H200V260Z"/><path d="M54 180V82H86V180ZM59 82V68H81V82ZM66 68V56H74V68ZM69.200 56V42H70.800V56Z"/><circle cx="70" cy="49" r="3"/><circle cx="70" cy="43" r="2"/><g transform="translate(132 108)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#6b2418" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#6b2418"/></g><g transform="translate(164 132) scale(.75)"><path d="M0 70C-2 44 1 24 8 2" fill="none" stroke="#6b2418" stroke-width="5" stroke-linecap="round"/><path d="M8 2Q-12-16-36-3Q-13-9 8 6ZM8 2Q-5-26-28-27Q-5-18 6 5ZM8 2Q16-28 40-26Q18-18 11 5ZM8 2Q32-12 52 4Q31-6 8 7ZM8 2Q7-22 17-34Q15-16 12 4Z" fill="#6b2418"/></g></g><g fill="#ffc857"><path d="M64 112V101Q64 96 70 93Q76 96 76 101V112Z"/><rect x="65" y="132" width="3" height="5" rx="1"/><rect x="72" y="132" width="3" height="5" rx="1"/></g></svg></span><span class="legende"><b>Paris → Marrakech</b><small dir="ltr">PAR · RAK</small></span></button>
-        <a href="vol-paris-marrakech" aria-label="دليل الأمتعة: باريس – مراكش">دليل الأمتعة</a>
-      </div>
-      <button type="button" data-de="PAR" data-vers="ALG"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielAlger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16508f"/><stop offset=".5" stop-color="#5a9bd6"/><stop offset=".82" stop-color="#ffd9b0"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielAlger)"/><circle cx="46" cy="70" r="22" fill="#fff0c2"/><path d="M0 200V150Q50 118 100 132Q150 108 200 128V200Z" fill="#2f6b57"/><g fill="#17324f"><path d="M118 124Q134 104 138 52H142Q138 108 130 126ZM170 124Q154 104 150 52H146Q150 108 158 126ZM142 126V56H146V126Z"/><path d="M136 52Q144 30 152 52ZM143 34V22H145V34Z"/></g><g fill="#f6f2e8"><rect x="6" y="150" width="26" height="36"/><rect x="30" y="138" width="24" height="48"/><rect x="52" y="156" width="28" height="30"/><rect x="78" y="146" width="22" height="40"/><rect x="98" y="160" width="30" height="26"/><rect x="126" y="150" width="24" height="36"/><rect x="148" y="164" width="28" height="22"/><rect x="174" y="154" width="22" height="32"/><rect x="18" y="176" width="40" height="20"/><rect x="88" y="178" width="46" height="18"/><rect x="150" y="180" width="42" height="16"/></g><g fill="#2a5d8f"><rect x="14" y="160" width="4" height="7" rx="2"/><rect x="38" y="148" width="4" height="7" rx="2"/><rect x="45" y="166" width="4" height="7" rx="2"/><rect x="62" y="166" width="4" height="7" rx="2"/><rect x="85" y="156" width="4" height="7" rx="2"/><rect x="108" y="170" width="4" height="7" rx="2"/><rect x="134" y="160" width="4" height="7" rx="2"/><rect x="158" y="172" width="4" height="7" rx="2"/><rect x="182" y="164" width="4" height="7" rx="2"/><rect x="30" y="182" width="4" height="7" rx="2"/><rect x="104" y="184" width="4" height="7" rx="2"/><rect x="170" y="186" width="4" height="7" rx="2"/></g><path d="M0 194H200V260H0Z" fill="#0f4272"/><path d="M20 208H70M104 218H172M44 230H96" stroke="#bfe0ff" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span><span class="legende"><b>Paris → Alger</b><small dir="ltr">PAR · ALG</small></span></button>
-      <button type="button" data-de="PAR" data-vers="TUN"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielTunis" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d63b5"/><stop offset=".5" stop-color="#6fb8ec"/><stop offset=".82" stop-color="#ffe9c4"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielTunis)"/><circle cx="150" cy="66" r="22" fill="#fff3cc"/><path d="M0 188Q60 160 120 176T200 168V200H0Z" fill="#3f7f86"/><g fill="#fbf7ee"><path d="M14 214V122H92V214Z"/><path d="M92 214V142H186V214Z"/><path d="M30 122V108H74V122Z"/></g><g fill="#1f6fc4"><path d="M34 108Q34 84 52 82Q70 84 70 108ZM51 82V74H53V82Z"/><path d="M38 214V168Q38 150 53 150Q68 150 68 168V214Z"/><rect x="108" y="154" width="18" height="24" rx="9"/><rect x="146" y="154" width="18" height="24" rx="9"/><rect x="22" y="132" width="12" height="16" rx="6"/><rect x="72" y="132" width="12" height="16" rx="6"/></g><path d="M53 152V214M44 176H62" stroke="#fbf7ee" stroke-opacity=".7" stroke-width="1.5" fill="none"/><g fill="#d6397b"><circle cx="164" cy="140" r="12"/><circle cx="178" cy="150" r="11"/><circle cx="150" cy="138" r="8"/><circle cx="182" cy="167" r="9"/><circle cx="186" cy="184" r="7"/></g><path d="M0 212H200V260H0Z" fill="#123a63"/><path d="M28 224H80M116 234H176M60 246H104" stroke="#a9d6ff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span><span class="legende"><b>Paris → Tunis</b><small dir="ltr">PAR · TUN</small></span></button>
-      <div class="idee">
-        <button type="button" data-de="CMN" data-vers="IST"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielIstanbul" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d3566"/><stop offset=".5" stop-color="#8a4f86"/><stop offset=".82" stop-color="#ff9c6b"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielIstanbul)"/><circle cx="152" cy="98" r="21" fill="#ffd9a8"/><g fill="#14294d"><path d="M64 158Q64 118 102 112Q140 118 140 158ZM46 170Q46 146 68 143Q90 146 90 170ZM114 170Q114 146 136 143Q158 146 158 170ZM101 112V102H103V112Z"/><path d="M40 156H164V188H40Z"/><path d="M24 188V82L28 62L32 82V188ZM170 188V82L174 62L178 82V188Z"/><path d="M21 108H35V113H21ZM167 108H181V113H167ZM22 140H34V144H22ZM168 140H180V144H168Z"/><path d="M0 188H200V260H0Z" fill="#102342"/></g><g fill="#ffc857"><rect x="58" y="172" width="4" height="9" rx="1"/><rect x="72" y="172" width="4" height="9" rx="1"/><rect x="86" y="172" width="4" height="9" rx="1"/><rect x="100" y="172" width="4" height="9" rx="1"/><rect x="114" y="172" width="4" height="9" rx="1"/><rect x="128" y="172" width="4" height="9" rx="1"/><rect x="142" y="172" width="4" height="9" rx="1"/></g><path d="M30 200H78M112 207H168M62 216H108" stroke="#ff9c6b" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/></svg></span><span class="legende"><b>Casablanca → Istanbul</b><small dir="ltr">CMN · IST</small></span></button>
-        <a href="vol-casablanca-istanbul" aria-label="دليل الأمتعة: الدار البيضاء – إسطنبول">دليل الأمتعة</a>
-      </div>
-      <div class="idee">
-        <button type="button" data-de="CMN" data-vers="DXB"><span class="art"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cielDubai" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05495a"/><stop offset=".5" stop-color="#1d9490"/><stop offset=".82" stop-color="#ffe0a0"/></linearGradient></defs><rect width="200" height="260" fill="url(#cielDubai)"/><circle cx="46" cy="88" r="20" fill="#fff3cf"/><g fill="#0b3a46"><path d="M107 34H109V62L113 66V96L118 101V132L123 138V186H93V138L98 132V101L103 96V66L107 62Z"/><path d="M26 186V132H48V186ZM54 186V112L66 100V186ZM132 186V120H150V186ZM155 186V104Q172 118 176 186Z"/></g><g fill="#ffc857"><rect x="31" y="140" width="3" height="5" rx="1"/><rect x="39" y="140" width="3" height="5" rx="1"/><rect x="31" y="154" width="3" height="5" rx="1"/><rect x="39" y="154" width="3" height="5" rx="1"/><rect x="137" y="130" width="3" height="5" rx="1"/><rect x="137" y="146" width="3" height="5" rx="1"/><rect x="105" y="110" width="3" height="5" rx="1"/><rect x="105" y="128" width="3" height="5" rx="1"/><rect x="105" y="146" width="3" height="5" rx="1"/></g><path d="M0 260V188Q52 168 104 186T200 180V260Z" fill="#d89a4a"/><path d="M0 260V214Q66 188 128 210T200 206V260Z" fill="#8c5524"/></svg></span><span class="legende"><b>Casablanca → Dubaï</b><small dir="ltr">CMN · DXB</small></span></button>
-        <a href="vol-casablanca-dubai" aria-label="دليل الأمتعة: الدار البيضاء – دبي">دليل الأمتعة</a>
-      </div>
+  <section class="etapes-omra" id="etapes-omra" aria-labelledby="titreParcours">
+    <h2 id="titreParcours">عمرتك، خطوة بعد خطوة</h2>
+    <ol><li><a href="omra#quand"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><b>اختيار التواريخ</b><small>آخر تأشيرة عمرة يوم 9 مارس 2027</small></a></li><li><a href="omra#visa"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><b>الحصول على التأشيرة</b><small>أي تأشيرة، وأين تطلبها</small></a></li><li><a href="omra#vol"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg></span><b>حجز الرحلة</b><small>جدة أو المدينة المنورة</small></a></li><li><a href="omra#logement"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg></span><b>العثور على الفندق</b><small>على مسافة مشي من المسجد</small></a></li><li><a href="omra#sur-place"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b>أثناء الإقامة</b><small>القطار وسيارة الأجرة والروضة</small></a></li><li><a href="omra#retour"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg></span><b>العودة</b><small>الأمتعة وماء زمزم</small></a></li></ol>
+    <p class="liens-suite"><a href="omra#budget">احسب ميزانيتي</a><a href="omra#liste">قائمة التحقق الخاصة بي</a></p>
+  </section>
+
+  <section class="dormir" aria-labelledby="titreHotels">
+    <img src="/assets/omra/medine-esplanade-900.webp" width="900" height="762" loading="lazy" decoding="async" alt="ساحة المسجد النبوي في المدينة المنورة">
+    <div>
+      <h2 id="titreHotels">الإقامة قرب المسجد</h2>
+      <p>أوقات المشي مقدّرة على الخريطة. لا يدفع أي فندق مقابل ترتيبه.</p>
+      <ul class="lignes"><li><a href="/ar/hotels/hotel/mk-w142133165"><span><b>InterContinental Dar Al Tawhid</b><small>مكة المكرمة</small></span><span class="marche"><b>دقيقتان</b><small>129 م</small></span></a></li><li><a href="/ar/hotels/hotel/mk-n6159278110"><span><b>Raffles Makkah Palace</b><small>مكة المكرمة</small></span><span class="marche"><b>3 دقائق</b><small>165 م</small></span></a></li><li><a href="/ar/hotels/hotel/osm-n3808072600"><span><b>Madinah Manazeli</b><small>المدينة المنورة</small></span><span class="marche"><b>4 دقائق</b><small>276 م</small></span></a></li><li><a href="/ar/hotels/hotel/osm-w65541965"><span><b>Taiba Front Hotel</b><small>المدينة المنورة</small></span><span class="marche"><b>4 دقائق</b><small>293 م</small></span></a></li></ul>
+      <a class="jaune" href="/ar/hotels/">عرض جميع الفنادق</a>
+      <p class="liens-suite"><a href="hotels-proches-haram">الفنادق الـ26 على بعد 5 دقائق سيراً</a></p>
     </div>
   </section>
 
-  <section class="carte faq" aria-labelledby="titreFaq">
+  <section class="faq" aria-labelledby="titreFaq">
     <h2 id="titreFaq">الأسئلة الشائعة</h2>
     <details><summary>هل استخدام CapAsfar مجاني؟</summary><p>نعم، يمكنك استخدام الأدوات دون حساب ودون دفع أي مبلغ على CapAsfar.</p></details>
     <details><summary>لماذا قد يتغيّر سعر التذكرة؟</summary><p>تعرض مواقع البحث والحجز الأسعار والتوفّر، وقد تتغيّر قبل الدفع. لا يستخدم الحساب إلا المبالغ التي تدخلها.</p></details>
     <details><summary>هل الأمتعة مشمولة؟</summary><p>يعتمد ذلك على العرض. تحقّق من السعر لدى البائع، ثم اختر في الحساب: «مشمول» أو «غير مطلوب» أو «برسوم إضافية» أو «غير مؤكَّد».</p></details>
     <details><summary>من يتلقّى المبلغ المدفوع؟</summary><p>تحجز وتدفع على الموقع الذي تختاره، وليس على CapAsfar. راجع شروطه قبل التأكيد.</p></details>
     <details><summary>كيف يحقّق CapAsfar إيراداته؟</summary><p>قد تكون بعض روابط CapAsfar روابط شركاء. وقد يحصل CapAsfar على عمولة عند الحجز من خلالها.</p></details>
-  </section>
-
-  <section class="carte appel-final" aria-labelledby="titreAppel">
-    <div>
-      <h2 id="titreAppel">هل أنت مستعد للتخطيط لسفرك؟</h2>
-      <p>ابدأ بالعمرة أو برحلة جوية.</p>
-    </div>
-    <div class="appel-boutons"><a class="principal" href="omra">نظّم عمرتك</a><a class="secondaire" href="#recherche" id="allerRecherche">قارن رحلة جوية</a></div>
   </section>
 </main>
 
@@ -621,8 +607,9 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=8adeee2e"></script>
+<script src="../langues.js?v=2f5effbe"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
+<script src="/omra-hotels.js?v=2feecbb5"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
@@ -718,6 +705,43 @@ function codeAviasales(vols, retour, adultes, enfants){
 // true : il revient à côté d'Aviasales (remettre aussi sa phrase sur les pages Confidentialité).
 const AVEC_SKYSCANNER = false;
 const $ = id => document.getElementById(id);
+// Un choix à la fois : hôtel, vol ou visa. Les résultats et le calcul du prix total suivent l’onglet « Un vol ».
+const ONGLETS = ["Hotel", "Vol", "Visa"];
+function ouvrirOnglet(nom, focus){
+  ONGLETS.forEach(n => {
+    const oui = n === nom, onglet = $("onglet" + n);
+    onglet.setAttribute("aria-selected", oui);
+    onglet.tabIndex = oui ? 0 : -1;
+    $("panneau" + n).hidden = !oui;
+    if (oui && focus) onglet.focus();
+  });
+  $("suiteVol").hidden = nom !== "Vol";
+}
+ONGLETS.forEach((n, i) => {
+  $("onglet" + n).addEventListener("click", () => ouvrirOnglet(n));
+  $("onglet" + n).addEventListener("keydown", e => {
+    const sens = document.documentElement.dir === "rtl" ? -1 : 1;
+    const pas = {ArrowRight: sens, ArrowLeft: -sens}[e.key];
+    const suivant = pas ? (i + pas + 3) % 3 : {Home: 0, End: 2}[e.key];
+    if (suivant === undefined) return;
+    e.preventDefault();
+    ouvrirOnglet(ONGLETS[suivant], true);
+  });
+});
+// Liens « Vols » du menu et des autres pages (#recherche), trajets préremplis et calcul demandés dans l’adresse.
+document.querySelectorAll('a[href="#recherche"]').forEach(a => a.addEventListener("click", e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return; // nouvel onglet du navigateur
+  e.preventDefault();
+  ouvrirOnglet("Vol");
+  history.replaceState(history.state, "", "#recherche");
+  $("outil").scrollIntoView({block: "start"});
+  $("ongletVol").focus({preventScroll: true});
+}));
+const demandeVol = new URLSearchParams(location.search);
+if (location.hash === "#recherche" || ["de", "vers", "calcul"].some(c => demandeVol.has(c))) {
+  ouvrirOnglet("Vol");
+  if (location.hash === "#recherche") $("outil").scrollIntoView({block: "start"});
+}
 const aujourdhui = new Date().toLocaleDateString("sv-SE");
 $("aller").min = $("retour").min = aujourdhui;
 const plusJours = (date, n) => { const d = new Date(date + "T12:00"); d.setDate(d.getDate() + n); return d.toLocaleDateString("sv-SE"); };
@@ -1372,11 +1396,13 @@ function calculSansRecherche(){
   classer();
 }
 $("ouvrirCalcul").addEventListener("click", () => {
+  ouvrirOnglet("Vol");
   if (!trajetCourant) calculSansRecherche();
   $("vraiPrix").hidden = false;
   $("vraiPrix").scrollIntoView({behavior: calme ? "auto" : "smooth"});
 });
 $("modifierCalcul").addEventListener("click", () => {
+  ouvrirOnglet("Vol");
   $("recherche").scrollIntoView({behavior: calme ? "auto" : "smooth"});
   $("de").focus({preventScroll: true});
 });
@@ -1407,11 +1433,6 @@ document.querySelectorAll(".arches button").forEach(b => {
     $("aller").focus({preventScroll: true});
   });
 });
-$("comparerBillets").addEventListener("click", () => {
-  $("ouvrirCalcul").click();
-  $("vraiPrix").querySelector("h2").focus({preventScroll: true});
-});
-$("allerRecherche").addEventListener("click", () => $("de").focus({preventScroll: true}));
 // Exemple fictif : deux voyageurs, aller-retour, montants en euros.
 const EXEMPLE = [
   {nom: t("Site A"), devise: "€", prix: "240", base: "tous", bagages: "80", bagagesEtat: "payant", sieges: "20", siegesEtat: "payant", baseFrais: "tous", autres: ""},
