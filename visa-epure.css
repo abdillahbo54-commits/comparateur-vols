@@ -1,0 +1,58 @@
+/* Page « Quel visa ? » épurée : questions à gauche, réponse à droite ; l'une sous l'autre sur téléphone. */
+body.visa-epuree{background:#faf4f0}
+body.visa-epuree :is(h1,h2,h3){color:var(--encre);text-wrap:balance}
+body.visa-epuree>header .navigation-accueil{display:flex;align-items:center}
+body.visa-epuree>header :is(.navigation-accueil,.langues) a,body.visa-epuree>header .marque{display:inline-flex;align-items:center;min-height:44px}
+body.visa-epuree>header .navigation-accueil a{text-decoration:none}
+body.visa-epuree>header .navigation-accueil a:hover{text-decoration:underline;text-underline-offset:6px}
+body.visa-epuree>main{padding-bottom:72px}
+.tete-visa{position:relative;isolation:isolate;padding:52px 0 132px}
+.tete-visa::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--encre)}
+body.visa-epuree .tete-visa h1{margin:0;color:#fff;font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+[lang=ar] .tete-visa h1{line-height:1.35!important}
+.tete-visa p{max-width:46ch;margin:14px 0 0;color:#fff;font-size:1.15rem}
+.visa-deux{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:-84px;position:relative}
+.visa-carte{min-width:0;padding:30px 32px 32px;border-radius:24px;background:#fff}
+body.visa-epuree .visa-carte h2{margin:0 0 22px;font-size:1.6rem}
+.outil-visa{display:grid;gap:28px}
+.outil-visa .question{min-width:0;margin:0;padding:0;border:0}
+.outil-visa .question[hidden],#resultat[hidden]{display:none}
+.outil-visa .intitule{display:block;margin:0 0 10px;padding:0;color:var(--encre);font-size:1.1rem;font-weight:650;line-height:1.35}
+.outil-visa .aide{margin:-4px 0 10px;color:var(--gris);font-size:.98rem}
+.outil-visa select{width:100%;height:54px;padding:0 14px;border:1.5px solid #7c89a3;border-radius:12px;background:#fff;color:var(--texte);font:inherit}
+.choix{display:grid;gap:8px}
+.choix label{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--pierre);color:var(--encre);line-height:1.4;cursor:pointer;transition:background .16s ease-out}
+.choix label:hover{background:var(--pierre-forte)}
+.choix label:has(:checked){background:var(--encre);color:#fff}
+.choix label:has(:focus-visible){outline:3px solid var(--bleu);outline-offset:2px}
+.choix input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--soleil)}
+.choix input:focus-visible{outline:none}
+.choix.court{grid-template-columns:repeat(3,minmax(0,auto));justify-content:start}
+.erreur{margin:8px 0 0;color:#a3200d;font-weight:600}.erreur:empty{display:none}
+body.visa-epuree .outil-visa button{justify-self:start;cursor:pointer;border:0;font:inherit;font-weight:750}
+.discret{margin:-10px 0 0;color:var(--gris);font-size:.96rem;max-width:52ch}
+.visa-reponse{display:grid;gap:24px}
+#resultat{border-top:5px solid var(--soleil);scroll-margin-top:16px}
+body.visa-epuree #resultat h2{margin:0 0 12px;line-height:1.25}
+#resultat h2:focus:not(:focus-visible){outline:none}
+#resultat h3{margin:24px 0 8px;font-size:1.08rem;line-height:1.35}
+#resultat p{margin:0 0 12px}
+#resultat ul{margin:0;padding-inline-start:20px}#resultat li{margin:7px 0}
+body.visa-epuree .profil{color:var(--gris);font-size:.98rem}
+#resultat .actions{display:grid;gap:10px;margin:18px 0 0}
+#resultat .actions a{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 22px;border:0;border-radius:27px;background:var(--pierre);color:var(--encre);font-weight:750;text-align:center;text-decoration:none}
+#resultat .actions a:hover{background:var(--pierre-forte)}
+#resultat .actions a:first-child{background:var(--soleil)}#resultat .actions a:first-child:hover{background:#ffd884}
+body.visa-epuree #resultat .alerte{margin:18px 0 0;padding:14px 18px;border:0;border-radius:14px;background:#fff4d9;color:#4d3500;font-weight:400}
+.refaire{min-height:44px;margin-top:14px;padding:8px 0;border:0;background:none;color:var(--bleu);font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.visa-carte.attente{border:0;background:var(--pierre);text-align:center;padding:48px 32px 52px}
+.attente svg{margin:0 auto 14px;color:var(--nuit)}
+body.visa-epuree .attente h2{margin:0 0 8px;font-size:1.3rem}.attente p{margin:0 auto;max-width:34ch;color:#5d5560}
+#resultat:not([hidden])+.attente{display:none}
+.visa-sources{max-width:none;margin-top:56px}
+body.visa-epuree .visa-sources h2{margin:0 0 12px;font-size:1.35rem}.visa-sources p{max-width:78ch;margin:0 0 12px}
+.visa-sources a{color:var(--bleu)}
+@media(max-width:900px){.visa-deux{grid-template-columns:minmax(0,1fr)}.attente{display:none}}
+@media(max-width:680px){.tete-visa{padding:30px 0 96px}.visa-deux{margin:-66px -6px 0}.visa-carte{padding:22px 18px 24px;border-radius:22px}
+  .choix.court{grid-template-columns:minmax(0,1fr)}body.visa-epuree .outil-visa button{width:100%}.visa-sources{margin-top:36px}}
+@media(prefers-reduced-motion:reduce){.choix label{transition:none}}
