@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#061c47">
@@ -32,7 +31,7 @@
 <link rel="stylesheet" href="guide.css?v=8c889622">
 <style>.choix-hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0 6px}.choix-hotel{display:flex;flex-direction:column;gap:6px;padding:16px;border:1.5px solid var(--bord);border-radius:14px;background:#fff;color:var(--texte);text-decoration:none}.choix-hotel:hover,.choix-hotel:focus-visible{border-color:var(--bleu)}.choix-titre{font-weight:800;font-size:1.08rem;color:var(--nuit)}.choix-action{margin-top:auto;padding-top:6px;font-weight:700;color:var(--bleu)}.choix-action::after{content:" →"}</style>
 <!-- Travelpayouts Drive : le code est en place mais inerte (type="text/plain"). consent.js ne le lance qu'après un accord. -->
-<script type="text/plain" id="code-partenaire" nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+<script type="text/plain" id="code-partenaire" nowprocket="" data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
       script.async = 1;
@@ -41,10 +40,10 @@
       document.head.appendChild(script);
   })();
 </script>
-<script src="omra-liste.js?v=93dac0f6" defer></script>
-<script src="omra-hotels.js?v=2feecbb5" defer></script>
-<script src="omra-budget.js?v=99b861126e" defer></script>
-<script src="consent.js?v=4211ff73" defer></script>
+<script src="omra-liste.js?v=93dac0f6" defer=""></script>
+<script src="omra-hotels.js?v=2feecbb5" defer=""></script>
+<script src="omra-budget.js?v=99b861126e" defer=""></script>
+<script src="consent.js?v=4211ff73" defer=""></script>
 <script type="application/ld+json" id="schema-faq">
 {
   "@context": "https://schema.org",
@@ -127,70 +126,32 @@
 .deux-mosquees .credit{display:block;margin-top:4px;font-size:.875rem;font-weight:400;line-height:1.55;color:var(--gris)}
 </style>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
+<link rel="stylesheet" href="/epure.css?v=790b3e2b">
+<link rel="stylesheet" href="/omra-epure.css?v=7f033d8a">
+<script src="/omra-epure.js?v=ec4e833f" defer></script>
 </head>
-<body class="design-omra">
+<body class="design-omra epure omra-epuree">
 <a class="acces-contenu" href="#contenu">Aller au contenu</a>
-<header class="simple">
-  <div class="barre">
-    <a class="marque" href="./?lang=fr"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"/><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"/></svg><span>Cap<b>Asfar</b></span></a>
-    <nav class="langues" aria-label="Langue"><a lang="fr" href="omra" aria-current="page">Français</a><a lang="en" href="en/omra">English</a><a lang="ar" href="ar/omra">العربية</a></nav>
-  </div>
-  <nav class="navigation-outils" aria-label="Navigation principale"><a href="./?lang=fr#recherche">Vols</a><a href="./?lang=fr&amp;calcul=1">Comparer</a><a href="omra" aria-current="page">Omra</a><a href="/hotels/">Hôtels</a><a href="guides">Guides</a></nav>
-  <h1>Préparer sa Omra, étape par étape</h1>
-  <p>Depuis la France, la Belgique ou le Maghreb : le visa, le vol, le logement, les trajets sur place et le retour, avec les sources officielles et leur date.</p>
-  <svg class="horizon" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60Q600-18 1200 60Z"/></svg>
-</header>
+<header class=""><div class="barre"><a class="marque" href="./?lang=fr"><svg viewBox="-16 -16 32 32" aria-hidden="true"><rect x="-16" y="-16" width="32" height="32" rx="9"></rect><path transform="rotate(-35)" d="M12 0c0-1.1-1.2-1.8-2.8-1.8H3L-2.4-10H-5l2.6 8.2h-5L-9.4-5H-12l1.4 5-1.4 5h2.6l2-3.2h5L-5 10h2.6L3 1.8h6.2C10.8 1.8 12 1.1 12 0Z"></path></svg><span>CapAsfar</span></a><nav class="navigation-accueil" aria-label="Navigation principale"><a href="omra" aria-current="page">Omra</a> <a href="/hotels/">Hôtels</a> <a href="./?lang=fr#recherche">Vols</a> <a href="guides">Guides</a> </nav><nav class="langues" aria-label="Langue"><a lang="fr" href="omra" aria-current="page">Français</a><a lang="en" href="en/omra">English</a><a lang="ar" href="ar/omra">العربية</a></nav></div></header>
 
-<main id="contenu" tabindex="-1">
-  <section class="carte depart">
-    <h2>Le parcours en 6 étapes</h2>
-    <p>CapAsfar ne vend ni billet, ni hôtel, ni visa, ni forfait. Il vous aide à comparer et vous renvoie vers les sites officiels. Pour les rites, référez-vous à des sources religieuses reconnues.</p>
-    <ol class="sommaire">
-      <li><a href="#quand"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>Quand partir</span></a></li>
-      <li><a href="#visa"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6m-3-3c-1.4 1.6-1.4 4.4 0 6M9 17h6"/></svg><span>Le visa</span></a></li>
-      <li><a href="#vol"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg><span>Le vol</span></a></li>
-      <li><a href="#logement"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-7M3 15h18M3 18h18M3 11h6v4m0-4h9a3 3 0 0 1 3 3v1M3 18v2m18-2v2"/></svg><span>Le logement</span></a></li>
-      <li><a href="#sur-place"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sur place</span></a></li>
-      <li><a href="#retour"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg><span>Le retour</span></a></li>
-    </ol>
-    <nav class="outils-omra" aria-label="Accès rapide aux outils"><a href="./?lang=fr&amp;de=PAR&amp;vers=JED">Vols vers Djeddah</a><a href="#hotels">Hôtels</a><a href="#budget">Budget</a><a href="#liste">Liste à cocher</a></nav>
-    <p class="lien-questions"><a href="#questions">Questions fréquentes</a></p>
-  </section>
-
-  <section class="carte" id="mosquees" aria-labelledby="titre-mosquees">
-    <h2 id="titre-mosquees">Les deux mosquées</h2>
-    <p>La Mecque et Médine, les deux villes de votre séjour.</p>
-    <div class="deux-mosquees">
-      <figure>
-        <img src="/assets/omra/mecque-2025-960.webp" srcset="/assets/omra/mecque-2025-480.webp 480w, /assets/omra/mecque-2025-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="lazy" decoding="async" alt="La Kaaba et la cour de la mosquée Al-Haram, avec des fidèles en prière.">
-        <figcaption>La Mecque : la Kaaba et la mosquée Al&#8209;Haram (2025).<span class="credit">Photo : <a href="https://commons.wikimedia.org/wiki/File:%D8%B5%D8%AD%D9%86_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D9%81_%D8%AE%D9%84%D8%A7%D9%84_%D8%A5%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg" rel="noopener">Agence de presse saoudienne (SPA)</a>, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener">CC BY-SA 4.0</a>, recadrée</span></figcaption>
-      </figure>
-      <figure>
-        <img src="/assets/omra/medine-capasfar-960.webp" srcset="/assets/omra/medine-capasfar-480.webp 480w, /assets/omra/medine-capasfar-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="lazy" decoding="async" alt="La mosquée du Prophète à Médine, avec le dôme vert et les minarets, sous un ciel bleu.">
-        <figcaption>Médine : la mosquée du Prophète et le dôme vert.<span class="credit">Photo : équipe CapAsfar</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="carte" id="quand">
-    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span>1. Quand partir</span></h2>
+<main id="contenu" tabindex="-1"><section class="ouverture"><div class="ouverture-texte"><h1>Préparer sa Omra, étape par étape</h1><p>Six étapes, du choix des dates au retour. L’essentiel est sous vos yeux ; touchez une ligne pour lire le détail et les sources.</p><p>CapAsfar ne vend ni billet, ni hôtel, ni visa, ni forfait. Il vous aide à comparer et vous renvoie vers les sites officiels. Pour les rites, référez-vous à des sources religieuses reconnues.</p></div><div class="ouverture-photos" id="mosquees"><figure>
+        <img src="/assets/omra/mecque-2025-960.webp" srcset="/assets/omra/mecque-2025-480.webp 480w, /assets/omra/mecque-2025-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="eager" decoding="async" alt="La Kaaba et la cour de la mosquée Al-Haram, avec des fidèles en prière.">
+        <figcaption>La Mecque : la Kaaba et la mosquée Al‑Haram (2025).</figcaption>
+      </figure><figure>
+        <img src="/assets/omra/medine-capasfar-960.webp" srcset="/assets/omra/medine-capasfar-480.webp 480w, /assets/omra/medine-capasfar-960.webp 960w" sizes="(min-width:700px) 50vw, 100vw" width="960" height="720" loading="eager" decoding="async" alt="La mosquée du Prophète à Médine, avec le dôme vert et les minarets, sous un ciel bleu.">
+        <figcaption>Médine : la mosquée du Prophète et le dôme vert.</figcaption>
+      </figure></div></section><div class="deux"><nav class="fil-etapes" aria-label="Les six étapes"><ol><li><a href="#quand">Quand partir</a></li><li><a href="#visa">Le visa</a></li><li><a href="#vol">Le vol</a></li><li><a href="#logement">Le logement</a></li><li><a href="#sur-place">Sur place</a></li><li><a href="#retour">Le retour</a></li></ol><p class="fil-outils"><a href="#liste">Ma liste</a><a href="#budget">Mon budget</a><a href="#questions">Questions</a></p></nav><div class="etapes"><section class="etape" id="quand"><span class="etape-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg></span>
+    <h2 class="">Quand partir</h2>
     <p>La Omra se fait toute l'année, sauf pendant la période du Hajj. La saison 2026-2027 du visa Omra a des dates limites fixées par le ministère saoudien du Hajj et de la Omra.</p>
-    <div class="defile">
-      <table>
-        <thead><tr><th scope="col">Repère</th><th scope="col">Date</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Dernier jour pour obtenir un visa Omra</th><td>9 mars 2027</td></tr>
-          <tr><th scope="row">Dernier jour pour entrer en Arabie saoudite avec un visa Omra</th><td>23 mars 2027</td></tr>
-          <tr><th scope="row">Dernier jour pour repartir avec un visa Omra</th><td>7 avril 2027</td></tr>
-          <tr><th scope="row">Ramadan 2027 (dates prévues)</th><td>Début le 7 ou le 8 février, Aïd el-Fitr le 9 ou le 10 mars, selon l'observation du croissant</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="source">Source : <a href="https://www.spa.gov.sa/en/N2587540" target="_blank" rel="noopener noreferrer">calendrier de la saison 1448 du ministère du Hajj et de la Omra</a>, publié par l'agence de presse saoudienne le 17 mai 2026, lu le 4 décembre 2026. Les dates du Ramadan sont des prévisions de calendriers astronomiques.</p>
-    <p class="alerte">Avec l'e-visa touristique, l'entrée et le séjour à La Mecque sont interdits du 1er Dhou al-Qi'da 1448 (8 avril 2027) jusqu'à la fin de la saison du Hajj, le 15 Dhou al-Hijja (21 mai 2027).</p>
-    <p class="source">Source : <a href="https://www.visitsaudi.com/en/plan-your-trip/visa-regulations" target="_blank" rel="noopener noreferrer">règles des visas</a> sur Visit Saudi (en anglais), page mise à jour le 28 juin 2026, lue le 5 décembre 2026. Les <a href="https://visa.visitsaudi.com/Home/TermsConditions" target="_blank" rel="noopener noreferrer">conditions de l'e-visa</a> affichent encore la clause avec les dates de 2025.</p>
-    <h3>Les vacances scolaires 2026-2027</h3>
-    <div class="defile">
+    
+    
+    
+    
+    
+    
+    
+    
+  <dl class="reperes"><div><dt>Dernier jour pour obtenir un visa Omra</dt><dd>9 mars 2027</dd></div><div><dt>Dernier jour pour entrer en Arabie saoudite avec un visa Omra</dt><dd>23 mars 2027</dd></div><div><dt>Dernier jour pour repartir avec un visa Omra</dt><dd>7 avril 2027</dd></div></dl><p class="ramadan"><b>Ramadan 2027 (dates prévues)</b> : Début le 7 ou le 8 février, Aïd el-Fitr le 9 ou le 10 mars, selon l'observation du croissant.</p><p class="alerte">Avec l'e-visa touristique, l'entrée et le séjour à La Mecque sont interdits du 1er Dhou al-Qi'da 1448 (8 avril 2027) jusqu'à la fin de la saison du Hajj, le 15 Dhou al-Hijja (21 mai 2027).</p><details class="pli"><summary><span><b>Les vacances scolaires 2026-2027</b></span></summary><div class="pli-corps"><div class="defile">
       <table>
         <thead><tr><th scope="col">Pays ou zone</th><th scope="col">Hiver</th><th scope="col">Printemps</th></tr></thead>
         <tbody>
@@ -201,27 +162,27 @@
           <tr><th scope="row">Belgique, Flandre</th><td>8 – 14 février 2027</td><td>29 mars – 11 avril 2027</td></tr>
         </tbody>
       </table>
-    </div>
-    <p>Les vacances d'hiver tombent pendant le Ramadan : les prix montent. Les vacances de printemps tombent après la fin de la saison du visa Omra.</p>
-    <p class="source">Sources : <a href="https://www.onisep.fr/vacances-scolaires-calendrier-2026-2027" target="_blank" rel="noopener noreferrer">Onisep</a> pour la France (en France, les dates vont du dernier jour de classe à la reprise) ; <a href="https://www.enseignement.be/calendrier-scolaire" target="_blank" rel="noopener noreferrer">enseignement.be</a> et <a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties" target="_blank" rel="noopener noreferrer">vlaanderen.be</a> pour la Belgique ; lus le 4 décembre 2026.</p>
-  </section>
-
-  <section class="carte" id="visa">
-    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 10h6m-3-3c-1.4 1.6-1.4 4.4 0 6M9 17h6"/></svg><span>2. Le visa</span></h2>
-    <p>Deux chemins existent. Choisissez-le avant de réserver le reste.</p>
-    <p>Vous hésitez ? <a href="quel-visa">Trouvez votre démarche en quelques questions</a>.</p>
-    <div class="chemins">
+    </div><p>Les vacances d'hiver tombent pendant le Ramadan : les prix montent. Les vacances de printemps tombent après la fin de la saison du visa Omra.</p><p class="source">Sources : <a href="https://www.onisep.fr/vacances-scolaires-calendrier-2026-2027" target="_blank" rel="noopener noreferrer">Onisep</a> pour la France (en France, les dates vont du dernier jour de classe à la reprise) ; <a href="https://www.enseignement.be/calendrier-scolaire" target="_blank" rel="noopener noreferrer">enseignement.be</a> et <a href="https://www.vlaanderen.be/onderwijs-en-vorming/wat-mag-en-moet-op-school/schoolvakanties-vrije-dagen-en-afwezigheden/schoolvakanties" target="_blank" rel="noopener noreferrer">vlaanderen.be</a> pour la Belgique ; lus le 4 décembre 2026.</p></div></details><details class="pli discret"><summary><span><b>Sources et dates de lecture</b></span></summary><div class="pli-corps"><p class="source">Source : <a href="https://www.spa.gov.sa/en/N2587540" target="_blank" rel="noopener noreferrer">calendrier de la saison 1448 du ministère du Hajj et de la Omra</a>, publié par l'agence de presse saoudienne le 17 mai 2026, lu le 4 décembre 2026. Les dates du Ramadan sont des prévisions de calendriers astronomiques.</p><p class="source">Source : <a href="https://www.visitsaudi.com/en/plan-your-trip/visa-regulations" target="_blank" rel="noopener noreferrer">règles des visas</a> sur Visit Saudi (en anglais), page mise à jour le 28 juin 2026, lue le 5 décembre 2026. Les <a href="https://visa.visitsaudi.com/Home/TermsConditions" target="_blank" rel="noopener noreferrer">conditions de l'e-visa</a> affichent encore la clause avec les dates de 2025.</p></div></details></section><section class="etape" id="visa"><span class="etape-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M9 17h6"></path></svg></span>
+    <h2 class="">Le visa</h2>
+    <p>Deux chemins existent. Choisissez-le avant de réserver le reste.</p><p class="visa-aide"><span>Quelques questions sur votre passeport, et vous savez quelle démarche vérifier.</span><a href="quel-visa" class="jaune">Trouver mon visa</a></p>
+    
+    
+    
+    
+    
+    
+  <div class="chemins">
       <article class="chemin">
         <h3>L'e-visa touristique</h3>
         <ul>
           <li>Il permet la Omra, mais pas le Hajj.</li>
           <li>Valable un an, à entrées multiples, pour 90 jours de séjour au plus.</li>
           <li>Aucun forfait imposé : vous choisissez votre vol et votre hôtel.</li>
-          <li>Demande sur le site officiel <a href="https://visa.visitsaudi.com/" target="_blank" rel="noopener noreferrer">Visit Saudi</a>. Le prix s'affiche au moment du paiement.</li>
-          <li>Ouvert aux passeports de la liste officielle, dont la France et la Belgique. Les passeports marocain, algérien et tunisien n'y figurent pas : Visit Saudi renvoie alors vers l'ambassade saoudienne.</li>
-          <li><b>Passeport hors liste, mais visa Schengen, américain ou britannique ?</b> Un nouveau règlement saoudien s'applique depuis le 25 décembre 2026. Il ouvre le visa touristique, en ligne ou à l'arrivée, aux titulaires d'un visa de visite en cours de validité de l'un de ces pays, et à leurs proches du premier degré qui les accompagnent. Il ne dit pas que ce visa doit avoir déjà servi, alors qu'une annonce officielle de 2023 le demandait. La plateforme officielle <a href="https://ksavisa.sa/visa/tourism/details" target="_blank" rel="noopener noreferrer">KSA Visa</a> cite elle aussi ces visas, sans cette condition (lu le 31 décembre 2026). Vérifiez votre cas avant de payer. L'accord reste à la décision des autorités saoudiennes. En cas de refus, seuls les 80 $ du visa sont remboursables : les frais de service (2 × 10,50 $) et l’assurance ne le sont pas (KSA Visa, lu le 16 décembre 2026).</li>
-          <li><b>Titre de séjour ?</b> Le même règlement cite les titulaires d'un titre de séjour « ou équivalent » de l'Union européenne, de l'espace Schengen, des États-Unis ou du Royaume-Uni, et leurs proches du premier degré qui les accompagnent. Pour un pays du Golfe, le titre doit rester valable au moins trois mois. Il ne parle pas de résidence permanente, alors que la plateforme KSA Visa cite toujours les « résidents permanents ». Aucun des deux ne précise quelles cartes ou quels récépissés comptent : faites-le confirmer avant de réserver.</li>
-          <li><b>Aucun de ces documents ?</b> Pour un passeport hors liste, le visa touristique se demande auprès d'une représentation saoudienne ou sur la plateforme du ministère saoudien des Affaires étrangères. Le règlement demande alors un billet retour, une réservation de logement, une attestation de travail et un justificatif de ressources.</li>
+          
+          
+          
+          
+          
         </ul>
       </article>
       <article class="chemin">
@@ -230,26 +191,33 @@
           <li>Valable un an, à entrées multiples, pour 90 jours de séjour au total.</li>
           <li>Pour chaque visite, un forfait de services acheté sur Nusuk auprès d'un prestataire agréé, et un permis de Omra obtenu dans l'application Nusuk avant l'arrivée.</li>
           <li>Il ne fonctionne pas pendant la saison du Hajj, du 1er Dhou al-Qi'da au 13 Dhou al-Hijja.</li>
-          <li>Plateforme officielle : <a href="https://umrah.nusuk.sa/" target="_blank" rel="noopener noreferrer">Nusuk Umrah</a>.</li>
-          <li><b>Pour faire la demande</b> : page officielle <a href="https://www.nusuk.sa/fr/umrah-visa/" target="_blank" rel="noopener noreferrer">Demander un visa d'Omra</a> de Nusuk. Indiquez votre nationalité et votre pays de résidence : elle affiche les moyens de réserver le forfait de services et de demander le visa.</li>
-          <li><b>Départ du Maghreb, sans visa ni titre de séjour de ces pays ?</b> Vous pouvez choisir vous-même vos vols et vos dates, mais le visa Omra passe toujours par un prestataire agréé, avec un forfait de services. Si vous avez la nationalité du Maroc, de l'Algérie, de la Tunisie, de la Libye ou de la Mauritanie et que vous vivez dans ce pays, la <a href="https://www.nusuk.sa/fr/umrah-visa/" target="_blank" rel="noopener noreferrer">page officielle de Nusuk</a> indique la voie d'une plateforme de voyage en ligne approuvée. La demande directe dans l'application est annoncée « bientôt », et aucun agent n'est encore inscrit pour ces cinq pays (lu le 31 décembre 2026). La réponse est la même pour le Sénégal et le Mali ; pour un autre pays, choisissez le vôtre sur cette page. Si une agence vous propose le visa seul, demandez-lui par écrit quel prestataire agréé s'en occupe. Tant que le visa n'est pas confirmé, n'achetez ni vol ni hôtel non remboursable.</li>
+          
+          
+          
         </ul>
       </article>
-    </div>
-    <h3>Dans les deux cas</h3>
-    <ul>
+    </div><details class="pli"><summary><span><b>E-visa touristique : pour quels passeports, et où le demander</b></span></summary><div class="pli-corps"><ul><li>Demande sur le site officiel <a href="https://visa.visitsaudi.com/" target="_blank" rel="noopener noreferrer">Visit Saudi</a>. Le prix s'affiche au moment du paiement.</li><li>Ouvert aux passeports de la liste officielle, dont la France et la Belgique. Les passeports marocain, algérien et tunisien n'y figurent pas : Visit Saudi renvoie alors vers l'ambassade saoudienne.</li><li><b>Passeport hors liste, mais visa Schengen, américain ou britannique ?</b> Un nouveau règlement saoudien s'applique depuis le 25 décembre 2026. Il ouvre le visa touristique, en ligne ou à l'arrivée, aux titulaires d'un visa de visite en cours de validité de l'un de ces pays, et à leurs proches du premier degré qui les accompagnent. Il ne dit pas que ce visa doit avoir déjà servi, alors qu'une annonce officielle de 2023 le demandait. La plateforme officielle <a href="https://ksavisa.sa/visa/tourism/details" target="_blank" rel="noopener noreferrer">KSA Visa</a> cite elle aussi ces visas, sans cette condition (lu le 31 décembre 2026). Vérifiez votre cas avant de payer. L'accord reste à la décision des autorités saoudiennes. En cas de refus, seuls les 80 $ du visa sont remboursables : les frais de service (2 × 10,50 $) et l’assurance ne le sont pas (KSA Visa, lu le 16 décembre 2026).</li><li><b>Titre de séjour ?</b> Le même règlement cite les titulaires d'un titre de séjour « ou équivalent » de l'Union européenne, de l'espace Schengen, des États-Unis ou du Royaume-Uni, et leurs proches du premier degré qui les accompagnent. Pour un pays du Golfe, le titre doit rester valable au moins trois mois. Il ne parle pas de résidence permanente, alors que la plateforme KSA Visa cite toujours les « résidents permanents ». Aucun des deux ne précise quelles cartes ou quels récépissés comptent : faites-le confirmer avant de réserver.</li><li><b>Aucun de ces documents ?</b> Pour un passeport hors liste, le visa touristique se demande auprès d'une représentation saoudienne ou sur la plateforme du ministère saoudien des Affaires étrangères. Le règlement demande alors un billet retour, une réservation de logement, une attestation de travail et un justificatif de ressources.</li></ul></div></details><details class="pli"><summary><span><b>Visa Omra : où le demander, et cas du Maghreb</b></span></summary><div class="pli-corps"><ul><li>Plateforme officielle : <a href="https://umrah.nusuk.sa/" target="_blank" rel="noopener noreferrer">Nusuk Umrah</a>.</li><li><b>Pour faire la demande</b> : page officielle <a href="https://www.nusuk.sa/fr/umrah-visa/" target="_blank" rel="noopener noreferrer">Demander un visa d'Omra</a> de Nusuk. Indiquez votre nationalité et votre pays de résidence : elle affiche les moyens de réserver le forfait de services et de demander le visa.</li><li><b>Départ du Maghreb, sans visa ni titre de séjour de ces pays ?</b> Vous pouvez choisir vous-même vos vols et vos dates, mais le visa Omra passe toujours par un prestataire agréé, avec un forfait de services. Si vous avez la nationalité du Maroc, de l'Algérie, de la Tunisie, de la Libye ou de la Mauritanie et que vous vivez dans ce pays, la <a href="https://www.nusuk.sa/fr/umrah-visa/" target="_blank" rel="noopener noreferrer">page officielle de Nusuk</a> indique la voie d'une plateforme de voyage en ligne approuvée. La demande directe dans l'application est annoncée « bientôt », et aucun agent n'est encore inscrit pour ces cinq pays (lu le 31 décembre 2026). La réponse est la même pour le Sénégal et le Mali ; pour un autre pays, choisissez le vôtre sur cette page. Si une agence vous propose le visa seul, demandez-lui par écrit quel prestataire agréé s'en occupe. Tant que le visa n'est pas confirmé, n'achetez ni vol ni hôtel non remboursable.</li></ul></div></details><details class="pli"><summary><span><b>Passeport, assurance et permis Nusuk</b></span></summary><div class="pli-corps"><ul>
       <li><b>Passeport</b> : Visit Saudi demande au moins 6 mois de validité à l'entrée ; France Diplomatie conseille 6 mois après la fin du séjour.</li>
       <li><b>Assurance</b> : selon le SPF Affaires étrangères belge, elle est comprise dans le prix du visa.</li>
       <li><b>Nusuk</b> : le ministère du Hajj et de la Omra indique que tous les types de visas permettent la Omra, avec un permis dans l'application Nusuk.</li>
-    </ul>
-    <p class="source">Sources lues le 4 décembre 2026 : <a href="https://visa.visitsaudi.com/" target="_blank" rel="noopener noreferrer">Visit Saudi</a> et ses <a href="https://visa.visitsaudi.com/Home/TermsConditions" target="_blank" rel="noopener noreferrer">conditions</a> ; agence de presse saoudienne, <a href="https://www.spa.gov.sa/en/w2637600" target="_blank" rel="noopener noreferrer">visa Omra d'un an</a> (20 juillet 2026) et <a href="https://www.spa.gov.sa/en/N2414747" target="_blank" rel="noopener noreferrer">Omra avec tous les visas</a> (5 octobre 2025) ; <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/arabie-saoudite/conseils-aux-voyageurs-entree-sejour" target="_blank" rel="noopener noreferrer">France Diplomatie</a> (mise à jour du 10 novembre 2026) ; <a href="https://diplomatie.belgium.be/fr/pays/arabie-saoudite/voyager-en-arabie-saoudite-conseils-aux-voyageurs/informations-pratiques-pour-larabie-saoudite" target="_blank" rel="noopener noreferrer">SPF Affaires étrangères</a> (mise à jour du 9 octobre 2026). Page Nusuk « Demander un visa d'Omra » lue le 14 décembre 2026.</p>
-    <p class="source">Visa ou titre de séjour d'un autre pays : <a href="https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002689" target="_blank" rel="noopener noreferrer">règlement du visa touristique</a>, journal officiel saoudien Umm al-Qura (en arabe, 25 décembre 2026, articles 4 à 6), lu le 31 décembre 2026 ; <a href="https://ksavisa.sa/visa/tourism/details" target="_blank" rel="noopener noreferrer">KSA Visa</a>, lu les 16 et 31 décembre 2026 ; agence de presse saoudienne, <a href="https://www.spa.gov.sa/en/8413de62f6m" target="_blank" rel="noopener noreferrer">annonce du 12 juin 2023</a>.</p>
-  </section>
-
-  <section class="carte" id="vol">
-    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg><span>3. Le vol</span></h2>
+    </ul></div></details><details class="pli discret"><summary><span><b>Sources et dates de lecture</b></span></summary><div class="pli-corps"><p class="source">Sources lues le 4 décembre 2026 : <a href="https://visa.visitsaudi.com/" target="_blank" rel="noopener noreferrer">Visit Saudi</a> et ses <a href="https://visa.visitsaudi.com/Home/TermsConditions" target="_blank" rel="noopener noreferrer">conditions</a> ; agence de presse saoudienne, <a href="https://www.spa.gov.sa/en/w2637600" target="_blank" rel="noopener noreferrer">visa Omra d'un an</a> (20 juillet 2026) et <a href="https://www.spa.gov.sa/en/N2414747" target="_blank" rel="noopener noreferrer">Omra avec tous les visas</a> (5 octobre 2025) ; <a href="https://www.diplomatie.gouv.fr/fr/information-par-pays/arabie-saoudite/conseils-aux-voyageurs-entree-sejour" target="_blank" rel="noopener noreferrer">France Diplomatie</a> (mise à jour du 10 novembre 2026) ; <a href="https://diplomatie.belgium.be/fr/pays/arabie-saoudite/voyager-en-arabie-saoudite-conseils-aux-voyageurs/informations-pratiques-pour-larabie-saoudite" target="_blank" rel="noopener noreferrer">SPF Affaires étrangères</a> (mise à jour du 9 octobre 2026). Page Nusuk « Demander un visa d'Omra » lue le 14 décembre 2026.</p><p class="source">Visa ou titre de séjour d'un autre pays : <a href="https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002689" target="_blank" rel="noopener noreferrer">règlement du visa touristique</a>, journal officiel saoudien Umm al-Qura (en arabe, 25 décembre 2026, articles 4 à 6), lu le 31 décembre 2026 ; <a href="https://ksavisa.sa/visa/tourism/details" target="_blank" rel="noopener noreferrer">KSA Visa</a>, lu les 16 et 31 décembre 2026 ; agence de presse saoudienne, <a href="https://www.spa.gov.sa/en/8413de62f6m" target="_blank" rel="noopener noreferrer">annonce du 12 juin 2023</a>.</p></div></details></section><section class="etape" id="vol"><span class="etape-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"></path></svg></span>
+    <h2 class="">Le vol</h2>
     <p>On peut atterrir à Djeddah (JED) ou à Médine (MED). Arriver par l'une et repartir par l'autre évite un trajet entre les deux villes à la fin du séjour.</p>
-    <form class="omra-vol" action="./" method="get">
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  
+  <form class="omra-vol" action="./" method="get">
       <input type="hidden" name="lang" value="fr"><input type="hidden" name="vers" value="JED">
       <label class="omra-depart"><span>Ville de départ</span>
         <select name="de">
@@ -259,54 +227,20 @@
         </select>
       </label>
       <label class="omra-retour"><input type="checkbox" name="retour" value="MED"> <span>Repartir de Médine (aller vers Djeddah, retour depuis Médine)</span></label>
-      <button type="submit">Préparer ma recherche</button>
-    </form>
-    <p class="source">La recherche s'ouvre avec les villes déjà remplies : il reste à choisir les dates. Votre ville n'est pas dans la liste ? Saisissez-la directement dans la recherche.</p>
-    <h3>Les vols directs vers Djeddah et Médine</h3>
-    <p>Touchez un aéroport sur la carte, ou lisez la liste : compagnies, source et bouton vers les prix.</p>
-    <figure class="figure-vols">
-      <svg class="carte-vols" viewBox="0 6 900 614" role="img" aria-labelledby="titreCarteVols"><title id="titreCarteVols">Carte schématique des vols directs vers Djeddah et Médine</title><text class="zone" x="124.0" y="55.5">Europe</text><text class="zone" x="217.0" y="407.0">Afrique du Nord</text><text class="zone" x="751.8" y="617.9">Mer Rouge</text><path class="ligne jed" d="M222.4 76.6 Q507.8 51.6 793.1 582.0"/><path class="ligne med" d="M222.4 76.6 Q511.2 51.6 800.0 527.8"/><path class="ligne jed" d="M253.4 39.8 Q523.2 14.8 793.1 582.0"/><path class="ligne med" d="M253.4 39.8 Q526.7 14.8 800.0 527.8"/><path class="ligne jed" d="M261.2 133.9 Q527.1 108.9 793.1 582.0"/><path class="ligne med" d="M261.2 133.9 Q530.6 108.9 800.0 527.8"/><path class="ligne jed" d="M269.2 179.5 Q531.1 154.5 793.1 582.0"/><path class="ligne med" d="M269.2 179.5 Q534.6 154.5 800.0 527.8"/><path class="ligne jed" d="M68.4 359.5 Q430.8 334.5 793.1 582.0"/><path class="ligne med" d="M68.4 359.5 Q434.2 334.5 800.0 527.8"/><path class="ligne jed" d="M176.2 320.0 Q484.6 295.0 793.1 582.0"/><path class="ligne med" d="M176.2 320.0 Q488.1 295.0 800.0 527.8"/><path class="ligne jed" d="M233.4 300.6 Q513.2 275.6 793.1 582.0"/><path class="ligne med" d="M233.4 300.6 Q516.7 275.6 800.0 527.8"/><path class="ligne jed" d="M343.8 299.7 Q568.5 274.7 793.1 582.0"/><path class="ligne med" d="M343.8 299.7 Q571.9 274.7 800.0 527.8"/><circle class="arrivee" cx="793.1" cy="582.0" r="9"/><text class="nom arrivee-nom" x="779.1" y="587.0" text-anchor="end">Djeddah</text><circle class="arrivee" cx="800.0" cy="527.8" r="9"/><text class="nom arrivee-nom" x="786.0" y="532.8" text-anchor="end">Médine</text><a href="#d-par" class="point"><circle cx="222.4" cy="76.6" r="11"/><text class="nom" x="210.4" y="66.6" text-anchor="end">Paris</text></a><a href="#d-bru" class="point"><circle cx="253.4" cy="39.8" r="11"/><text class="nom" x="265.4" y="33.8" text-anchor="start">Bruxelles</text></a><a href="#d-lys" class="point"><circle cx="261.2" cy="133.9" r="11"/><text class="nom" x="249.2" y="137.9" text-anchor="end">Lyon</text></a><a href="#d-mrs" class="point"><circle cx="269.2" cy="179.5" r="11"/><text class="nom" x="257.2" y="193.5" text-anchor="end">Marseille</text></a><a href="#d-cmn" class="point"><circle cx="68.4" cy="359.5" r="11"/><text class="nom" x="68.4" y="385.5" text-anchor="middle">Casablanca</text></a><a href="#d-orn" class="point"><circle cx="176.2" cy="320.0" r="11"/><text class="nom" x="164.2" y="342.0" text-anchor="end">Oran</text></a><a href="#d-alg" class="point"><circle cx="233.4" cy="300.6" r="11"/><text class="nom" x="239.4" y="326.6" text-anchor="middle">Alger</text></a><a href="#d-tun" class="point"><circle cx="343.8" cy="299.7" r="11"/><text class="nom" x="355.8" y="319.7" text-anchor="start">Tunis</text></a></svg>
+      <button type="submit" class="jaune">Préparer ma recherche</button>
+    </form><p class="source">La recherche s'ouvre avec les villes déjà remplies : il reste à choisir les dates. Votre ville n'est pas dans la liste ? Saisissez-la directement dans la recherche.</p><h3>Les vols directs vers Djeddah et Médine</h3><p>Touchez votre ville : compagnies, sources et prix vers Djeddah et Médine.</p><div class="villes au-choix"><details class="pli ville" id="d-par" name="ville"><summary><span><b>Paris</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia (depuis Charles-de-Gaulle) <a class="src" href="https://www.saudia.com/en/flight-deals-from-paris-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>Transavia (depuis Orly) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/djeddah" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=PAR&amp;vers=JED" aria-label="Voir les prix Paris – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia (depuis Orly) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/medine" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=PAR&amp;vers=MED" aria-label="Voir les prix Paris – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-lys" name="ville"><summary><span><b>Lyon</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia (vente prévue à partir de janvier 2027, sous réserve de la situation régionale) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/djeddah" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=LYS&amp;vers=JED" aria-label="Voir les prix Lyon – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia (vente prévue à partir de janvier 2027, sous réserve de la situation régionale) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/medine" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=LYS&amp;vers=MED" aria-label="Voir les prix Lyon – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-mrs" name="ville"><summary><span><b>Marseille</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/djeddah" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li><li>flynas <a class="src" href="https://www.flynas.com/en/media-center/news-updates/jeddah-and-marseille" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=MRS&amp;vers=JED" aria-label="Voir les prix Marseille – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/medine" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=MRS&amp;vers=MED" aria-label="Voir les prix Marseille – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-bru" name="ville"><summary><span><b>Bruxelles</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>flynas <a class="src" href="https://www.flynas.com/en-eu/media-center/news-updates/brussels-and-jeddah" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=BRU&amp;vers=JED" aria-label="Voir les prix Bruxelles – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>flynas <a class="src" href="https://www.flynas.com/en/media-center/news-updates/flynas-launches-direct-flights-between-madinah-and-brussels-from-october-5-1" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=BRU&amp;vers=MED" aria-label="Voir les prix Bruxelles – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-cmn" name="ville"><summary><span><b>Casablanca</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-casablanca-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>flynas <a class="src" href="https://www.flynas.com/en/media-center/news-updates/jeddah-to-casablanca" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li><li>Royal Air Maroc <a class="src" href="https://www.flightsfrom.com/CMN-JED" target="_blank" rel="noopener noreferrer">vol AT 248 dans les relevés d'horaires (le site de la compagnie ne précise pas si le vol est direct)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=CMN&amp;vers=JED" aria-label="Voir les prix Casablanca – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Royal Air Maroc <a class="src" href="https://www.skyscanner.fr/transport/vols/cmn/med/" target="_blank" rel="noopener noreferrer">vols sans escale vus sur Skyscanner le 4 décembre 2026</a></li></ul><a class="prix" href="./?lang=fr&amp;de=CMN&amp;vers=MED" aria-label="Voir les prix Casablanca – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-orn" name="ville"><summary><span><b>Oran</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-oran-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ORN&amp;vers=JED" aria-label="Voir les prix Oran – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 6 décembre 2026</p><ul><li>Saudia <a class="src" href="https://observalgerie.com/2026/07/14/voyage/aeroport-doran-saudia-lance-son-premier-vol-direct/" target="_blank" rel="noopener noreferrer">ligne ouverte en juillet 2026 (Observ'Algérie)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ORN&amp;vers=MED" aria-label="Voir les prix Oran – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-alg" name="ville"><summary><span><b>Alger</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-algiers-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>flynas <a class="src" href="https://www.flynas.com/en-eu/media-center/news-updates/892-algeria-new-route" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ALG&amp;vers=JED" aria-label="Voir les prix Alger – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.skyscanner.fr/transport/vols/alga/med/" target="_blank" rel="noopener noreferrer">vols sans escale vus sur Skyscanner le 4 décembre 2026</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ALG&amp;vers=MED" aria-label="Voir les prix Alger – Médine">Voir les prix</a></div></div></details><details class="pli ville" id="d-tun" name="ville"><summary><span><b>Tunis</b></span></summary><div class="pli-corps"><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-tunis-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>Nouvelair <a class="src" href="https://corporate.nouvelair.com/fr/media-space-articles-presse/tunis-jeddah-avec-nouvelair" target="_blank" rel="noopener noreferrer">communiqué de Nouvelair (15 juillet 2025)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=TUN&amp;vers=JED" aria-label="Voir les prix Tunis – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Tunisair <a class="src" href="https://www.tunisair.com/fr/vols-en-cours" target="_blank" rel="noopener noreferrer">vols aller TU 713 et TU 1713 sur la page « vols en cours » de tunisair.com (relevée le 6 décembre 2026)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=TUN&amp;vers=MED" aria-label="Voir les prix Tunis – Médine">Voir les prix</a></div></div></details></div><details class="pli"><summary><span><b>Voir les vols directs sur une carte</b></span></summary><div class="pli-corps"><p>Touchez un aéroport sur la carte, ou lisez la liste : compagnies, source et bouton vers les prix.</p><figure class="figure-vols">
+      <svg class="carte-vols" viewBox="0 6 900 614" role="img" aria-labelledby="titreCarteVols"><title id="titreCarteVols">Carte schématique des vols directs vers Djeddah et Médine</title><text class="zone" x="124.0" y="55.5">Europe</text><text class="zone" x="217.0" y="407.0">Afrique du Nord</text><text class="zone" x="751.8" y="617.9">Mer Rouge</text><path class="ligne jed" d="M222.4 76.6 Q507.8 51.6 793.1 582.0"></path><path class="ligne med" d="M222.4 76.6 Q511.2 51.6 800.0 527.8"></path><path class="ligne jed" d="M253.4 39.8 Q523.2 14.8 793.1 582.0"></path><path class="ligne med" d="M253.4 39.8 Q526.7 14.8 800.0 527.8"></path><path class="ligne jed" d="M261.2 133.9 Q527.1 108.9 793.1 582.0"></path><path class="ligne med" d="M261.2 133.9 Q530.6 108.9 800.0 527.8"></path><path class="ligne jed" d="M269.2 179.5 Q531.1 154.5 793.1 582.0"></path><path class="ligne med" d="M269.2 179.5 Q534.6 154.5 800.0 527.8"></path><path class="ligne jed" d="M68.4 359.5 Q430.8 334.5 793.1 582.0"></path><path class="ligne med" d="M68.4 359.5 Q434.2 334.5 800.0 527.8"></path><path class="ligne jed" d="M176.2 320.0 Q484.6 295.0 793.1 582.0"></path><path class="ligne med" d="M176.2 320.0 Q488.1 295.0 800.0 527.8"></path><path class="ligne jed" d="M233.4 300.6 Q513.2 275.6 793.1 582.0"></path><path class="ligne med" d="M233.4 300.6 Q516.7 275.6 800.0 527.8"></path><path class="ligne jed" d="M343.8 299.7 Q568.5 274.7 793.1 582.0"></path><path class="ligne med" d="M343.8 299.7 Q571.9 274.7 800.0 527.8"></path><circle class="arrivee" cx="793.1" cy="582.0" r="9"></circle><text class="nom arrivee-nom" x="779.1" y="587.0" text-anchor="end">Djeddah</text><circle class="arrivee" cx="800.0" cy="527.8" r="9"></circle><text class="nom arrivee-nom" x="786.0" y="532.8" text-anchor="end">Médine</text><a href="#d-par" class="point"><circle cx="222.4" cy="76.6" r="11"></circle><text class="nom" x="210.4" y="66.6" text-anchor="end">Paris</text></a><a href="#d-bru" class="point"><circle cx="253.4" cy="39.8" r="11"></circle><text class="nom" x="265.4" y="33.8" text-anchor="start">Bruxelles</text></a><a href="#d-lys" class="point"><circle cx="261.2" cy="133.9" r="11"></circle><text class="nom" x="249.2" y="137.9" text-anchor="end">Lyon</text></a><a href="#d-mrs" class="point"><circle cx="269.2" cy="179.5" r="11"></circle><text class="nom" x="257.2" y="193.5" text-anchor="end">Marseille</text></a><a href="#d-cmn" class="point"><circle cx="68.4" cy="359.5" r="11"></circle><text class="nom" x="68.4" y="385.5" text-anchor="middle">Casablanca</text></a><a href="#d-orn" class="point"><circle cx="176.2" cy="320.0" r="11"></circle><text class="nom" x="164.2" y="342.0" text-anchor="end">Oran</text></a><a href="#d-alg" class="point"><circle cx="233.4" cy="300.6" r="11"></circle><text class="nom" x="239.4" y="326.6" text-anchor="middle">Alger</text></a><a href="#d-tun" class="point"><circle cx="343.8" cy="299.7" r="11"></circle><text class="nom" x="355.8" y="319.7" text-anchor="start">Tunis</text></a></svg>
       <figcaption><p class="legende-vols"><span class="cle-jed">Vers Djeddah</span> <span class="cle-med">Vers Médine (pointillés)</span> <span class="schema">Schéma : positions approximatives, sans frontières.</span></p></figcaption>
-    </figure>
-    <nav class="villes-carte" aria-label="Choisir une ville de départ"><a href="#d-par">Paris</a><a href="#d-bru">Bruxelles</a><a href="#d-lys">Lyon</a><a href="#d-mrs">Marseille</a><a href="#d-cmn">Casablanca</a><a href="#d-orn">Oran</a><a href="#d-alg">Alger</a><a href="#d-tun">Tunis</a></nav>
-    <h4>France</h4>
-    <ul class="liste-vols">
-      <li id="d-par"><h5>Paris</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia (depuis Charles-de-Gaulle) <a class="src" href="https://www.saudia.com/en/flight-deals-from-paris-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>Transavia (depuis Orly) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/djeddah" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=PAR&amp;vers=JED" aria-label="Voir les prix Paris – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia (depuis Orly) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/medine" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=PAR&amp;vers=MED" aria-label="Voir les prix Paris – Médine">Voir les prix</a></div></li>
-      <li id="d-lys"><h5>Lyon</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia (vente prévue à partir de janvier 2027, sous réserve de la situation régionale) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/djeddah" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=LYS&amp;vers=JED" aria-label="Voir les prix Lyon – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia (vente prévue à partir de janvier 2027, sous réserve de la situation régionale) <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/medine" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=LYS&amp;vers=MED" aria-label="Voir les prix Lyon – Médine">Voir les prix</a></div></li>
-      <li id="d-mrs"><h5>Marseille</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/djeddah" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li><li>flynas <a class="src" href="https://www.flynas.com/en/media-center/news-updates/jeddah-and-marseille" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=MRS&amp;vers=JED" aria-label="Voir les prix Marseille – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Transavia <a class="src" href="https://www.transavia.com/destinations/fr-fr/arabie-saoudite/medine" target="_blank" rel="noopener noreferrer">page Arabie saoudite de transavia.com</a></li></ul><a class="prix" href="./?lang=fr&amp;de=MRS&amp;vers=MED" aria-label="Voir les prix Marseille – Médine">Voir les prix</a></div></li>
-    </ul>
-    <h4>Belgique</h4>
-    <ul class="liste-vols">
-      <li id="d-bru"><h5>Bruxelles</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>flynas <a class="src" href="https://www.flynas.com/en-eu/media-center/news-updates/brussels-and-jeddah" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=BRU&amp;vers=JED" aria-label="Voir les prix Bruxelles – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>flynas <a class="src" href="https://www.flynas.com/en/media-center/news-updates/flynas-launches-direct-flights-between-madinah-and-brussels-from-october-5-1" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=BRU&amp;vers=MED" aria-label="Voir les prix Bruxelles – Médine">Voir les prix</a></div></li>
-    </ul>
-    <h4>Maghreb</h4>
-    <ul class="liste-vols">
-      <li id="d-cmn"><h5>Casablanca</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-casablanca-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>flynas <a class="src" href="https://www.flynas.com/en/media-center/news-updates/jeddah-to-casablanca" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li><li>Royal Air Maroc <a class="src" href="https://www.flightsfrom.com/CMN-JED" target="_blank" rel="noopener noreferrer">vol AT 248 dans les relevés d'horaires (le site de la compagnie ne précise pas si le vol est direct)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=CMN&amp;vers=JED" aria-label="Voir les prix Casablanca – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Royal Air Maroc <a class="src" href="https://www.skyscanner.fr/transport/vols/cmn/med/" target="_blank" rel="noopener noreferrer">vols sans escale vus sur Skyscanner le 4 décembre 2026</a></li></ul><a class="prix" href="./?lang=fr&amp;de=CMN&amp;vers=MED" aria-label="Voir les prix Casablanca – Médine">Voir les prix</a></div></li>
-      <li id="d-orn"><h5>Oran</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-oran-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ORN&amp;vers=JED" aria-label="Voir les prix Oran – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 6 décembre 2026</p><ul><li>Saudia <a class="src" href="https://observalgerie.com/2026/07/14/voyage/aeroport-doran-saudia-lance-son-premier-vol-direct/" target="_blank" rel="noopener noreferrer">ligne ouverte en juillet 2026 (Observ'Algérie)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ORN&amp;vers=MED" aria-label="Voir les prix Oran – Médine">Voir les prix</a></div></li>
-      <li id="d-alg"><h5>Alger</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-algiers-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>flynas <a class="src" href="https://www.flynas.com/en-eu/media-center/news-updates/892-algeria-new-route" target="_blank" rel="noopener noreferrer">communiqué de flynas</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ALG&amp;vers=JED" aria-label="Voir les prix Alger – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.skyscanner.fr/transport/vols/alga/med/" target="_blank" rel="noopener noreferrer">vols sans escale vus sur Skyscanner le 4 décembre 2026</a></li></ul><a class="prix" href="./?lang=fr&amp;de=ALG&amp;vers=MED" aria-label="Voir les prix Alger – Médine">Voir les prix</a></div></li>
-      <li id="d-tun"><h5>Tunis</h5><div class="dest"><b>Vers Djeddah</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Saudia <a class="src" href="https://www.saudia.com/en/flight-deals-from-tunis-to-jeddah" target="_blank" rel="noopener noreferrer">page du trajet sur saudia.com, durée de vol indiquée</a></li><li>Nouvelair <a class="src" href="https://corporate.nouvelair.com/fr/media-space-articles-presse/tunis-jeddah-avec-nouvelair" target="_blank" rel="noopener noreferrer">communiqué de Nouvelair (15 juillet 2025)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=TUN&amp;vers=JED" aria-label="Voir les prix Tunis – Djeddah">Voir les prix</a></div><div class="dest"><b>Vers Médine</b><p class="source">À confirmer à vos dates · source citée le 4 décembre 2026</p><ul><li>Tunisair <a class="src" href="https://www.tunisair.com/fr/vols-en-cours" target="_blank" rel="noopener noreferrer">vols aller TU 713 et TU 1713 sur la page « vols en cours » de tunisair.com (relevée le 6 décembre 2026)</a></li></ul><a class="prix" href="./?lang=fr&amp;de=TUN&amp;vers=MED" aria-label="Voir les prix Tunis – Médine">Voir les prix</a></div></li>
-    </ul>
-    <p class="source">Relevé les 4 et 6 décembre 2026 sur les sites des compagnies. Les vols changent avec les saisons : vérifiez à vos dates. Air Algérie ne relie Alger à Djeddah et à Médine qu'en été (une fois par semaine en 2026). D'autres compagnies vendent aussi ces trajets : regardez sur leur site si le vol est direct. Depuis Nice, Toulouse, Charleroi et la plupart des autres villes, il faut une escale. Détail des bagages au départ de Casablanca : <a href="vol-omra-casablanca-djeddah-medine">guide Omra Casablanca – Djeddah / Médine</a>.</p>
-  <p class="guides-ville">Guides par ville de départ, avec les bagages de chaque compagnie : <a href="vol-omra-paris-djeddah-medine">Paris</a>, <a href="vol-omra-bruxelles-djeddah-medine">Bruxelles</a>, <a href="vol-omra-lyon-djeddah-medine">Lyon</a>, <a href="vol-omra-marseille-djeddah-medine">Marseille</a>, <a href="vol-omra-casablanca-djeddah-medine">Casablanca</a>.</p>
-  </section>
-
-  <section class="carte" id="logement">
-    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6m18 12v-7M3 15h18M3 18h18M3 11h6v4m0-4h9a3 3 0 0 1 3 3v1M3 18v2m18-2v2"/></svg><span>4. Le logement</span></h2>
-    <p>Avec un visa Omra, l'hébergement fait partie du forfait acheté sur Nusuk. Avec l'e-visa touristique, vous choisissez votre hôtel. Avant de réserver, vérifiez :</p>
-    <ul>
-      <li>la distance <b>à pied</b> jusqu'à la Mosquée sacrée ou à la mosquée du Prophète, et la pente du trajet ;</li>
-      <li>le nombre d'ascenseurs, et l'attente aux heures de prière ;</li>
-      <li>une chambre familiale ou des lits d'enfant, si vous partez en famille ;</li>
-      <li>l'accès en fauteuil roulant, pour les personnes âgées ;</li>
-      <li>les repas sur place ou à proximité, et l'existence d'une navette.</li>
-    </ul>
-    <div class="choix-hotels">
-      <a class="choix-hotel" href="/hotels/"><span class="choix-titre">Par distance à pied</span><span>Liste et carte des hôtels de Médine et de La Mecque, classés par distance jusqu’à une porte de la mosquée, avec les étoiles.</span><span class="choix-action">Voir les hôtels près des mosquées</span></a>
-      <a class="choix-hotel" href="#hotels"><span class="choix-titre">Par dates et par prix</span><span>Choisissez la ville et vos dates, puis comparez les prix sur Expedia, Booking.com, Agoda ou Trip.com.</span><span class="choix-action">Remplir le formulaire</span></a>
-    </div>
-    <p>Les plus proches, à 5 minutes à pied ou moins : <a href="/hotels-proches-haram">les 26 hôtels, avec la porte d’arrivée</a>.</p>
-    <p class="aide-hotels" id="aideHotels">Formulaire pour adultes : ajoutez les enfants et leur âge sur le site choisi. Vérifiez la ville, les dates et le prix total avant de réserver.</p>
-    <form class="omra-hotel" id="hotels" aria-describedby="aideHotels">
+    </figure><nav class="villes-carte" aria-label="Choisir une ville de départ"><a href="#d-par">Paris</a><a href="#d-bru">Bruxelles</a><a href="#d-lys">Lyon</a><a href="#d-mrs">Marseille</a><a href="#d-cmn">Casablanca</a><a href="#d-orn">Oran</a><a href="#d-alg">Alger</a><a href="#d-tun">Tunis</a></nav></div></details><p class="guides-ville">Guides par ville de départ, avec les bagages de chaque compagnie : <a href="vol-omra-paris-djeddah-medine">Paris</a>, <a href="vol-omra-bruxelles-djeddah-medine">Bruxelles</a>, <a href="vol-omra-lyon-djeddah-medine">Lyon</a>, <a href="vol-omra-marseille-djeddah-medine">Marseille</a>, <a href="vol-omra-casablanca-djeddah-medine">Casablanca</a>.</p><details class="pli discret"><summary><span><b>Sources et dates de lecture</b></span></summary><div class="pli-corps"><p class="source">Relevé les 4 et 6 décembre 2026 sur les sites des compagnies. Les vols changent avec les saisons : vérifiez à vos dates. Air Algérie ne relie Alger à Djeddah et à Médine qu'en été (une fois par semaine en 2026). D'autres compagnies vendent aussi ces trajets : regardez sur leur site si le vol est direct. Depuis Nice, Toulouse, Charleroi et la plupart des autres villes, il faut une escale. Détail des bagages au départ de Casablanca : <a href="vol-omra-casablanca-djeddah-medine">guide Omra Casablanca – Djeddah / Médine</a>.</p></div></details></section><section class="etape" id="logement"><span class="etape-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"></path><circle cx="7" cy="11" r="2"></circle></svg></span>
+    <h2 class="">Le logement</h2>
+    <p>Avec un visa Omra, l'hébergement fait partie du forfait acheté sur Nusuk. Avec l'e-visa touristique, vous choisissez votre hôtel.</p>
+    
+    
+    
+    
+    
+    
+  <h3>Comparer les prix</h3><p class="aide-hotels" id="aideHotels">Formulaire pour adultes : ajoutez les enfants et leur âge sur le site choisi. Vérifiez la ville, les dates et le prix total avant de réserver.</p><form class="omra-hotel" id="hotels" aria-describedby="aideHotels">
       <p class="etat-hotels" id="etatHotels" role="status" aria-live="polite"></p>
       <label class="omra-depart"><span>Ville</span>
         <select name="ville"><option value="mecque">La Mecque</option><option value="medine">Médine</option></select>
@@ -315,7 +249,7 @@
       <label class="omra-depart"><span>Départ</span><input type="date" name="depart"></label>
       <label class="omra-depart petit"><span>Adultes</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
       <label class="omra-depart petit"><span>Chambres</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
-      <p class="alerte-dates" id="erreurHotels" role="alert" hidden>La date de départ doit venir après la date d'arrivée.</p>
+      <p class="alerte-dates" id="erreurHotels" role="alert" hidden="">La date de départ doit venir après la date d'arrivée.</p>
       <details class="prefs-hotel">
         <summary>Mes préférences (facultatif)</summary>
         <label><input type="checkbox" name="annulation"> <span>Annulation gratuite</span></label>
@@ -331,61 +265,74 @@
         <a data-site="trip" href="https://www.trip.com/hotels/" target="_blank" rel="noopener noreferrer">Trip.com</a>
       </div>
       <p class="carte-hotels"><a class="repere-hotels" data-site="carte" href="https://www.google.com/maps/search/?api=1&amp;query=hotels+near+Masjid+al-Haram%2C+Makkah" target="_blank" rel="noopener noreferrer">
-        <svg class="repere-hotels-dessin" viewBox="0 0 96 96" width="80" height="80" aria-hidden="true" focusable="false"><path d="m8 24 26-8 28 8 26-8v58l-26 8-28-8-26 8Z" fill="#fff" stroke="#b5cbe8" stroke-width="2" stroke-linejoin="round"/><path d="M34 16v58m28-50v58" fill="none" stroke="#d8e5f5" stroke-width="2"/><path d="M18 36h6v37h-6zm-1 0 4-9 4 9M24 56h36v17H24Z" fill="var(--nuit)"/><path d="M28 52a14 14 0 0 1 28 0v4H28Z" fill="var(--bleu)"/><path d="M42 32v6" stroke="var(--nuit)" stroke-width="2" stroke-linecap="round"/><path d="M37 73V63a5 5 0 0 1 10 0v10" fill="#fff"/><path d="M84 34c0 10-12 21-12 21S60 44 60 34a12 12 0 0 1 24 0Z" fill="var(--soleil)" stroke="var(--nuit)" stroke-width="2"/><circle cx="72" cy="34" r="4" fill="var(--nuit)"/></svg>
+        <svg class="repere-hotels-dessin" viewBox="0 0 96 96" width="80" height="80" aria-hidden="true" focusable="false"><path d="m8 24 26-8 28 8 26-8v58l-26 8-28-8-26 8Z" fill="#fff" stroke="#b5cbe8" stroke-width="2" stroke-linejoin="round"></path><path d="M34 16v58m28-50v58" fill="none" stroke="#d8e5f5" stroke-width="2"></path><path d="M18 36h6v37h-6zm-1 0 4-9 4 9M24 56h36v17H24Z" fill="var(--nuit)"></path><path d="M28 52a14 14 0 0 1 28 0v4H28Z" fill="var(--bleu)"></path><path d="M42 32v6" stroke="var(--nuit)" stroke-width="2" stroke-linecap="round"></path><path d="M37 73V63a5 5 0 0 1 10 0v10" fill="#fff"></path><path d="M84 34c0 10-12 21-12 21S60 44 60 34a12 12 0 0 1 24 0Z" fill="var(--soleil)" stroke="var(--nuit)" stroke-width="2"></path><circle cx="72" cy="34" r="4" fill="var(--nuit)"></circle></svg>
         <span class="repere-hotels-texte"><span class="repere-hotels-titre">Voir les hôtels autour de la mosquée sur Google Maps</span><span class="repere-hotels-conseil">Vérifiez le trajet à pied</span></span>
-        <svg class="repere-hotels-fleche" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+        <svg class="repere-hotels-fleche" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"></path></svg>
       </a></p>
-    </form>
-    <p class="source">Les boutons Booking.com et Expedia sont des liens partenaires (programme Booking.com via CJ, programme Expedia Group) : si vous réservez sur Booking.com le jour même de ce clic, ou sur Expedia dans les 7 jours, CapAsfar peut toucher une commission, sans changer votre prix. Agoda et Trip.com sont des liens simples, sans commission. CapAsfar ne vend pas de chambre. Avec un visa Omra, le logement fait partie du forfait acheté sur Nusuk.</p>
-  </section>
+    </form><p class="source">Les boutons Booking.com et Expedia sont des liens partenaires (programme Booking.com via CJ, programme Expedia Group) : si vous réservez sur Booking.com le jour même de ce clic, ou sur Expedia dans les 7 jours, CapAsfar peut toucher une commission, sans changer votre prix. Agoda et Trip.com sont des liens simples, sans commission. CapAsfar ne vend pas de chambre. Avec un visa Omra, le logement fait partie du forfait acheté sur Nusuk.</p><a class="pli-lien" href="/hotels/"><span><b>Par distance à pied</b><small>Liste et carte des hôtels de Médine et de La Mecque, classés par distance jusqu’à une porte de la mosquée, avec les étoiles.</small></span></a><p>Les plus proches, à 5 minutes à pied ou moins : <a href="/hotels-proches-haram">les 26 hôtels, avec la porte d’arrivée</a>.</p><details class="pli"><summary><span><b>À vérifier avant de réserver un hôtel</b></span></summary><div class="pli-corps"><p>Avant de réserver, vérifiez :</p><ul>
+      <li>la distance <b>à pied</b> jusqu'à la Mosquée sacrée ou à la mosquée du Prophète, et la pente du trajet ;</li>
+      <li>le nombre d'ascenseurs, et l'attente aux heures de prière ;</li>
+      <li>une chambre familiale ou des lits d'enfant, si vous partez en famille ;</li>
+      <li>l'accès en fauteuil roulant, pour les personnes âgées ;</li>
+      <li>les repas sur place ou à proximité, et l'existence d'une navette.</li>
+    </ul></div></details></section><section class="etape" id="sur-place"><span class="etape-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
+    <h2 class="">Sur place</h2>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
-  <section class="carte" id="sur-place">
-    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>5. Sur place</span></h2>
-    <h3 id="nusuk">Les réservations dans l'application Nusuk</h3>
-    <ul>
+    
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+  <details class="pli" id="nusuk"><summary><span><b>Permis de Omra et Rawdah</b><small>À réserver dans l’application Nusuk</small></span></summary><div class="pli-corps"><ul>
       <li><b>Le permis de Omra</b> : dans l'application ou sur le site Nusuk, avec un créneau de date et d'heure selon les places.</li>
       <li><b>La Rawdah</b>, à la mosquée du Prophète à Médine : la visite se fait avec un permis réservé dans Nusuk. Il y a des créneaux pour les hommes et pour les femmes. Réservez-le dès que possible.</li>
-    </ul>
-    <p class="source">Sources : fiches officielles Nusuk «&nbsp;<a href="https://www.nusuk.sa/service-details/173" target="_blank" rel="noopener noreferrer">réservation du permis de Omra</a>&nbsp;» et «&nbsp;<a href="https://www.nusuk.sa/service-details/151" target="_blank" rel="noopener noreferrer">permis de la Rawdah</a>&nbsp;» (en arabe, modifiées le 24 mai 2026), lues le 4 décembre 2026.</p>
-    <h3 id="train">Le train Haramain</h3>
-    <ul>
+    </ul><p class="source">Sources : fiches officielles Nusuk «&nbsp;<a href="https://www.nusuk.sa/service-details/173" target="_blank" rel="noopener noreferrer">réservation du permis de Omra</a>&nbsp;» et «&nbsp;<a href="https://www.nusuk.sa/service-details/151" target="_blank" rel="noopener noreferrer">permis de la Rawdah</a>&nbsp;» (en arabe, modifiées le 24 mai 2026), lues le 4 décembre 2026.</p></div></details><details class="pli" id="train"><summary><span><b>Train Haramain</b><small>La Mecque, Djeddah, Médine : réservation, bagages, prix</small></span></summary><div class="pli-corps"><ul>
       <li>Gares : La Mecque, Djeddah (Al-Sulimaniyah), aéroport de Djeddah, KAEC et Médine.</li>
       <li>Deux classes : Économique ou Affaires.</li>
       <li>Modification et annulation : des frais selon la classe et le délai ; rien n'est possible moins de 20 minutes avant le départ.</li>
-    </ul>
-    <h4>Où réserver</h4>
-    <ul>
+    </ul><h4>Où réserver</h4><ul>
       <li><b>Le site officiel</b> <a href="https://sar.hhr.sa/" target="_blank" rel="noopener noreferrer">sar.hhr.sa</a> : notre réservation y a fonctionné le 13&nbsp;décembre&nbsp;2026.</li>
       <li><b>L'application Masi</b>, présentée par SAR, l'exploitant, comme son <a href="https://www.sar.com.sa/featured/masiapp/" target="_blank" rel="noopener noreferrer">partenaire officiel de billetterie</a> : <a href="https://masiapp.com/download/" target="_blank" rel="noopener noreferrer">télécharger Masi</a>.</li>
       <li><b>L'application Nusuk</b> : service <a href="https://www.nusuk.sa/en/service/haramain-train/" target="_blank" rel="noopener noreferrer">réservation du train Haramain</a>, avec choix du siège.</li>
       <li>L'ancienne application HHR ne fonctionnait plus lors de notre test du 13&nbsp;décembre&nbsp;2026. Si elle ne marche pas chez vous, passez par le site ou par Masi.</li>
-    </ul>
-    <h4>Le jour du voyage</h4>
-    <p>Selon les conditions du billet, décembre 2026 :</p>
-    <ul>
+    </ul><h4>Le jour du voyage</h4><p>Selon les conditions du billet, décembre 2026 :</p><ul>
       <li>Les portes d'embarquement ouvrent 60&nbsp;minutes avant le départ et <b>ferment 10&nbsp;minutes avant</b>. Un passager en retard à l'embarquement voit sa réservation annulée, sans remboursement.</li>
       <li>La vente au guichet ferme 20&nbsp;minutes avant le départ, la vente en ligne 15&nbsp;minutes avant.</li>
       <li>Le salon Affaires est accessible 2&nbsp;heures avant le départ.</li>
       <li>Bagages : <b>une grande valise de 25&nbsp;kg au plus</b>, de 65&nbsp;×&nbsp;55&nbsp;×&nbsp;35&nbsp;cm au plus (longueur, hauteur, largeur), et <b>un bagage à main en plus</b> (sac à dos, sacoche d'ordinateur, sac à main…). Une grande valise d'avion peut dépasser ces dimensions : mesurez-la. Les bagages en plus ne montent pas dans le train : ils sont expédiés par la poste saoudienne (Saudi Post), avec des frais.</li>
       <li>Changement d'avis : modification ou annulation sans pénalité dans les 60&nbsp;minutes qui suivent un achat en ligne, ou dans les 20&nbsp;minutes pour un achat en gare.</li>
       <li>Personnes à mobilité réduite : se présenter au point d'assistance de la gare 60&nbsp;minutes avant le départ.</li>
-    </ul>
-    <h4>Billets et enfants</h4>
-    <ul>
+    </ul><h4>Billets et enfants</h4><ul>
       <li>Les billets sont nominatifs et non transférables. Présentez-les avec une pièce d'identité officielle.</li>
       <li>Gardez le PDF original du billet : une photo ou une capture d'écran du QR code peut mal se scanner.</li>
       <li>Asseyez-vous dans la voiture et sur le siège indiqués sur le billet.</li>
       <li>Un enfant de moins de 13&nbsp;ans voyage avec un adulte de 18&nbsp;ans ou plus.</li>
       <li>Un enfant de moins de 3&nbsp;ans sur les genoux doit quand même avoir une réservation, avec un seul enfant par adulte. S'il a son propre siège, il paie le tarif enfant.</li>
       <li>Astuce : pour voyager dans le sens de la marche, repérez sur le plan des sièges la flèche «&nbsp;Direction of travel&nbsp;» et choisissez un siège tourné dans ce sens.</li>
-    </ul>
-    <h4>Prix</h4>
-    <p>Le prix change selon la date et le remplissage. Exemple relevé le 13&nbsp;décembre&nbsp;2026 pour un trajet La Mecque → Médine le 23&nbsp;février&nbsp;2027, par adulte : <b>186,30&nbsp;SAR</b> en Économique (environ 46&nbsp;€) et <b>411&nbsp;SAR</b> en Affaires (environ 101&nbsp;€).</p>
-    <p class="source">Sources : conditions générales d'un billet Haramain acheté le 13&nbsp;décembre&nbsp;2026 sur sar.hhr.sa (articles 1 à 29) ; site officiel du <a href="https://sar.hhr.sa/" target="_blank" rel="noopener noreferrer">train Haramain</a>, pages «&nbsp;<a href="https://sar.hhr.sa/travel/guidelines/baggage" target="_blank" rel="noopener noreferrer">Baggage</a>&nbsp;» et «&nbsp;<a href="https://sar.hhr.sa/travel/guidelines/tickets" target="_blank" rel="noopener noreferrer">Tickets</a>&nbsp;» (en anglais), lues le 4 décembre 2026 ; pages SAR et Nusuk citées plus haut, lues le 13&nbsp;décembre&nbsp;2026. Conversion au cours de la BCE du 11 décembre 2026, 1 € ≈ 4,06 SAR. Les liens Masi et Nusuk sont des liens simples, sans commission.</p>
-
-    <h3 id="aeroport">De l'aéroport de Djeddah à La Mecque</h3>
-    <p>Environ 80 à 95 km, un peu plus d'une heure de route. Prix relevés le 11 décembre 2026, donnés à titre indicatif : ils peuvent changer selon la saison (Ramadan, vacances scolaires), le nombre de vols qui arrivent en même temps, l'heure et le nombre de voyageurs.</p>
-    <div class="defile">
+    </ul><h4>Prix</h4><p>Le prix change selon la date et le remplissage. Exemple relevé le 13&nbsp;décembre&nbsp;2026 pour un trajet La Mecque → Médine le 23&nbsp;février&nbsp;2027, par adulte : <b>186,30&nbsp;SAR</b> en Économique (environ 46&nbsp;€) et <b>411&nbsp;SAR</b> en Affaires (environ 101&nbsp;€).</p><p class="source">Sources : conditions générales d'un billet Haramain acheté le 13&nbsp;décembre&nbsp;2026 sur sar.hhr.sa (articles 1 à 29) ; site officiel du <a href="https://sar.hhr.sa/" target="_blank" rel="noopener noreferrer">train Haramain</a>, pages «&nbsp;<a href="https://sar.hhr.sa/travel/guidelines/baggage" target="_blank" rel="noopener noreferrer">Baggage</a>&nbsp;» et «&nbsp;<a href="https://sar.hhr.sa/travel/guidelines/tickets" target="_blank" rel="noopener noreferrer">Tickets</a>&nbsp;» (en anglais), lues le 4 décembre 2026 ; pages SAR et Nusuk citées plus haut, lues le 13&nbsp;décembre&nbsp;2026. Conversion au cours de la BCE du 11 décembre 2026, 1 € ≈ 4,06 SAR. Les liens Masi et Nusuk sont des liens simples, sans commission.</p></div></details><details class="pli" id="aeroport"><summary><span><b>De l’aéroport de Djeddah à La Mecque</b><small>Train, Uber, taxi ou transfert : les prix relevés</small></span></summary><div class="pli-corps"><p>Environ 80 à 95 km, un peu plus d'une heure de route. Prix relevés le 11 décembre 2026, donnés à titre indicatif : ils peuvent changer selon la saison (Ramadan, vacances scolaires), le nombre de vols qui arrivent en même temps, l'heure et le nombre de voyageurs.</p><div class="defile">
       <table class="zamzam">
         <caption>Quatre façons de rejoindre La Mecque</caption>
         <thead><tr><th scope="col">Moyen</th><th scope="col">Prix</th><th scope="col">Bon à savoir</th></tr></thead>
@@ -396,15 +343,9 @@
           <tr><th scope="row">Transfert réservé à l'avance</th><td>Chez Kiwitaxi : 72 € en minivan 4 places, 73 € en minibus 7 places, 79 € en berline confort.</td><td>Prix fixe payé à l'avance, chauffeur qui vous attend. Réservation au moins 16 h avant, annulation gratuite jusqu'à 16 h avant.</td></tr>
         </tbody>
       </table>
-    </div>
-    <div class="actions">
+    </div><div class="actions">
       <a href="https://kiwitaxi.tpx.lv/vr0tJh3n" target="_blank" rel="sponsored noopener noreferrer">Voir le transfert Kiwitaxi (lien partenaire)</a>
-    </div>
-    <p class="source">Sources : estimation Uber faite dans l'application le 11 décembre 2026 ; page <a href="https://kiwitaxi.com/en/saudi-arabia/jeddah-airport-mecca" target="_blank" rel="noopener noreferrer">aéroport de Djeddah – La Mecque</a> de kiwitaxi.com, lue le 11 décembre 2026 (prix affichés en euros) ; conversion des SAR au cours de la BCE du 11 décembre 2026, 1 € ≈ 4,06 SAR ; prix du train et du taxi d'après des guides de voyage (<a href="https://global.almosafer.com/en/travel/explore/local-transport-information/haramain-train-ticket" target="_blank" rel="noopener noreferrer">Almosafer</a>, <a href="https://umrahtaxihub.com/jeddah-airport-taxi-scam-guide/" target="_blank" rel="noopener noreferrer">Umrah Taxi Hub</a>), non officiels.</p>
-
-    <h3 id="internet">Internet sur place : une eSIM</h3>
-    <p>Une eSIM est une carte SIM numérique : elle s'ajoute dans les réglages du téléphone, sans retirer votre carte. Installez-la avant le départ, elle sert dès l'atterrissage pour WhatsApp, les cartes, Nusuk ou une application de taxi. Vérifiez d'abord que votre téléphone accepte les eSIM.</p>
-    <div class="defile">
+    </div><p class="source">Sources : estimation Uber faite dans l'application le 11 décembre 2026 ; page <a href="https://kiwitaxi.com/en/saudi-arabia/jeddah-airport-mecca" target="_blank" rel="noopener noreferrer">aéroport de Djeddah – La Mecque</a> de kiwitaxi.com, lue le 11 décembre 2026 (prix affichés en euros) ; conversion des SAR au cours de la BCE du 11 décembre 2026, 1 € ≈ 4,06 SAR ; prix du train et du taxi d'après des guides de voyage (<a href="https://global.almosafer.com/en/travel/explore/local-transport-information/haramain-train-ticket" target="_blank" rel="noopener noreferrer">Almosafer</a>, <a href="https://umrahtaxihub.com/jeddah-airport-taxi-scam-guide/" target="_blank" rel="noopener noreferrer">Umrah Taxi Hub</a>), non officiels.</p></div></details><details class="pli" id="internet"><summary><span><b>Internet : une eSIM</b><small>Prix comparés et code promo</small></span></summary><div class="pli-corps"><p>Une eSIM est une carte SIM numérique : elle s'ajoute dans les réglages du téléphone, sans retirer votre carte. Installez-la avant le départ, elle sert dès l'atterrissage pour WhatsApp, les cartes, Nusuk ou une application de taxi. Vérifiez d'abord que votre téléphone accepte les eSIM.</p><div class="defile">
       <table class="zamzam">
         <caption>eSIM pour l'Arabie saoudite, prix relevés les 11 et 12 décembre 2026</caption>
         <thead><tr><th scope="col">Marque</th><th scope="col">Illimité 15 jours</th><th scope="col">Données sur 30 jours</th></tr></thead>
@@ -414,39 +355,20 @@
           <tr><th scope="row">Saily</th><td>52,49 €</td><td>10 Go 25,49 € · 20 Go 40,99 € · partage possible avec 4 personnes</td></tr>
         </tbody>
       </table>
-    </div>
-    <p>Pour la plupart des pèlerins, 10 à 20 Go suffisent. Le jour du relevé, Yesim était le moins cher dans chaque catégorie. Pour une famille, Saily permet de partager les données d'un même forfait avec 4 personnes au plus.</p>
-    <p class="alerte">Code promo Yesim : <strong>YesimX</strong>, -20 %. Cliquez d'abord sur le bouton Yesim ci-dessous, puis entrez le code au paiement. Testé le 13 décembre 2026 sur un nouveau compte : 10 Go à 17,60&nbsp;€ au lieu de 22,00&nbsp;€.</p>
-    <div class="actions">
+    </div><p>Pour la plupart des pèlerins, 10 à 20 Go suffisent. Le jour du relevé, Yesim était le moins cher dans chaque catégorie. Pour une famille, Saily permet de partager les données d'un même forfait avec 4 personnes au plus.</p><p class="alerte">Code promo Yesim : <strong>YesimX</strong>, -20 %. Cliquez d'abord sur le bouton Yesim ci-dessous, puis entrez le code au paiement. Testé le 13 décembre 2026 sur un nouveau compte : 10 Go à 17,60&nbsp;€ au lieu de 22,00&nbsp;€.</p><div class="actions">
       <a href="https://yesim.tpx.lv/idvWIE9E" target="_blank" rel="sponsored noopener noreferrer">Voir les eSIM Yesim (lien partenaire)</a>
       <a href="https://saily.tpx.lv/IrppHuLU" target="_blank" rel="sponsored noopener noreferrer">Voir les eSIM Saily (lien partenaire)</a>
-    </div>
-    <p class="source">Prix lus sur <a href="https://yesim.app/fr/country/saudi-arabia/" target="_blank" rel="noopener noreferrer">yesim.app</a>, <a href="https://www.airalo.com/fr/saudi-arabia-esim" target="_blank" rel="noopener noreferrer">airalo.com</a> et <a href="https://saily.com/fr/esim-saudi-arabia/" target="_blank" rel="noopener noreferrer">saily.com</a> les 11 et 12 décembre 2026. Liens partenaires (programme Travelpayouts) : si vous achetez sur Yesim ou Saily, ou réservez sur Kiwitaxi après ce clic, CapAsfar peut toucher une commission, sans changer votre prix. Le classement suit les prix relevés, pas la commission.</p>
-  </section>
-
-  <section class="carte" id="retour">
-    <h2 class="etape-illustree"><svg class="icone-etape" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg><span>6. Le retour</span></h2>
+    </div><p class="source">Prix lus sur <a href="https://yesim.app/fr/country/saudi-arabia/" target="_blank" rel="noopener noreferrer">yesim.app</a>, <a href="https://www.airalo.com/fr/saudi-arabia-esim" target="_blank" rel="noopener noreferrer">airalo.com</a> et <a href="https://saily.com/fr/esim-saudi-arabia/" target="_blank" rel="noopener noreferrer">saily.com</a> les 11 et 12 décembre 2026. Liens partenaires (programme Travelpayouts) : si vous achetez sur Yesim ou Saily, ou réservez sur Kiwitaxi après ce clic, CapAsfar peut toucher une commission, sans changer votre prix. Le classement suit les prix relevés, pas la commission.</p></div></details></section><section class="etape" id="retour"><span class="etape-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="13" rx="2"></rect><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"></path></svg></span>
+    <h2 class="">Le retour</h2>
     <p>Avant le retour, renseignez-vous auprès de l’aéroport sur l’achat et le conditionnement d’un bidon de Zamzam. Vérifiez séparément la règle de votre compagnie : gratuit, compté dans la franchise bagages, payant ou refusé.</p>
-    <div class="defile">
-      <table class="zamzam">
-        <caption>L'eau de Zamzam selon la compagnie</caption>
-        <thead><tr><th scope="col">Compagnie</th><th scope="col">Ce que dit la compagnie</th><th scope="col">Source</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Saudia</th><td><b>Au départ de Médine</b> : un bidon de 5 litres au plus offert à chaque passager, en soute seulement, comme un colis à part. <b>Depuis les autres aéroports saoudiens</b> : un bidon compté dans la franchise bagages gratuite, l'excédent est payant ; la page met à part le terminal 1 de l'aéroport de Djeddah. <b>Bouteilles</b> interdites dans les valises en soute.</td><td class="source">Page «&nbsp;<a href="https://www.saudia.com/manage/baggage/permitted-items" target="_blank" rel="noopener noreferrer">Permitted items</a>&nbsp;», lue le 4 décembre 2026</td></tr>
-          <tr><th scope="row">flynas</th><td>5 litres au plus par passager. Si le bidon vous fait dépasser la franchise bagages en soute de votre tarif, l'excédent est payant. Le bidon doit être emballé et bien fermé, pour éviter les fuites.</td><td class="source"><a href="https://static.flynas.com/media/3bydszk4/en-terms-and-conditions-of-carriage-02-06-2026.pdf" target="_blank" rel="noopener noreferrer">Conditions de transport</a> du 2 juin 2026, article 7.3, lues le 4 décembre 2026</td></tr>
-          <tr><th scope="row">Transavia, Royal Air Maroc, Air France, Turkish Airlines</th><td>Aucune règle sur l'eau de Zamzam trouvée sur leur site. Demandez à la compagnie avant le retour, et gardez de la place dans votre franchise.</td><td class="source">Recherche sur leurs sites, le 4 décembre 2026</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="source">Les règles des compagnies changent : relisez celle de votre billet avant de partir.</p>
-    <p class="alerte">Un billet moins cher à l'affichage peut coûter plus cher une fois la valise et le bidon ajoutés.</p>
-    <div class="actions">
+    
+    
+    
+    
+  <h3>L'eau de Zamzam selon la compagnie</h3><div class="villes"><details class="pli"><summary><span><b>Saudia</b></span></summary><div class="pli-corps"><p><b>Au départ de Médine</b> : un bidon de 5 litres au plus offert à chaque passager, en soute seulement, comme un colis à part. <b>Depuis les autres aéroports saoudiens</b> : un bidon compté dans la franchise bagages gratuite, l'excédent est payant ; la page met à part le terminal 1 de l'aéroport de Djeddah. <b>Bouteilles</b> interdites dans les valises en soute.</p><p class="source">Page «&nbsp;<a href="https://www.saudia.com/manage/baggage/permitted-items" target="_blank" rel="noopener noreferrer">Permitted items</a>&nbsp;», lue le 4 décembre 2026</p></div></details><details class="pli"><summary><span><b>flynas</b></span></summary><div class="pli-corps"><p>5 litres au plus par passager. Si le bidon vous fait dépasser la franchise bagages en soute de votre tarif, l'excédent est payant. Le bidon doit être emballé et bien fermé, pour éviter les fuites.</p><p class="source"><a href="https://static.flynas.com/media/3bydszk4/en-terms-and-conditions-of-carriage-02-06-2026.pdf" target="_blank" rel="noopener noreferrer">Conditions de transport</a> du 2 juin 2026, article 7.3, lues le 4 décembre 2026</p></div></details><details class="pli"><summary><span><b>Transavia, Royal Air Maroc, Air France, Turkish Airlines</b></span></summary><div class="pli-corps"><p>Aucune règle sur l'eau de Zamzam trouvée sur leur site. Demandez à la compagnie avant le retour, et gardez de la place dans votre franchise.</p><p class="source">Recherche sur leurs sites, le 4 décembre 2026</p></div></details></div><p class="source">Les règles des compagnies changent : relisez celle de votre billet avant de partir.</p><p class="alerte">Un billet moins cher à l'affichage peut coûter plus cher une fois la valise et le bidon ajoutés.</p><div class="actions">
       <a href="./?lang=fr&amp;de=PAR&amp;vers=JED&amp;calcul=1">Calculer le prix tout compris</a>
-    </div>
-  </section>
-
-  <section class="carte" id="liste">
-    <h2>Ma liste à cocher</h2>
+    </div></section></div></div><section class="outils-page" aria-label="Vos outils"><div class="onglets" role="tablist" aria-label="Vos outils"><button type="button" role="tab" id="tabListe" aria-controls="liste" aria-selected="true">Ma liste à cocher</button><button type="button" role="tab" id="tabBudget" aria-controls="budget" aria-selected="false" tabindex="-1">Mon budget</button></div><section class="outil-omra" id="liste" role="tabpanel" aria-labelledby="tabListe">
+    <h2 class="hp-sr">Ma liste à cocher</h2>
     <p>Cochez au fur et à mesure. Vos cases restent sur cet appareil, rien n'est envoyé.</p>
     <p class="avancement" id="avancement" data-modele="{n} sur {total} faits" aria-live="polite"></p>
     <fieldset class="coches">
@@ -477,22 +399,20 @@
       <button type="button" id="imprimerListe">Imprimer ma liste</button>
       <button type="button" id="viderListe" class="discret">Tout décocher</button>
     </div>
-  </section>
-
-  <section class="carte" id="budget">
-    <h2>Mon budget</h2>
+  </section><section class="outil-omra" id="budget" role="tabpanel" aria-labelledby="tabBudget" hidden="">
+    <h2 class="hp-sr">Mon budget</h2>
     <p>Notez vos propres montants, tels que vous les lisez sur les sites. Le site additionne, il ne propose aucun prix. Vos chiffres restent sur cet appareil, rien n'est envoyé.</p>
     <div class="budget-haut">
       <label>Nombre de voyageurs <input aria-describedby="etatBudget" id="budgetPersonnes" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" dir="ltr"></label>
       <label>Monnaie <select aria-describedby="etatBudget" id="budgetMonnaie" dir="ltr"><option>EUR</option><option>MAD</option><option>DZD</option><option>TND</option><option>SAR</option></select></label>
     </div>
     <div class="lignes-budget">
-      <div class="ligne-budget" data-cle="vols"><label for="b-vols">Vols aller et retour</label><input aria-describedby="etatBudget" id="b-vols" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Vols aller et retour : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="bagages"><label for="b-bagages">Bagages et sièges en plus</label><input aria-describedby="etatBudget" id="b-bagages" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Bagages et sièges en plus : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="logement"><label for="b-logement">Hôtels à La Mecque et à Médine</label><input aria-describedby="etatBudget" id="b-logement" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Hôtels à La Mecque et à Médine : Ce montant est"><option value="p">par personne</option><option value="g" selected>pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="transport"><label for="b-transport">Train Haramain, taxis, bus</label><input aria-describedby="etatBudget" id="b-transport" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Train Haramain, taxis, bus : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="visa"><label for="b-visa">Visa</label><input aria-describedby="etatBudget" id="b-visa" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Visa : Ce montant est"><option value="p" selected>par personne</option><option value="g">pour le groupe</option></select></div>
-      <div class="ligne-budget" data-cle="autres"><label for="b-autres">Autres dépenses</label><input aria-describedby="etatBudget" id="b-autres" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Autres dépenses : Ce montant est"><option value="p">par personne</option><option value="g" selected>pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="vols"><label for="b-vols">Vols aller et retour</label><input aria-describedby="etatBudget" id="b-vols" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Vols aller et retour : Ce montant est"><option value="p" selected="">par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="bagages"><label for="b-bagages">Bagages et sièges en plus</label><input aria-describedby="etatBudget" id="b-bagages" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Bagages et sièges en plus : Ce montant est"><option value="p" selected="">par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="logement"><label for="b-logement">Hôtels à La Mecque et à Médine</label><input aria-describedby="etatBudget" id="b-logement" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Hôtels à La Mecque et à Médine : Ce montant est"><option value="p">par personne</option><option value="g" selected="">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="transport"><label for="b-transport">Train Haramain, taxis, bus</label><input aria-describedby="etatBudget" id="b-transport" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Train Haramain, taxis, bus : Ce montant est"><option value="p" selected="">par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="visa"><label for="b-visa">Visa</label><input aria-describedby="etatBudget" id="b-visa" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Visa : Ce montant est"><option value="p" selected="">par personne</option><option value="g">pour le groupe</option></select></div>
+      <div class="ligne-budget" data-cle="autres"><label for="b-autres">Autres dépenses</label><input aria-describedby="etatBudget" id="b-autres" type="number" min="0" step="any" inputmode="decimal" dir="ltr"><select aria-describedby="etatBudget" aria-label="Autres dépenses : Ce montant est"><option value="p">par personne</option><option value="g" selected="">pour le groupe</option></select></div>
     </div>
     <p class="etat-budget" id="etatBudget" role="status" aria-live="polite"></p>
     <p class="totaux" aria-live="polite"><span>Par personne : <strong id="totalPersonne" dir="ltr">—</strong></span><span>Pour le groupe : <strong id="totalGroupe" dir="ltr">—</strong></span></p>
@@ -500,16 +420,12 @@
     <div class="boutons-liste">
       <button type="button" id="viderBudget" class="discret">Tout effacer</button>
     </div>
-  </section>
-
-  <section class="carte" id="kit">
+  </section></section><section class="kit" id="kit">
     <h2>Le Kit Omra 2027, à imprimer</h2>
     <p>Tout ce qui précède reste gratuit. Pour tout avoir hors ligne et préparer en famille, CapAsfar propose aussi un kit payant : un guide PDF de 9 pages et un classeur Excel qui calcule le budget du groupe, compare jusqu'à 5 vols et vos hôtels, et vérifie vos dates par rapport à la saison du visa Omra.</p>
     <p>Le kit ne contient aucun prix de vol ou d'hôtel, ne garantit aucun visa et ne comprend aucune assurance. Il est en français.</p>
     <div class="actions"><a href="https://abdillahbo.gumroad.com/l/kit-omra-2027" target="_blank" rel="noopener">Le kit sur Gumroad (7,90 €)</a><a href="https://www.etsy.com/listing/4633849507" target="_blank" rel="noopener">Le kit sur Etsy</a></div>
-  </section>
-
-  <section class="carte faq" id="questions">
+  </section><section class="faq" id="questions">
     <h2>Questions fréquentes</h2>
     <details>
       <summary>Peut-on faire la Omra avec l'e-visa touristique ?</summary>
@@ -539,8 +455,7 @@
       <summary>Où acheter l'eau de Zamzam ?</summary>
       <p>Vous pouvez acheter un bidon scellé à l'aéroport de départ. Vérifiez ensuite la règle de votre compagnie : bidon offert, compté dans la franchise ou refusé.</p>
     </details>
-  </section>
-</main>
+  </section><p class="credits">Crédits. <span>Photo : <a href="https://commons.wikimedia.org/wiki/File:%D8%B5%D8%AD%D9%86_%D8%A7%D9%84%D8%B7%D9%88%D8%A7%D9%81_%D8%AE%D9%84%D8%A7%D9%84_%D8%A5%D8%AD%D8%AF%D9%89_%D8%A7%D9%84%D8%B5%D9%84%D9%88%D8%A7%D8%AA_%D9%81%D9%8A_%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D8%AF_%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D9%85.jpg" rel="noopener">Agence de presse saoudienne (SPA)</a>, Wikimedia Commons, licence <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" rel="license noopener">CC BY-SA 4.0</a>, recadrée</span>. <span>Photo : équipe CapAsfar</span>.</p></main>
 
 <div class="pied">
 <nav class="infos" aria-label="Informations"><a href="a-propos">À propos</a><a href="contact">Contact</a><a href="mentions-legales">Mentions légales</a><a href="confidentialite">Confidentialité</a></nav>
@@ -548,5 +463,6 @@
   Le bouton Aviasales proposé après une recherche et les boutons Kiwitaxi, Yesim, Saily et Expedia de cette page sont des liens partenaires : ils peuvent rapporter une commission à CapAsfar. Avec votre accord, le site charge aussi un script de Travelpayouts, qui peut ajouter d'autres liens affiliés et des offres. CapAsfar ne vend aucun billet : la réservation et le paiement se font sur le site choisi.
 </footer>
 </div>
-</body>
-</html>
+
+
+</body></html>
