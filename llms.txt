@@ -25,6 +25,7 @@ Contact : contact@capasfar.com · éditeur basé à Casablanca, Maroc.
 
 - [Accueil et comparateur](https://capasfar.com/): préparer une recherche de vols et calculer le vrai prix d'une offre
 - [Préparer sa Omra](https://capasfar.com/omra): le parcours en 6 étapes, du visa au retour, avec les sources officielles
+- [Quel visa pour l'Arabie saoudite ?](https://capasfar.com/quel-visa): quelques questions pour trouver la démarche officielle à vérifier
 - [Hôtels près des mosquées](https://capasfar.com/hotels/): hôtels de Médine et de La Mecque classés par distance à pied
 - [Comment nous mesurons les distances](https://capasfar.com/hotels/methode): méthode et limites des mesures des hôtels
 - [Aéroport de Djeddah – La Mecque](https://capasfar.com/omra#aeroport): les moyens de transport depuis l'aéroport, dans le guide Omra

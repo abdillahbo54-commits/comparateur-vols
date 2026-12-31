@@ -119,7 +119,7 @@ for lang in ('fr', 'en', 'ar'):
         for menu in re.findall(r'<nav class="navigation-(?:outils|accueil)".*?</nav>', page.read_text(encoding='utf-8'), re.S):
             menus += 1
             assert f'href="{outil}"' in menu, f'Menu without the hotel tool: {page}'
-    assert menus == 13, f'Unexpected number of main menus ({lang}): {menus}'
+    assert menus == 14, f'Unexpected number of main menus ({lang}): {menus}'
     legal = ('mentions-legales', 'a-propos', 'confidentialite') if lang == 'fr' else ('legal-notice', 'about', 'privacy')
     for name in legal:
         texte = (folder / f'{name}.html').read_text(encoding='utf-8')
