@@ -353,7 +353,7 @@
   })();
 </script>
 <script src="consent.js?v=4211ff73" defer></script>
-<link rel="stylesheet" href="/accueil.css?v=89e7521f">
+<link rel="stylesheet" href="/accueil.css?v=17b121b5">
 <script type="application/ld+json" id="schema-identite">
 {
   "@context": "https://schema.org",
@@ -419,6 +419,26 @@
 </header>
 
 <main id="contenu" tabindex="-1">
+  <section class="carte hotels-prix" aria-labelledby="titrePrix">
+    <div class="hp-tete"><h2 id="titrePrix">Comparer les prix des hôtels</h2><p>Une seule saisie, puis ouvrez le site de votre choix.</p></div>
+    <form class="hp-form" id="hotels" aria-describedby="aidePrix">
+      <label class="hp-ville"><span>Ville</span><select name="ville"><option value="mecque">La Mecque</option><option value="medine">Médine</option></select></label>
+      <label><span>Jour d’arrivée</span><input type="date" name="arrivee"></label>
+      <label><span>Jour du départ</span><input type="date" name="depart"></label>
+      <label class="hp-nb"><span>Adultes</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="hp-nb"><span>Chambres</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <p class="alerte-dates" id="erreurHotels" role="alert" hidden></p>
+      <p class="hp-sr" id="etatHotels"></p>
+      <div class="hp-sites" role="group" aria-label="Ouvrir la recherche sur">
+        <a data-site="booking" href="https://www.jdoqocy.com/click-101950986-15734710?url=https%3A%2F%2Fwww.booking.com%2F" target="_blank" rel="sponsored noopener noreferrer"><b>Booking.com</b><small>lien partenaire</small></a>
+        <a data-site="expedia" href="https://www.expedia.fr/" target="_blank" rel="sponsored noopener noreferrer"><b>Expedia</b><small>lien partenaire</small></a>
+        <a data-site="agoda" href="https://www.agoda.com/" target="_blank" rel="noopener noreferrer"><b>Agoda</b><small>sans commission</small></a>
+        <a data-site="trip" href="https://www.trip.com/hotels/" target="_blank" rel="noopener noreferrer"><b>Trip.com</b><small>sans commission</small></a>
+        <a data-site="carte" hidden href="https://www.google.com/maps/search/?api=1&amp;query=hotels+near+Masjid+al-Haram%2C+Makkah">Google Maps</a>
+      </div>
+      <p class="note" id="aidePrix">Les prix s’affichent sur le site ouvert. Ajoutez-y les enfants et leur âge. Avec un visa Omra, le logement fait partie du forfait acheté sur Nusuk. <a href="omra#hotels">Plus de choix et détail des commissions</a></p>
+    </form>
+  </section>
   <div class="entree-omra">
   <section class="carte parcours-omra" aria-labelledby="titreParcours">
     <h2 id="titreParcours">Où en êtes-vous&nbsp;?</h2>
@@ -426,8 +446,8 @@
     <p class="aussi"><a href="omra#budget">Calculer mon budget</a><a href="omra#liste">Ma liste à cocher</a></p>
   </section>
   <section class="carte hotels-une" aria-labelledby="titreHotels">
-    <h2 id="titreHotels">Trouver un hôtel près du Haram</h2>
-    <p class="note">Les plus proches à pied de chaque ville. Estimation sur carte&nbsp;; aucun hôtel ne paie pour sa place.</p>
+    <h2 id="titreHotels">Les hôtels les plus proches à pied</h2>
+    <p class="note">Deux par ville. Estimation sur carte&nbsp;; aucun hôtel ne paie pour sa place.</p>
     <ul class="lignes"><li><a href="/hotels/hotel/mk-w142133165"><span><b>InterContinental Dar Al Tawhid</b><small>La Mecque</small></span><span class="marche"><b>2 min</b><small>129 m</small></span></a></li><li><a href="/hotels/hotel/mk-n6159278110"><span><b>Raffles Makkah Palace</b><small>La Mecque</small></span><span class="marche"><b>3 min</b><small>165 m</small></span></a></li><li><a href="/hotels/hotel/osm-n3808072600"><span><b>Madinah Manazeli</b><small>Médine</small></span><span class="marche"><b>4 min</b><small>276 m</small></span></a></li><li><a href="/hotels/hotel/osm-w65541965"><span><b>Taiba Front Hotel</b><small>Médine</small></span><span class="marche"><b>4 min</b><small>293 m</small></span></a></li></ul>
     <a class="principal" href="/hotels/">Voir tous les hôtels <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     <p class="aussi"><a href="hotels-proches-haram">Les 26 à moins de 5 min à pied</a></p>
@@ -633,8 +653,9 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="langues.js?v=03ca4c65"></script>
+<script src="langues.js?v=8adeee2e"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
+<script src="/omra-hotels.js?v=2feecbb5"></script>
 <script src="aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();
