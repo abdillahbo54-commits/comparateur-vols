@@ -141,7 +141,7 @@ for lang in ('fr', 'en', 'ar'):
 COURTES = {
     'comparateur': '/?calcul=1', 'dates': '/omra#quand', 'esim': '/omra#internet', 'femmes': '/hotels/?entree=femmes',
     'groupe': '/omra', 'proches': '/hotels-proches-haram', 'ramadan': '/omra#quand', 'rawdah': '/omra#nusuk',
-    'train': '/omra#train', 'transfert': '/omra#aeroport', 'volsomra': '/omra#vol', 'zamzam': '/omra#retour',
+    'train': '/omra#train', 'transfert': '/omra#aeroport', 'volsomra': '/omra#vol', 'zamzam': '/omra#retour', 'visa': '/quel-visa', 'prixhotel': '/omra#hotels',
 }
 for name, target in COURTES.items():
     html = (ROOT / f'{name}.html').read_text(encoding='utf-8')
