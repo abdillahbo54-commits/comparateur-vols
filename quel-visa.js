@@ -198,7 +198,7 @@
     if (f === "saoudien") return { titre: T.sansVisa, texte: T.saoudien, liens: [omra ? "nusuk" : "regles"], verifier: [permis] };
     if (f === "golfe") return { titre: T.sansVisa, texte: T.golfe, liens: ["regles"], verifier: [permis] };
     if (f === "exempte") return { titre: T.exempteT, texte: T.exempte, liens: ["regles"], verifier: [permis] };
-    if (f === "eligible" || f === "britannique") return { titre: T.eligibleT, texte: omra ? T.eligibleOmra : T.eligible, liens: ["visitsaudi"], verifier: [T.six, permis, f === "britannique" ? T.dispense : ""], autre: T.arrivee };
+    if (f === "eligible" || f === "britannique") return { titre: T.eligibleT, texte: omra ? T.eligibleOmra : T.eligible, liens: ["regles", "visitsaudi"], verifier: [T.six, permis, f === "britannique" ? T.dispense : ""], autre: T.arrivee };
     if (r.residence === "SA") return { titre: T.iqamaT, texte: T.iqama, liens: ["nusuk"], verifier: [permis] };
     if (f === "absent") return { titre: T.absentT, texte: T.absentX, liens: ["regles"], verifier: [T.attendre] };
     if (f === "ambassade" && r.titre !== "aucun") {
