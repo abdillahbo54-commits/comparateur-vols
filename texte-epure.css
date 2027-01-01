@@ -1,0 +1,24 @@
+/* Pages de texte épurées : une seule feuille, le titre à gauche, le texte à droite. */
+.feuille{position:relative;margin-top:-88px;padding:12px 40px;border-radius:24px;background:#fff}
+body.texte-epure .feuille>.carte{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:8px 48px;margin:0;padding:34px 0;border-radius:0;background:none}
+body.texte-epure .feuille>*+*{border-top:1px solid var(--bord)}
+body.texte-epure .feuille h2{margin:0;font-size:1.3rem;line-height:1.3}
+body.texte-epure .texte .pas li{margin:0}
+.texte>:first-child{margin-top:0}.texte>:last-child{margin-bottom:0}
+body.texte-epure .texte p{max-width:68ch;margin:0 0 12px}
+body.texte-epure .texte ul{max-width:68ch;margin:0;padding-inline-start:20px}.texte li+li{margin-top:8px}
+body.texte-epure .texte code{padding:2px 6px;border-radius:6px;background:var(--pierre);color:var(--encre);font-size:.92em;overflow-wrap:anywhere}
+body.texte-epure .pas{display:block;margin:16px 0 0;padding:0;list-style:none;counter-reset:pas}
+body.texte-epure .pas li{position:relative;display:block;min-height:36px;margin:0;padding:4px 0 18px;padding-inline-start:52px;counter-increment:pas}
+body.texte-epure .pas li::before{content:counter(pas);position:absolute;z-index:1;top:0;inset-inline-start:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--pierre);color:var(--encre);font-weight:750;font-size:1rem}
+body.texte-epure .pas li::after{content:"";position:absolute;top:40px;bottom:4px;left:auto;right:auto;inset-inline-start:17px;width:0;border:0;border-inline-start:2px dashed #b98e79;background:none}
+body.texte-epure .pas li:last-child{padding-bottom:0}body.texte-epure .pas li:last-child::after{display:none}
+body.texte-epure .texte .stockage{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px 24px;max-width:72ch;margin:0 0 22px;padding:0;border:0}
+body.texte-epure .stockage :is(dt,dd){margin:0;padding:0;border:0}body.texte-epure .stockage span{color:var(--gris)}
+.feuille .pli{border-bottom:0}
+body.texte-epure .feuille .pli>summary h2{font-size:1.15rem}
+.feuille .pli>summary:hover h2{text-decoration:underline;text-underline-offset:4px}
+.feuille .pli-corps{padding:0 0 30px}
+@media(max-width:800px){body.texte-epure .feuille>.carte{grid-template-columns:minmax(0,1fr);gap:12px;padding:26px 0}}
+@media(max-width:680px){.feuille{margin:-74px -6px 0;padding:4px 18px;border-radius:22px}
+  body.texte-epure .feuille>.carte{margin-inline:0;border-radius:0}body.texte-epure .texte .stockage{grid-template-columns:minmax(0,1fr);gap:4px}body.texte-epure .stockage dd{margin-bottom:12px}}
