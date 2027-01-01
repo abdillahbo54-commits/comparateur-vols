@@ -22,3 +22,5 @@ body.texte-epure .feuille .pli>summary h2{font-size:1.15rem}
 @media(max-width:800px){body.texte-epure .feuille>.carte{grid-template-columns:minmax(0,1fr);gap:12px;padding:26px 0}}
 @media(max-width:680px){.feuille{margin:-74px -6px 0;padding:4px 18px;border-radius:22px}
   body.texte-epure .feuille>.carte{margin-inline:0;border-radius:0}body.texte-epure .texte .stockage{grid-template-columns:minmax(0,1fr);gap:4px}body.texte-epure .stockage dd{margin-bottom:12px}}
+.sans-comptage{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--encre);font-weight:600;cursor:pointer}
+.sans-comptage input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--bleu)}

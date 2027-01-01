@@ -102,6 +102,8 @@
     pretEnfants: "أُضيفت الوجهة والتواريخ وعدد البالغين والأطفال والغرف إلى الروابط. تحقّق منها عند فتح الموقع.",
     enfant: n => "الطفل " + n, choisir: "العمر", an: n => n === 0 ? "أقل من سنة" : n === 1 ? "سنة واحدة" : n === 2 ? "سنتان" : n <= 10 ? n + " سنوات" : n + " سنة",
   });
+  // Étiquette CJ (SID) : dit de quelle page et de quelle langue vient une réservation Booking. Rien sur le visiteur.
+  const etiquette = (form.classList?.contains("omra-hotel") ? "omra-" : "accueil-") + (document.documentElement.lang || "fr");
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
   let invalide = null, essai = false; // essai : un lien a été touché, on peut signaler les âges manquants.
 
@@ -219,7 +221,7 @@
     if (proche) { b.set("dest_type", "landmark"); b.set("dest_id", v.bookingProche.id); }
     if (arrivee) { b.set("checkin", arrivee); b.set("checkout", depart); }
     if (filtres.length) b.set("nflt", filtres.join(";"));
-    liens.booking.href = "https://www.jdoqocy.com/click-101950986-15734710?url=" + encodeURIComponent("https://www.booking.com/searchresults.html?" + b);
+    liens.booking.href = "https://www.jdoqocy.com/click-101950986-15734710?sid=" + etiquette + "&url=" + encodeURIComponent("https://www.booking.com/searchresults.html?" + b);
 
     const a = new URLSearchParams({...(proche ? {poi: v.agodaProche} : {city: v.agoda}), adults: adultes, rooms: chambres, children: enfants});
     if (enfants) a.set("childages", ages.join(","));

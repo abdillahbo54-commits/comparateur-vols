@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = (
-    'langues.js', 'aeroports.js', 'guide.css', 'consent.js', 'accueil.css',
+    'langues.js', 'aeroports.js', 'guide.css', 'consent.js', 'clics.js', 'accueil.css',
     'compagnies-trajets.js', 'design-cap.css', 'omra-budget.js', 'omra-hotels.js',
     'omra-liste.js', 'quel-visa.js', 'epure.css', 'omra-epure.css', 'omra-epure.js', 'visa-epure.css', 'guide-epure.css', 'proches-epure.css', 'texte-epure.css',
 )

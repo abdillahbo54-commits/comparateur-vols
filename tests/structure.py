@@ -174,10 +174,10 @@ for lang in ('fr', 'en', 'ar'):
     rangs = re.findall(r'<li><span class="marche">[^<]+</span><div><h3><a href="hotels/hotel/([^"]+)">.*?<a class="voir-prix" href="([^"]+)"([^>]*)>', html)
     assert len(rangs) == 26 == html.count('class="voir-prix"'), f'Price links: {lang} {len(rangs)}'
     for hotel, url, attrs in rangs:
-        assert url.startswith('https://www.jdoqocy.com/click-101950986-15734710?url=https%3A%2F%2Fwww.booking.com%2F'), url
+        assert url.startswith(f'https://www.jdoqocy.com/click-101950986-15734710?sid=proches-{lang}-{hotel}&amp;url=https%3A%2F%2Fwww.booking.com%2F'), url
         assert 'rel="sponsored noopener noreferrer"' in attrs and 'target="_blank"' in attrs, hotel
     assert html.index('class="note-prix"') < html.index('class="voir-prix"'), f'Partner notice must come first: {lang}'
-    prix[lang] = [(hotel, url) for hotel, url, _ in rangs]
+    prix[lang] = [(hotel, url.replace(f'sid=proches-{lang}-', 'sid=proches-')) for hotel, url, _ in rangs]  # même lien, étiquette de langue à part
 assert prix['fr'] == prix['en'] == prix['ar'], 'Price links differ between languages'
 print('OK: 26 nearby hotels with a disclosed Booking.com price link in FR/EN/AR.')
 
