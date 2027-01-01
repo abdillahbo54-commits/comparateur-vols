@@ -171,7 +171,7 @@ print('OK: share images of the Umrah pages and of the short video addresses.')
 prix = {}
 for lang in ('fr', 'en', 'ar'):
     html = ((ROOT if lang == 'fr' else ROOT / lang) / 'hotels-proches-haram.html').read_text(encoding='utf-8')
-    rangs = re.findall(r'<tr><th scope="row"><a href="hotels/hotel/([^"]+)">.*?<a class="voir-prix" href="([^"]+)"([^>]*)>', html)
+    rangs = re.findall(r'<li><span class="marche">[^<]+</span><div><h3><a href="hotels/hotel/([^"]+)">.*?<a class="voir-prix" href="([^"]+)"([^>]*)>', html)
     assert len(rangs) == 26 == html.count('class="voir-prix"'), f'Price links: {lang} {len(rangs)}'
     for hotel, url, attrs in rangs:
         assert url.startswith('https://www.jdoqocy.com/click-101950986-15734710?url=https%3A%2F%2Fwww.booking.com%2F'), url

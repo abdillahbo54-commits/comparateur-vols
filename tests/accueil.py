@@ -46,8 +46,8 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
     assert len(hotels) == 4, f'{rel}: {len(hotels)} hotels'
     for href, minutes, metres in hotels:
         assert href.startswith('/hotels/' if lang == 'fr' else f'/{lang}/hotels/'), href
-        ligne = re.search(re.escape(href.rsplit('/', 1)[1]) + r'".*?<td>([^<]+)', proches, re.S)
-        assert ligne and ligne[1].strip() == f'{minutes} ({metres})', f'{rel}: {href} {minutes} {metres} / {ligne and ligne[1]}'
+        ligne = re.search(r'<span class="marche">([^<]+)</span><div><h3><a href="hotels/hotel/' + re.escape(href.rsplit('/', 1)[1]) + r'">[^<]*</a>[^<]*</h3><small>([^<]+?)(?: \([^()]*\))? · ', proches)
+        assert ligne and (ligne[1], ligne[2]) == (minutes, metres), f'{rel}: {href} {minutes} {metres} / {ligne and ligne.groups()}'
     assert any(a.get('href','').startswith('/accueil.css?v=') for _,a in page.elements)
     scripts = re.findall(r'<script\b([^>]*)>([\s\S]*?)</script>', text)
     for index, (attrs, script) in enumerate(scripts):
