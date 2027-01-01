@@ -374,7 +374,7 @@
 }
 </script>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
-<link rel="stylesheet" href="/epure.css?v=790b3e2b">
+<link rel="stylesheet" href="/epure.css?v=a1550c0c">
 </head>
 <body class="design-accueil epure">
 <a class="acces-contenu" href="#contenu">انتقل إلى المحتوى</a>
@@ -417,7 +417,9 @@
       <label><span>الوصول</span><input type="date" name="arrivee"></label>
       <label><span>المغادرة</span><input type="date" name="depart"></label>
       <label class="hp-nb"><span>البالغون</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="hp-nb"><span>الأطفال</span><input type="number" name="enfants" min="0" max="6" value="0" inputmode="numeric" dir="ltr"></label>
       <label class="hp-nb"><span>الغرف</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <fieldset class="hp-ages" id="agesEnfants" hidden><legend>أعمار الأطفال خلال الإقامة</legend><div></div></fieldset>
       <p class="alerte-dates" id="erreurHotels" role="alert" hidden></p>
       <p class="hp-sr" id="etatHotels"></p>
       <p class="hp-voir" id="voirSur">عرض الأسعار على</p>
@@ -544,6 +546,25 @@
   </section>
   </div>
 
+  <section class="entrees" aria-labelledby="titreEntrees">
+    <div>
+      <h2 id="titreEntrees">في المدينة المنورة، قد يكون مدخل النساء أبعد</h2>
+      <p>قد يبعد الفندق 4 دقائق عن مدخل الرجال و10 دقائق عن مدخل النساء. تحقّق من المسافتين قبل الحجز.</p>
+      <a class="jaune" href="/ar/hotels/?ville=medine&amp;entree=femmes">عرض الفنادق حسب مدخل النساء</a>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th scope="col">سيراً</th><th scope="col">الرجال</th><th scope="col">النساء</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/ar/hotels/hotel/osm-n3808072600">Madinah Manazeli</a></th><td><b>4 دقائق</b><small>276 م</small></td><td class="loin"><b>10 دقائق</b><small>727 م</small></td></tr>
+          <tr><th scope="row"><a href="/ar/hotels/hotel/osm-w65541965">Taiba Front Hotel</a></th><td><b>4 دقائق</b><small>293 م</small></td><td><b>5 دقائق</b><small>304 م</small></td></tr>
+          <tr><th scope="row"><a href="/ar/hotels/hotel/golden-tulip-al-zahabi">Golden Tulip Al Zahabi</a></th><td><b>4 دقائق</b><small>300 م</small></td><td><b>4 دقائق</b><small>243 م</small></td></tr>
+        </tbody>
+      </table>
+      <p class="note">أوقات مقدّرة على الخريطة حتى أحد أبواب المسجد، في دجنبر 2026.</p>
+    </div>
+  </section>
+
   <section class="etapes-omra" id="etapes-omra" aria-labelledby="titreParcours">
     <h2 id="titreParcours">عمرتك، خطوة بعد خطوة</h2>
     <ol><li><a href="omra#quand"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><b>اختيار التواريخ</b><small>آخر تأشيرة عمرة يوم 9 مارس 2027</small></a></li><li><a href="omra#visa"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></svg></span><b>الحصول على التأشيرة</b><small>أي تأشيرة، وأين تطلبها</small></a></li><li><a href="omra#vol"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 5-8 9-1 6-2 1-1-6-5-2-3 3-1-2 2-4 6 1 9-8c2-1 4 0 4 2Z"/></svg></span><b>حجز الرحلة</b><small>جدة أو المدينة المنورة</small></a></li><li><a href="omra#logement"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></svg></span><b>العثور على الفندق</b><small>على مسافة مشي من المسجد</small></a></li><li><a href="omra#sur-place"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><b>أثناء الإقامة</b><small>القطار وسيارة الأجرة والروضة</small></a></li><li><a href="omra#retour"><span class="pas-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M8 7v13m8-13v13"/></svg></span><b>العودة</b><small>الأمتعة وماء زمزم</small></a></li></ol>
@@ -607,9 +628,9 @@
 </div></template>
 <template id="fleche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></template>
 
-<script src="../langues.js?v=2f5effbe"></script>
+<script src="../langues.js?v=e006555f"></script>
 <script src="/compagnies-trajets.js?v=47d95326"></script>
-<script src="/omra-hotels.js?v=2feecbb5"></script>
+<script src="/omra-hotels.js?v=b7d21d62"></script>
 <script src="../aeroports.js?v=3b0aa23f"></script>
 <script>
 reglerLangues();

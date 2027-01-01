@@ -34,7 +34,7 @@
   const recherches = [liens.expedia, liens.booking, liens.agoda, liens.trip].filter(Boolean);
   const TEXTES = {
     fr: {
-      sansDates: "Sans dates : les liens recherchent uniquement la destination, les adultes et les chambres. Choisissez vos dates pour comparer un même séjour.",
+      sansDates: "Sans dates : les liens recherchent uniquement la destination, les voyageurs et les chambres. Choisissez vos dates pour comparer un même séjour.",
       pret: "Destination, dates, adultes et chambres ajoutés aux liens. Chaque site peut ajuster ses critères : vérifiez-les à l'ouverture. Les enfants ne sont pas inclus dans cette recherche.",
       bloque: "Les recherches d'hôtels sont en attente de correction. La carte reste disponible.",
       incomplet: "Renseignez l'arrivée et le départ, ou effacez les deux dates pour chercher sans dates.",
@@ -47,11 +47,11 @@
       petitdej: "Le petit-déjeuner est ajouté au lien Booking.com : sélectionnez-le sur Agoda et Trip.com.",
       verifier: "Sans dates, vérifiez que vos préférences sont bien cochées.",
       distance: "Proximité : 1 km depuis la mosquée demandé à Booking.com et Trip.com ; recherche autour de la mosquée sur Agoda, sans rayon de 1 km garanti.",
-      expedia: "Expedia reçoit la ville, les dates et les adultes, sans vos préférences : choisissez-les sur le site.",
+      expedia: "Expedia reçoit la ville, les dates et les voyageurs, sans vos préférences : choisissez-les sur le site.",
       expediaChambres: "Sur Expedia, choisissez le nombre de chambres sur le site : il n'est pas transmis.",
     },
     en: {
-      sansDates: "No dates: links search by destination, adults and rooms only. Choose dates to compare the same stay.",
+      sansDates: "No dates: links search by destination, travellers and rooms only. Choose dates to compare the same stay.",
       pret: "Destination, dates, adults and rooms added to the links. Each site may adjust these criteria: check them when it opens. Children are not included in this search.",
       bloque: "Hotel searches are waiting for a correction. The map is still available.",
       incomplet: "Enter both arrival and departure, or clear both dates to search without dates.",
@@ -64,11 +64,11 @@
       petitdej: "Breakfast is added to the Booking.com link: select it on Agoda and Trip.com.",
       verifier: "Without dates, check that your preferences are ticked.",
       distance: "Nearby: 1 km from the mosque requested on Booking.com and Trip.com; Agoda searches around the mosque, without a guaranteed 1 km radius.",
-      expedia: "Expedia receives the city, dates and adults, but not your preferences: choose them on the site.",
+      expedia: "Expedia receives the city, dates and travellers, but not your preferences: choose them on the site.",
       expediaChambres: "On Expedia, choose the number of rooms on the site: it is not passed on.",
     },
     ar: {
-      sansDates: "بدون تواريخ: تبحث الروابط حسب الوجهة وعدد البالغين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
+      sansDates: "بدون تواريخ: تبحث الروابط حسب الوجهة وعدد المسافرين والغرف فقط. اختر التواريخ لمقارنة الإقامة نفسها.",
       pret: "أُضيفت الوجهة والتواريخ وعدد البالغين والغرف إلى الروابط. قد يغيّر كل موقع معايير البحث، لذا تحقّق منها عند فتحه. لا يشمل هذا البحث الأطفال.",
       bloque: "يرجى تصحيح البيانات لفتح البحث عن الفنادق. تبقى الخريطة متاحة.",
       incomplet: "أدخل تاريخ الوصول وتاريخ المغادرة، أو امسح التاريخين للبحث بدون تواريخ.",
@@ -81,7 +81,7 @@
       petitdej: "أُضيف الفطور إلى رابط Booking.com: اختره داخل Agoda وTrip.com.",
       verifier: "بدون تواريخ، تأكّد من أن تفضيلاتك محددة.",
       distance: "القرب: يُطلب نطاق 1 كم من المسجد في Booking.com وTrip.com؛ أما Agoda فيبحث حول المسجد دون ضمان نطاق 1 كم.",
-      expedia: "يتلقى Expedia المدينة والتواريخ وعدد البالغين دون تفضيلاتك: اخترها داخل الموقع.",
+      expedia: "يتلقى Expedia المدينة والتواريخ وعدد المسافرين دون تفضيلاتك: اخترها داخل الموقع.",
       expediaChambres: "في Expedia، اختر عدد الغرف داخل الموقع: لا يُنقل إليه.",
     },
   };

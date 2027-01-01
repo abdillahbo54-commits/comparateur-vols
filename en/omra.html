@@ -40,7 +40,7 @@
   })();
 </script>
 <script src="../omra-liste.js?v=93dac0f6" defer=""></script>
-<script src="../omra-hotels.js?v=2feecbb5" defer=""></script>
+<script src="../omra-hotels.js?v=b7d21d62" defer=""></script>
 <script src="../omra-budget.js?v=99b861126e" defer=""></script>
 <script src="../consent.js?v=4211ff73" defer=""></script>
 <script type="application/ld+json" id="schema-faq">
@@ -126,8 +126,8 @@
 .deux-mosquees .credit{display:block;margin-top:4px;font-size:.875rem;font-weight:400;line-height:1.55;color:var(--gris)}
 </style>
 <link rel="stylesheet" href="/design-cap.css?v=065d0bae">
-<link rel="stylesheet" href="/epure.css?v=790b3e2b">
-<link rel="stylesheet" href="/omra-epure.css?v=d41711c2">
+<link rel="stylesheet" href="/epure.css?v=a1550c0c">
+<link rel="stylesheet" href="/omra-epure.css?v=a8620033">
 <script src="/omra-epure.js?v=ec4e833f" defer></script>
 </head>
 <body class="design-omra epure omra-epuree">
@@ -240,7 +240,7 @@
     
     
     
-  <h3>Compare prices</h3><p class="aide-hotels" id="aideHotels">Adults only: add children and their ages on the chosen website. Check the city, dates and total price before booking.</p><form class="omra-hotel" id="hotels" aria-describedby="aideHotels">
+  <h3>Compare prices</h3><p class="aide-hotels" id="aideHotels">Enter the age of each child: the price and the room depend on it. Check the city, dates, travellers and total price before booking.</p><form class="omra-hotel" id="hotels" aria-describedby="aideHotels">
       <p class="etat-hotels" id="etatHotels" role="status" aria-live="polite"></p>
       <label class="omra-depart"><span>City</span>
         <select name="ville"><option value="mecque">Makkah</option><option value="medine">Madinah</option></select>
@@ -248,14 +248,16 @@
       <label class="omra-depart"><span>Check-in</span><input type="date" name="arrivee"></label>
       <label class="omra-depart"><span>Check-out</span><input type="date" name="depart"></label>
       <label class="omra-depart petit"><span>Adults</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="omra-depart petit"><span>Children</span><input type="number" name="enfants" min="0" max="6" value="0" inputmode="numeric" dir="ltr"></label>
       <label class="omra-depart petit"><span>Rooms</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <fieldset class="hp-ages" id="agesEnfants" hidden=""><legend>Children’s ages during the stay</legend><div></div></fieldset>
       <p class="alerte-dates" id="erreurHotels" role="alert" hidden="">The check-out date must come after the check-in date.</p>
       <details class="prefs-hotel">
         <summary>My preferences (optional)</summary>
         <label><input type="checkbox" name="annulation"> <span>Free cancellation</span></label>
         <label><input type="checkbox" name="petitdej"> <span>Breakfast included</span></label>
         <label><input type="checkbox" name="proche"> <span>Near the mosque</span></label>
-        <p>Nearby: a 1 km radius from the mosque on Booking.com and Trip.com; Agoda searches around the mosque without a guaranteed 1 km radius. Free cancellation is passed to all three sites; breakfast to Booking.com only: select it on Agoda and Trip.com. Expedia receives the city, dates and adults, without these preferences or the number of rooms. Check the filters, walking route and each offer’s conditions.</p>
+        <p>Nearby: a 1 km radius from the mosque on Booking.com and Trip.com; Agoda searches around the mosque without a guaranteed 1 km radius. Free cancellation is passed to all three sites; breakfast to Booking.com only: select it on Agoda and Trip.com. Expedia receives the city, dates and travellers, without these preferences or the number of rooms. Check the filters, walking route and each offer’s conditions.</p>
       </details>
       <div class="liens-hotels">
         <span>Open the search on:</span>

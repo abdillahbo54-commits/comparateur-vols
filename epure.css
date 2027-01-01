@@ -176,4 +176,4 @@ body.epure .pied{margin:0;background:var(--encre)}
   .dormir{grid-template-columns:1fr;padding:56px 0}
   .dormir>img{aspect-ratio:4/3}
 }
-@media(max-width:350px){.onglets svg{display:none}.onglets button{font-size:.96rem}}
+@media(max-width:350px){.hp-form>label:not(.hp-nb){grid-column:1/-1}.onglets svg{display:none}.onglets button{font-size:.96rem}}

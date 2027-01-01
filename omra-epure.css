@@ -77,6 +77,17 @@ body.omra-epuree :is(.omra-vol,.omra-hotel,.budget-haut,.ligne-budget) :is(input
 body.omra-epuree .omra-depart{gap:6px;color:var(--encre);font-weight:600}
 body.omra-epuree .omra-vol button{width:auto;border:0;cursor:pointer;font:inherit;font-weight:750}
 body.omra-epuree .omra-hotel{gap:14px;margin:14px 0 0;padding:0;border:0}
+body.omra-epuree .omra-hotel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end}
+body.omra-epuree .omra-hotel>*{grid-column:1/-1}
+body.omra-epuree .omra-hotel>.omra-depart{grid-column:span 2;min-width:0}
+body.omra-epuree .omra-hotel>.omra-depart :is(input,select){width:100%;min-width:0}
+@media(max-width:680px){body.omra-epuree .omra-hotel>.omra-depart:not(.petit){grid-column:span 3}body.omra-epuree .omra-hotel>.etat-hotels+.omra-depart{grid-column:1/-1}}
+@media(max-width:350px){body.omra-epuree .omra-hotel>.omra-depart:not(.petit){grid-column:1/-1}}
+body.omra-epuree .hp-ages{min-width:0;margin:0;padding:0;border:0}
+body.omra-epuree .hp-ages legend{margin-bottom:8px;padding:0;color:var(--encre);font-weight:600}
+body.omra-epuree .hp-ages div{display:flex;flex-wrap:wrap;gap:12px}
+body.omra-epuree .hp-ages label{display:grid;gap:6px;flex:0 1 158px;color:var(--gris);font-weight:500}
+body.omra-epuree .hp-ages select{width:100%}
 body.omra-epuree .aide-hotels{margin-top:0;color:var(--gris);font-size:.98rem}
 body.omra-epuree .liens-hotels{gap:12px}
 body.omra-epuree .liens-hotels a{flex:1 1 40%;min-height:54px;border:0;border-radius:27px;background:var(--pierre);color:var(--encre)!important}
@@ -156,7 +167,5 @@ body.omra-epuree{background:#faf4f0}
 .outils-page{margin-top:64px}
 .kit .actions a{background:#fff}
 @media(min-width:681px){
-  body.omra-epuree .omra-hotel>.omra-depart{flex:1.3 1 120px;min-width:0}
-  body.omra-epuree .omra-hotel>.omra-depart.petit{flex:.7 1 70px}
   body.omra-epuree .omra-hotel>.omra-depart :is(input,select){width:100%;min-width:0}
 }

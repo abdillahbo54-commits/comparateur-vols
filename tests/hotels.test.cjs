@@ -242,3 +242,72 @@ test('preferences and extra rooms are announced as not passed to Expedia', () =>
   assert.match(fixture({chambres:'2'}).status.textContent, /nombre de chambres/);
   assert.doesNotMatch(fixture().status.textContent, /Expedia/);
 });
+
+// Enfants : un champ de nombre, puis une liste d'âges par enfant.
+function avecEnfants(enfants, ages, lang = 'fr') {
+  const noeud = () => {
+    const n = Object.assign(element(), {children: [], dataset: {}});
+    n.append = (...e) => n.children.push(...e.map(x => Object.assign(x, {remove() { n.children.splice(n.children.indexOf(x), 1); }})));
+    n.add = o => n.children.push(o);
+    Object.defineProperty(n, 'lastElementChild', {get: () => n.children.at(-1)});
+    return n;
+  };
+  const zone = noeud(), listes = () => zone.children.map(l => l.children[1]);
+  zone.querySelectorAll = listes;
+  const bloc = Object.assign(element(), {querySelector: () => zone});
+  const fields = Object.fromEntries(Object.entries({ville:'medine', arrivee:'2027-02-12', depart:'2027-02-15', adultes:'2', enfants:'0', chambres:'1'}).map(([k,v]) => [k,element(v)]));
+  const links = Object.fromEntries(['expedia','booking','agoda','trip','carte'].map(k => [k, Object.assign(element(), {dataset:{site:k}})]));
+  const alert = Object.assign(element(), {id:'erreurHotels'}), status = Object.assign(element(), {id:'etatHotels'});
+  const form = Object.assign(element(), {elements: fields, querySelectorAll: () => Object.values(links),
+    querySelector: s => s === '.alerte-dates' ? alert : s === '.hp-ages' ? bloc : status});
+  class FixedDate extends Date { constructor(...a) { super(...(a.length ? a : ['2026-12-04T12:00:00Z'])); } }
+  vm.runInNewContext(script, {document:{documentElement:{lang}, getElementById:() => form, createElement: noeud},
+    Option: class { constructor(t, v) { this.text = t; this.value = v; } }, URLSearchParams, Date: FixedDate});
+  const f = {fields, links, alert, status, bloc, listes, change() { form.events.input(); }};
+  fields.enfants.value = enfants; f.change();
+  (ages || []).forEach((a, i) => { listes()[i].value = a; }); f.change();
+  return f;
+}
+const sites = f => ({b: bk(f.links.booking).searchParams, a: new URL(f.links.agoda.href).searchParams, t: new URL(f.links.trip.href).searchParams,
+  e: new URL(new URL(f.links.expedia.href).searchParams.get('landingPage')).searchParams});
+
+test('children and their ages reach the four sites', () => {
+  const f = avecEnfants('2', ['5', '8']), {b, a, t, e} = sites(f);
+  assert.equal(b.get('group_children'), '2');
+  assert.deepEqual(b.getAll('age'), ['5', '8']);
+  assert.deepEqual([a.get('children'), a.get('childages')], ['2', '5,8']);
+  assert.deepEqual([t.get('children'), t.get('ages')], ['2', '5,8']);
+  assert.equal(e.get('children'), '1_5,1_8');
+  assert.equal(f.bloc.hidden, false);
+  assert.match(f.status.textContent, /enfants/);
+});
+test('without children, no age is asked or sent', () => {
+  for (const n of ['0', '']) {
+    const f = avecEnfants(n), {b, a, t, e} = sites(f);
+    assert.equal(f.bloc.hidden, true);
+    assert.equal(b.get('group_children'), '0');
+    assert.deepEqual([b.has('age'), a.has('childages'), t.has('ages'), e.has('children')], [false, false, false, false]);
+  }
+});
+test('a missing age blocks the sites and is only announced once a site is chosen', () => {
+  for (const lang of ['fr', 'en', 'ar']) {
+    const f = avecEnfants('2', ['0'], lang);
+    assert.equal(f.links.booking.href, undefined);
+    assert.equal(f.alert.hidden, true);
+    let arrete = false;
+    f.links.booking.events.click({preventDefault() { arrete = true; }});
+    assert.equal(arrete, true);
+    assert.equal(f.alert.hidden, false);
+    assert.equal(f.listes()[0].attributes['aria-invalid'], undefined);
+    assert.equal(f.listes()[1].attributes['aria-invalid'], 'true');
+    assert.equal(f.listes()[1].focused, true);
+  }
+});
+test('changing the number of children keeps the ages already chosen', () => {
+  const f = avecEnfants('2', ['0', '11']);
+  f.fields.enfants.value = '1'; f.change();
+  assert.deepEqual(sites(f).b.getAll('age'), ['0']);
+  f.fields.enfants.value = '7'; f.change();
+  blocked(f);
+  assert.equal(f.fields.enfants.attributes['aria-invalid'], 'true');
+});

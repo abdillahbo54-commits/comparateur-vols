@@ -48,6 +48,17 @@ for lang, rel in [('fr', 'index.html'), ('en', 'en/index.html'), ('ar', 'ar/inde
         assert href.startswith('/hotels/' if lang == 'fr' else f'/{lang}/hotels/'), href
         ligne = re.search(r'<span class="marche">([^<]+)</span><div><h3><a href="hotels/hotel/' + re.escape(href.rsplit('/', 1)[1]) + r'">[^<]*</a>[^<]*</h3><small>([^<]+?)(?: \([^()]*\))? · ', proches)
         assert ligne and (ligne[1], ligne[2]) == (minutes, metres), f'{rel}: {href} {minutes} {metres} / {ligne and ligne.groups()}'
+    # Entrées de Médine : mêmes distances que les fiches des hôtels, et l'outil ouvert côté femmes.
+    entrees = re.findall(r'<tr><th scope="row"><a href="([^"]+)">[^<]+</a></th><td><b>([^<]+)</b><small>([^<]+)</small></td><td[^>]*><b>([^<]+)</b><small>([^<]+)</small></td></tr>', text)
+    assert len(entrees) == 3 and '/hotels/?ville=medine&amp;entree=femmes"' in text, rel
+    for href, *valeurs in entrees:
+        assert href.startswith('/hotels/' if lang == 'fr' else f'/{lang}/hotels/'), href
+        fiche = (root / 'hotels' / 'hotel' / (href.rsplit('/', 1)[1] + '.html')).read_text(encoding='utf-8')
+        fiche = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', fiche))
+        h_min, h_m, f_min, f_m = (re.match(r'\d+', v)[0] for v in valeurs)
+        assert re.search(rf'Entrée des femmes {f_m} m [^.]*? et {f_min} min', fiche), f'{href}: femmes {f_m} m'
+        assert re.search(rf'\b{h_m} m\b', fiche) and re.search(rf'\b{h_min} min\b', fiche), f'{href}: hommes {h_m} m'
+    assert 'name="enfants"' in text and 'class="hp-ages"' in text, rel
     assert any(a.get('href','').startswith('/accueil.css?v=') for _,a in page.elements)
     scripts = re.findall(r'<script\b([^>]*)>([\s\S]*?)</script>', text)
     for index, (attrs, script) in enumerate(scripts):
