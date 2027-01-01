@@ -429,7 +429,9 @@
       <label><span>Jour d’arrivée</span><input type="date" name="arrivee"></label>
       <label><span>Jour du départ</span><input type="date" name="depart"></label>
       <label class="hp-nb"><span>Adultes</span><input type="number" name="adultes" min="1" max="30" value="2" inputmode="numeric" dir="ltr"></label>
+      <label class="hp-nb"><span>Enfants</span><input type="number" name="enfants" min="0" max="6" value="0" inputmode="numeric" dir="ltr"></label>
       <label class="hp-nb"><span>Chambres</span><input type="number" name="chambres" min="1" max="10" value="1" inputmode="numeric" dir="ltr"></label>
+      <fieldset class="hp-ages" id="agesEnfants" hidden><legend>Âge des enfants pendant le séjour</legend><div></div></fieldset>
       <p class="alerte-dates" id="erreurHotels" role="alert" hidden></p>
       <p class="hp-sr" id="etatHotels"></p>
       <p class="hp-voir" id="voirSur">Voir les prix sur</p>
@@ -555,6 +557,25 @@
     <p class="avant-payer">Avant de payer, vérifiez sur le site choisi&nbsp;: le prix total avec les bagages, le vendeur (compagnie ou agence), les escales et les conditions de remboursement.</p>
   </section>
   </div>
+
+  <section class="entrees" aria-labelledby="titreEntrees">
+    <div>
+      <h2 id="titreEntrees">À Médine, l’entrée des femmes peut être plus loin</h2>
+      <p>Un hôtel à 4 min pour les hommes peut être à 10 min pour les femmes. Regardez les deux avant de réserver.</p>
+      <a class="jaune" href="/hotels/?ville=medine&amp;entree=femmes">Voir les hôtels côté femmes</a>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th scope="col">À pied</th><th scope="col">Hommes</th><th scope="col">Femmes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="/hotels/hotel/osm-n3808072600">Madinah Manazeli</a></th><td><b>4 min</b><small>276 m</small></td><td class="loin"><b>10 min</b><small>727 m</small></td></tr>
+          <tr><th scope="row"><a href="/hotels/hotel/osm-w65541965">Taiba Front Hotel</a></th><td><b>4 min</b><small>293 m</small></td><td><b>5 min</b><small>304 m</small></td></tr>
+          <tr><th scope="row"><a href="/hotels/hotel/golden-tulip-al-zahabi">Golden Tulip Al Zahabi</a></th><td><b>4 min</b><small>300 m</small></td><td><b>4 min</b><small>243 m</small></td></tr>
+        </tbody>
+      </table>
+      <p class="note">Temps estimés sur carte jusqu’à une porte de la mosquée, en décembre 2026.</p>
+    </div>
+  </section>
 
   <section class="etapes-omra" id="etapes-omra" aria-labelledby="titreParcours">
     <h2 id="titreParcours">Votre Omra, une étape après l’autre</h2>

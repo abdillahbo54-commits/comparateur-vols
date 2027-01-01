@@ -85,8 +85,25 @@
       expediaChambres: "في Expedia، اختر عدد الغرف داخل الموقع: لا يُنقل إليه.",
     },
   };
+  // Enfants : adresses avec deux enfants (5 et 8 ans) ouvertes le 1er janvier 2027. Booking, Agoda et Trip.com affichent
+  // les âges ; sur Expedia, les résultats en tiennent compte même si son bandeau affiche encore « 2 voyageurs ».
+  Object.assign(TEXTES.fr, {
+    enfants: "Indiquez un nombre entier d'enfants entre 0 et 6.", ages: "Choisissez l'âge de chaque enfant.",
+    pretEnfants: "Destination, dates, adultes, enfants et chambres ajoutés aux liens. Vérifiez-les à l'ouverture du site.",
+    enfant: n => "Enfant " + n, choisir: "Son âge", an: n => n === 0 ? "Moins de 1 an" : n + (n > 1 ? " ans" : " an"),
+  });
+  Object.assign(TEXTES.en, {
+    enfants: "Enter a whole number of children from 0 to 6.", ages: "Choose the age of each child.",
+    pretEnfants: "Destination, dates, adults, children and rooms added to the links. Check them when the site opens.",
+    enfant: n => "Child " + n, choisir: "Age", an: n => n === 0 ? "Under 1" : n + (n > 1 ? " years" : " year"),
+  });
+  Object.assign(TEXTES.ar, {
+    enfants: "أدخل عددًا صحيحًا للأطفال بين 0 و6.", ages: "اختر عمر كل طفل.",
+    pretEnfants: "أُضيفت الوجهة والتواريخ وعدد البالغين والأطفال والغرف إلى الروابط. تحقّق منها عند فتح الموقع.",
+    enfant: n => "الطفل " + n, choisir: "العمر", an: n => n === 0 ? "أقل من سنة" : n === 1 ? "سنة واحدة" : n === 2 ? "سنتان" : n <= 10 ? n + " سنوات" : n + " سنة",
+  });
   const texte = TEXTES[document.documentElement.lang] || TEXTES.fr;
-  let invalide = null;
+  let invalide = null, essai = false; // essai : un lien a été touché, on peut signaler les âges manquants.
 
   function jourLocal() {
     const d = new Date();
@@ -100,6 +117,31 @@
   function entier(champ, max) {
     const v = champ.value.trim(), n = Number(v);
     return v !== "" && !champ.validity?.badInput && Number.isInteger(n) && n >= 1 && n <= max ? n : null;
+  }
+  const blocAges = champ("enfants") ? form.querySelector(".hp-ages") : null;
+  function nombreEnfants() {
+    const c = champ("enfants");
+    if (!c) return 0;
+    const v = c.value.trim(), n = Number(v);
+    if (c.validity?.badInput) return null;
+    return v === "" ? 0 : Number.isInteger(n) && n >= 0 && n <= 6 ? n : null;
+  }
+  // Une liste d'âges par enfant ; les âges déjà choisis restent quand le nombre change.
+  function listesAges(n) {
+    if (!blocAges) return [];
+    const zone = blocAges.querySelector("div");
+    while (zone.children.length > n) zone.lastElementChild.remove();
+    while (zone.children.length < n) {
+      const rang = zone.children.length + 1, etiquette = document.createElement("label");
+      const nom = document.createElement("span"), liste = document.createElement("select");
+      nom.textContent = texte.enfant(rang);
+      liste.add(new Option(texte.choisir, ""));
+      for (let a = 0; a <= 17; a++) liste.add(new Option(texte.an(a), a));
+      etiquette.append(nom, liste);
+      zone.append(etiquette);
+    }
+    blocAges.hidden = n === 0;
+    return [...zone.querySelectorAll("select")];
   }
   function erreur(champs, message) {
     for (const c of champs) {
@@ -116,9 +158,10 @@
     const v = VILLES[champ("ville").value];
     const arrivee = champ("arrivee").value, depart = champ("depart").value;
     const adultes = entier(champ("adultes"), 30), chambres = entier(champ("chambres"), 10);
+    const enfants = nombreEnfants(), listes = enfants === null ? [] : listesAges(enfants), ages = listes.map(l => l.value);
     invalide = null;
-    for (const n of ["ville", "arrivee", "depart", "adultes", "chambres"]) {
-      const c = champ(n);
+    for (const c of [...["ville", "arrivee", "depart", "adultes", "enfants", "chambres"].map(champ), ...listes]) {
+      if (!c) continue;
       c.removeAttribute("aria-invalid");
       const description = (c.getAttribute("aria-describedby") || "").split(/\s+/).filter(id => id && id !== alerte?.id).join(" ");
       if (description) c.setAttribute("aria-describedby", description);
@@ -135,8 +178,14 @@
     } else if (arrivee && arrivee < aujourdHui) {
       probleme = erreur([champ("arrivee")], texte.passe);
     } else if (adultes === null) probleme = erreur([champ("adultes")], texte.adultes);
+    else if (enfants === null) probleme = erreur([champ("enfants")], texte.enfants);
+    else if (ages.includes("")) {
+      const vides = listes.filter(l => !l.value);
+      if (essai) probleme = erreur(vides, texte.ages);
+      else { invalide = vides[0]; probleme = texte.ages; }
+    }
     else if (chambres === null) probleme = erreur([champ("chambres")], texte.chambres);
-    if (alerte) { alerte.textContent = probleme; alerte.hidden = !probleme; }
+    if (alerte) { const discret = probleme === texte.ages && !essai; alerte.textContent = discret ? "" : probleme; alerte.hidden = !probleme || discret; }
     // Annulation : les trois sites. Petit-déjeuner : Booking seulement. Proximité : lieu exact sur les
     // trois sites, filtre de 1 km sur Booking et Trip.com ; aucune promesse de rayon sur Agoda.
     const annulation = Boolean(champ("annulation")?.checked), petitdej = Boolean(champ("petitdej")?.checked);
@@ -147,7 +196,7 @@
       liens.expedia && (annulation || petitdej || proche) && texte.expedia,
       liens.expedia && chambres > 1 && texte.expediaChambres]
       .filter(Boolean).map(m => " " + m).join("");
-    if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? texte.pret : texte.sansDates) + suite;
+    if (etat) etat.textContent = probleme ? texte.bloque : (arrivee ? (champ("enfants") ? texte.pretEnfants : texte.pret) : texte.sansDates) + suite;
     for (const a of recherches) {
       if (etat?.id) a.setAttribute("aria-describedby", etat.id + (probleme && alerte?.id ? " " + alerte.id : ""));
       if (probleme) {
@@ -165,13 +214,15 @@
     liens.carte.href = "https://www.google.com/maps/search/?" + new URLSearchParams({api: 1, query: (v || VILLES.mecque).carte});
     if (probleme) return;
 
-    const b = new URLSearchParams({ss: proche ? v.bookingProche.nom : v.booking, group_adults: adultes, no_rooms: chambres, group_children: 0});
+    const b = new URLSearchParams({ss: proche ? v.bookingProche.nom : v.booking, group_adults: adultes, no_rooms: chambres, group_children: enfants});
+    for (const age of ages) b.append("age", age);
     if (proche) { b.set("dest_type", "landmark"); b.set("dest_id", v.bookingProche.id); }
     if (arrivee) { b.set("checkin", arrivee); b.set("checkout", depart); }
     if (filtres.length) b.set("nflt", filtres.join(";"));
     liens.booking.href = "https://www.jdoqocy.com/click-101950986-15734710?url=" + encodeURIComponent("https://www.booking.com/searchresults.html?" + b);
 
-    const a = new URLSearchParams({...(proche ? {poi: v.agodaProche} : {city: v.agoda}), adults: adultes, rooms: chambres, children: 0});
+    const a = new URLSearchParams({...(proche ? {poi: v.agodaProche} : {city: v.agoda}), adults: adultes, rooms: chambres, children: enfants});
+    if (enfants) a.set("childages", ages.join(","));
     if (arrivee) {
       a.set("checkIn", arrivee);
       a.set("los", Math.round((Date.parse(depart + "T00:00:00Z") - Date.parse(arrivee + "T00:00:00Z")) / 864e5));
@@ -179,7 +230,8 @@
     if (annulation) a.set("paymentOptions", "49499");
     liens.agoda.href = "https://www.agoda.com/search?" + a;
 
-    const t = new URLSearchParams({city: v.trip, adult: adultes, crn: chambres, children: 0});
+    const t = new URLSearchParams({city: v.trip, adult: adultes, crn: chambres, children: enfants});
+    if (enfants) t.set("ages", ages.join(","));
     if (arrivee) { t.set("checkin", arrivee); t.set("checkout", depart); }
     const filtresTrip = [proche && v.tripProche, annulation && "23~10*23*10"].filter(Boolean);
     if (filtresTrip.length) t.set("listFilters", filtresTrip.join(","));
@@ -187,6 +239,7 @@
 
     if (liens.expedia) {
       const x = new URLSearchParams({destination: v.expedia, adults: adultes});
+      if (enfants) x.set("children", ages.map(age => "1_" + age).join(","));
       if (arrivee) { x.set("startDate", arrivee); x.set("endDate", depart); }
       const e = new URLSearchParams({siteid: 1, landingPage: "https://www.expedia.fr/Hotel-Search?" + x,
         camref: "1100l6AMgY", creativeref: "1100l86768", adref: "PZz13pyVXe"});
@@ -197,6 +250,7 @@
   for (const a of recherches) {
     const verifier = e => {
       // Une page restée ouverte après minuit doit aussi être revalidée.
+      essai = true;
       maj();
       if (!invalide) return;
       e.preventDefault();

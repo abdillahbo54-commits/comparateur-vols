@@ -41,11 +41,16 @@ body.epure>main{display:block;max-width:1080px;padding:0 0 88px;margin:0 auto;wi
 .onglets button{display:flex;align-items:center;gap:10px;min-height:58px;margin-bottom:-1px;padding:0 2px;border:0;border-bottom:3px solid transparent;background:none;color:var(--gris);font:inherit;font-weight:650;cursor:pointer}
 .onglets button:hover{color:var(--encre)}
 .onglets [aria-selected=true]{color:var(--encre);border-color:var(--soleil)}
-.hp-form{display:grid;grid-template-columns:1.25fr 1.15fr 1.15fr .7fr .7fr;gap:16px 14px;align-items:end}
+.hp-form{display:grid;grid-template-columns:1.25fr 1.15fr 1.15fr .62fr .62fr .7fr;gap:16px 14px;align-items:end}
 .hp-form label{display:grid;gap:6px;min-width:0;color:var(--encre);font-weight:600;font-size:1rem}
 .hp-form select,.hp-form input{width:100%;min-width:0;height:54px;padding:0 14px;border:1.5px solid #7c89a3;border-radius:12px;background:#fff;color:var(--texte);font:inherit;font-weight:400}
 .hp-form [aria-invalid=true]{border-color:#a3261b}
-.hp-form>p,.hp-sites{grid-column:1/-1}
+.hp-form>p,.hp-sites,.hp-ages{grid-column:1/-1}
+.hp-ages{margin:0;padding:0;border:0;min-width:0}
+.hp-ages legend{margin-bottom:8px;padding:0;color:var(--encre);font-weight:600}
+.hp-ages div{display:flex;flex-wrap:wrap;gap:12px}
+.hp-ages label{flex:0 1 168px}
+.hp-ages label span{color:var(--gris);font-weight:500;font-size:.96rem}
 .hp-form .alerte-dates{margin:0;color:#a3261b;font-weight:600}
 .hp-form .note{margin:0;max-width:78ch;font-size:.96rem}
 .hp-form .note a{color:var(--bleu);font-weight:600}
@@ -96,6 +101,19 @@ body.epure .suite-vol .talon{background:var(--encre)}
 .liens-suite a{display:inline-flex;align-items:center;min-height:44px;color:var(--bleu);font-weight:650}
 
 /* Hôtels proches */
+.entrees{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 64px;align-items:center;padding:80px 0 16px}
+.entrees h2{margin:0;max-width:17ch}
+.entrees h2+p{margin:14px 0 24px;max-width:40ch}
+.entrees table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.entrees th,.entrees td{padding:14px 8px;border-bottom:1px solid var(--bord);text-align:start}
+.entrees thead th{padding-block:0 10px;color:var(--gris);font-weight:600}
+.entrees tr>:first-child{padding-inline-start:0}
+.entrees th a{display:inline-flex;align-items:center;min-height:44px;color:var(--encre);font-weight:650;text-underline-offset:4px;text-decoration-color:#b98e79}
+.entrees td{width:22%;white-space:nowrap}
+.entrees td b{display:block;color:var(--encre);font-size:1.25rem;line-height:1.25}
+.entrees td small{color:var(--gris);font-size:.95rem}
+.entrees .loin{background:var(--pierre);border-radius:12px}
+.entrees .note{margin:12px 0 0;color:var(--gris);font-size:.95rem}
 .dormir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px;align-items:center;padding:88px 0}
 .dormir>img{display:block;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 85%;border-radius:24px}
 .dormir h2{margin:0}
@@ -117,8 +135,12 @@ body.epure .pied{margin:0;background:var(--encre)}
 @media(max-width:900px){
   .etapes-omra ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 18px}
   .etapes-omra ol::before{display:none}
-  .hp-form{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hp-ville{grid-column:1/-1}
+  .hp-form{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .hp-form>label{grid-column:span 3}
+  .hp-form>.hp-ville{grid-column:1/-1}
+  .hp-form>.hp-nb{grid-column:span 2}
+  .entrees{grid-template-columns:1fr;padding-top:64px}
+  .entrees h2,.entrees h2+p{max-width:none}
   .dormir{gap:36px}
   body.epure>header .navigation-accueil{gap:0 18px}
 }
@@ -140,7 +162,10 @@ body.epure .pied{margin:0;background:var(--encre)}
   .onglets svg{width:21px;height:21px}
   .hp-sites{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hp-form select,.hp-form input{padding:0 10px}
-  .panneau-visa .jaune,.dormir .jaune{width:100%}
+  .panneau-visa .jaune,.dormir .jaune,.entrees .jaune{width:100%}
+  .hp-ages label{flex:1 1 calc(50% - 6px)}
+  .entrees{padding:56px 0 0}
+  .entrees td{width:24%}
   .etapes-omra{margin-top:56px;padding:52px 0 40px}
   .etapes-omra ol{grid-template-columns:1fr;gap:0;margin-top:26px}
   .etapes-omra ol::before{display:block;top:28px;bottom:52px;inset-inline:28px auto;border-top:0;border-inline-start:2px dashed #b98e79}
